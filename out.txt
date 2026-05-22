@@ -1,0 +1,3934 @@
+https://github.com/rust-lang/futures-rs <-> https://github.com/tokio-rs/tokio (7,827,411,690 downloads)
+  ->
+    futures-util 0.3.32 -> tokio-io
+  <-
+    futures-core <- broker-tokio 0.2.16
+    futures <- futures2 0.1.0
+    futures <- tokio-async-await 0.1.7
+    futures <- tokio-channel 0.1.0
+    futures <- tokio-codec 0.1.2
+    ... 20 more <- edges
+
+https://github.com/burntsushi/jiff <-> https://github.com/unicode-org/icu4x (6,549,453,009 downloads)
+  ->
+    jiff-icu 0.2.2 -> icu_calendar
+    jiff-icu 0.2.2 -> icu_time
+  <-
+    jiff <- icu_calendar 2.2.1
+    jiff <- icu_datetime 2.2.0
+    jiff <- icu_time 2.2.0
+
+https://github.com/tokio-rs/tokio <-> https://github.com/tokio-rs/tracing (5,478,932,588 downloads)
+  ->
+    madsim-real-tokio 1.37.0 -> tracing
+    tokio 1.52.3 -> tracing
+    tokio-net 0.2.0-alpha.6 -> tracing
+    tokio-util 0.7.18 -> tracing
+  <-
+    tokio <- tracing-futures 0.2.5
+    tokio-executor <- tracing-futures 0.2.5
+    tokio-stream <- tracing-mock 0.1.0-beta.3
+
+https://github.com/rustcrypto/traits <-> https://github.com/rustcrypto/utils (5,201,150,211 downloads)
+  ->
+    aead 0.6.0-rc.10 -> blobby
+    aead 0.6.0-rc.10 -> inout
+    cipher 0.5.2 -> blobby
+    cipher 0.5.2 -> block-buffer
+    cipher 0.5.2 -> inout
+    ... 11 more -> edges
+  <-
+    block-cipher-trait <- crypto-tests 0.5.5
+    crypto-mac <- crypto-tests 0.5.5
+    digest <- crypto-tests 0.5.5
+    digest <- digest-io 0.1.0
+
+https://github.com/clap-rs/clap <-> https://github.com/rust-cli/anstyle (5,088,601,818 downloads)
+  ->
+    clap_builder 4.6.0 -> anstream
+    clap_builder 4.6.0 -> anstyle
+    clap_builder_cryo 4.3.21-cryo -> anstream
+    clap_builder_cryo 4.3.21-cryo -> anstyle
+    clap_derive 4.6.1 -> anstyle
+  <-
+    clap <- colorchoice-clap 1.0.8
+
+https://github.com/rustcrypto/formats <-> https://github.com/rustcrypto/traits (4,743,702,988 downloads)
+  ->
+    cms 0.3.0-pre.2 -> cipher
+    cms 0.3.0-pre.2 -> digest
+    cms 0.3.0-pre.2 -> elliptic-curve
+    cms 0.3.0-pre.2 -> signature
+    pkcs12 0.2.0-pre.0 -> digest
+    ... 5 more -> edges
+  <-
+    const-oid <- digest 0.11.3
+    base16ct <- elliptic-curve 0.14.0-rc.32
+    pem-rfc7468 <- elliptic-curve 0.14.0-rc.32
+    pkcs8 <- elliptic-curve 0.14.0-rc.32
+    sec1 <- elliptic-curve 0.14.0-rc.32
+    ... 6 more <- edges
+
+https://github.com/dtolnay/syn <-> https://github.com/serde-rs/serde (4,078,687,122 downloads)
+  ->
+    syn-codegen 0.4.2 -> serde
+    syn-codegen 0.4.2 -> serde_derive
+  <-
+    syn <- alt_serde_derive 1.0.119
+    syn <- prest-serde-derive-fork 1.0.216
+    syn <- serde_codegen 0.9.0
+    syn <- serde_codegen_internals 0.11.0
+    syn <- serde_derive 1.0.228
+    ... 5 more <- edges
+
+https://github.com/fizyk20/generic-array <-> https://github.com/rustcrypto/utils (3,378,204,557 downloads)
+  ->
+    generic-array 1.4.1 -> zeroize
+  <-
+    generic-array <- crypto-tests 0.5.5
+
+https://github.com/burntsushi/bstr <-> https://github.com/rust-lang/regex (3,273,497,456 downloads)
+  ->
+    bstr 1.12.1 -> regex-automata
+  <-
+    bstr <- regex-cli 0.2.3
+    bstr <- regex-test 0.1.1
+
+https://github.com/tokio-rs/tokio <-> https://github.com/vorner/signal-hook (3,236,263,443 downloads)
+  ->
+    broker-tokio 0.2.16 -> signal-hook-registry
+    madsim-real-tokio 1.37.0 -> signal-hook-registry
+    tokio 1.52.3 -> signal-hook-registry
+    tokio-net 0.2.0-alpha.6 -> signal-hook-registry
+    tokio-signal 0.2.9 -> signal-hook-registry
+  <-
+    tokio <- signal-hook-tokio 0.4.0
+
+https://github.com/rustcrypto/hybrid-array <-> https://github.com/rustcrypto/utils (2,763,323,731 downloads)
+  ->
+    hybrid-array 0.4.12 -> ctutils
+    hybrid-array 0.4.12 -> zeroize
+    hybrid-array-arcium-fork 0.4.7 -> zeroize
+  <-
+    hybrid-array <- block-buffer 0.12.0
+    hybrid-array <- block-padding 0.4.2
+    hybrid-array <- dbl 0.5.0
+    hybrid-array <- inout 0.2.2
+
+https://github.com/rustwasm/wasm-bindgen <-> https://github.com/wasm-bindgen/wasm-bindgen (2,670,212,896 downloads)
+  ->
+    ic-wasm-bindgen 0.2.87 -> wasm-bindgen-macro
+    maxcountryman-web-sys 0.3.56 -> js-sys
+    maxcountryman-web-sys 0.3.56 -> wasm-bindgen
+    wasm-bindgen-test-project-builder 0.2.15 -> wasm-bindgen-cli-support
+    wasm-bindgen-webidl 0.2.75 -> wasm-bindgen-backend
+  <-
+    wasm-bindgen-test-shared <- wasm-bindgen-cli 0.2.121
+    wasm-bindgen-test-shared <- wasm-bindgen-test 0.3.71
+
+https://github.com/rustcrypto/kdfs <-> https://github.com/rustcrypto/traits (2,633,543,641 downloads)
+  ->
+    ansi-x963-kdf 0.1.0-rc.2 -> digest
+    concat-kdf 0.1.0 -> digest
+    hkdf 0.13.0 -> kdf
+    kbkdf 0.1.0-rc.1 -> digest
+    one-step-kdf 0.1.0-rc.1 -> digest
+  <-
+    hkdf <- elliptic-curve 0.14.0-rc.32
+
+https://github.com/dioxuslabs/wasm-bindgen-wry <-> https://github.com/wasm-bindgen/wasm-bindgen (2,626,675,450 downloads)
+  ->
+    wasm-bindgen-x 0.2.106-alpha.1 -> wasm-bindgen
+  <-
+    wasm-bindgen-x <- js-sys-x 0.3.83-alpha.1
+    wasm-bindgen-x <- wasm-bindgen-futures-x 0.4.56-alpha.1
+    wasm-bindgen-x <- web-sys-x 0.3.83-alpha.1
+
+https://github.com/rustcrypto/formats <-> https://github.com/rustcrypto/password-hashes (2,549,740,112 downloads)
+  ->
+    pkcs5 0.8.0 -> pbkdf2
+    pkcs5 0.8.0 -> scrypt
+  <-
+    base64ct <- argon2 0.6.0-rc.8
+    mcf <- pbkdf2 0.13.0
+    mcf <- scrypt 0.12.0
+    base64ct <- sha-crypt 0.6.0
+    mcf <- sha-crypt 0.6.0
+    ... 1 more <- edges
+
+https://github.com/rust-cli/anstyle <-> https://github.com/rust-cli/concolor (2,516,689,257 downloads)
+  ->
+    anstyle-stream 0.2.2 -> concolor-override
+    anstyle-stream 0.2.2 -> concolor-query
+  <-
+    colorchoice <- concolor-override 1.1.0
+
+https://github.com/rust-lang-nursery/futures-rs <-> https://github.com/tokio-rs/tokio (2,475,777,969 downloads)
+  ->
+    futures-util-preview 0.3.0-alpha.19 -> tokio-io
+  <-
+    futures-core-preview <- tokio-net 0.2.0-alpha.6
+    futures-sink-preview <- tokio-net 0.2.0-alpha.6
+    futures-util-preview <- tokio-net 0.2.0-alpha.6
+
+https://github.com/tokio-rs/tokio <-> https://github.com/wasmedge/tokio (2,461,852,701 downloads)
+  ->
+    tokio-stream_wasi 0.1.11 -> tokio-util_wasi
+    tokio-stream_wasi 0.1.11 -> tokio_wasi
+  <-
+    tokio-macros <- tokio_wasi 1.25.2
+
+https://github.com/rustcrypto/formats <-> https://github.com/rustcrypto/rsa (2,442,741,707 downloads)
+  ->
+    cms 0.3.0-pre.2 -> rsa
+  <-
+    const-oid <- rsa 0.10.0-rc.18
+    pkcs1 <- rsa 0.10.0-rc.18
+    pkcs8 <- rsa 0.10.0-rc.18
+    serdect <- rsa 0.10.0-rc.18
+    spki <- rsa 0.10.0-rc.18
+
+https://github.com/serde-rs/serde <-> https://github.com/serde-rs/syntex (2,374,422,573 downloads)
+  ->
+    serde_codegen 0.9.0 -> syntex_syntax
+  <-
+    serde <- syntex_errors 0.59.1
+    serde_derive <- syntex_errors 0.59.1
+    serde <- syntex_pos 0.59.1
+    serde_derive <- syntex_pos 0.59.1
+    serde <- syntex_syntax 0.59.1
+    ... 3 more <- edges
+
+https://github.com/rust-lang-nursery/rust-clippy <-> https://github.com/serde-rs/serde (2,367,802,685 downloads)
+  ->
+    clippy_lints 0.0.212 -> serde
+    clippy_lints 0.0.212 -> serde_derive
+  <-
+    clippy <- serde_codegen 0.9.0
+    clippy <- serde_codegen_internals 0.11.0
+    clippy <- serde_macros 0.8.9
+
+https://github.com/rustcrypto/formats <-> https://github.com/rustcrypto/key-wraps (2,290,695,293 downloads)
+  ->
+    cms 0.3.0-pre.2 -> aes-kw
+  <-
+    const-oid <- aes-kw 0.3.0
+
+https://github.com/rust-lang/cc-rs <-> https://github.com/rust-lang/libc (2,275,628,426 downloads)
+  ->
+    cc 1.2.62 -> libc
+  <-
+    cc <- ctest 0.5.1
+
+https://github.com/awslabs/aws-sdk-rust <-> https://github.com/smithy-lang/smithy-rs (1,848,910,386 downloads)
+  ->
+    aws-sdk-accessanalyzer 1.108.0 -> aws-credential-types
+    aws-sdk-accessanalyzer 1.108.0 -> aws-runtime
+    aws-sdk-accessanalyzer 1.108.0 -> aws-smithy-async
+    aws-sdk-accessanalyzer 1.108.0 -> aws-smithy-http
+    aws-sdk-accessanalyzer 1.108.0 -> aws-smithy-json
+    ... 4140 more -> edges
+  <-
+    aws-sdk-signin <- aws-config 1.8.17
+    aws-sdk-sso <- aws-config 1.8.17
+    aws-sdk-ssooidc <- aws-config 1.8.17
+    aws-sdk-sts <- aws-config 1.8.17
+
+https://github.com/awslabs/smithy-rs <-> https://github.com/smithy-lang/smithy-rs (1,424,104,342 downloads)
+  ->
+    aws-smithy-cbor 0.61.8 -> aws-smithy-types
+    aws-smithy-dns 0.1.12 -> aws-smithy-runtime-api
+    aws-smithy-observability 0.2.6 -> aws-smithy-runtime-api
+    aws-smithy-wasm 0.1.11 -> aws-smithy-async
+    aws-smithy-wasm 0.1.11 -> aws-smithy-runtime-api
+    ... 1 more -> edges
+  <-
+    aws-smithy-cbor <- aws-smithy-http-server 0.66.4
+    aws-smithy-cbor <- aws-smithy-legacy-http-server 0.65.14
+    aws-smithy-observability <- aws-smithy-runtime 1.11.3
+
+https://github.com/aws/s2n-tls <-> https://github.com/smithy-lang/smithy-rs (1,404,282,755 downloads)
+  ->
+    aws-kms-tls-auth 0.0.3 -> aws-config
+  <-
+    s2n-tls <- aws-smithy-http-client 1.1.12
+    s2n-tls-hyper <- aws-smithy-http-client 1.1.12
+    s2n-tls-tokio <- aws-smithy-http-client 1.1.12
+
+https://github.com/indexmap-rs/indexmap <-> https://github.com/near/borsh-rs (1,329,579,276 downloads)
+  ->
+    indexmap 2.14.0 -> borsh
+    nam-indexmap 2.7.1-nam.0 -> borsh
+  <-
+    indexmap <- borsh 1.6.1
+
+https://github.com/rust-lang/libc <-> https://github.com/rust-lang/rust (1,246,481,472 downloads)
+  ->
+    anacrolix-libc 0.2.151 -> rustc-std-workspace-core
+    libc 0.2.186 -> rustc-std-workspace-core
+  <-
+    libc <- ra-ap-rustc_data_structures 0.28.0
+    libc <- rustc-ap-rustc_data_structures 727.0.0
+
+https://github.com/rust-lang/cfg-if <-> https://github.com/rust-lang/rust (1,112,327,000 downloads)
+  ->
+    cfg-if 1.0.4 -> rustc-std-workspace-core
+  <-
+    cfg-if <- fast-rustc-ap-rustc_data_structures 1.0.0
+    cfg-if <- fast-rustc-ap-rustc_span 1.0.0
+    cfg-if <- msiz_rustc-ap-rustc_data_structures 3.0.0
+    cfg-if <- msiz_rustc-ap-syntax_pos 3.0.0
+    cfg-if <- rustc-ap-rustc_data_structures 727.0.0
+    ... 2 more <- edges
+
+https://github.com/indexmap-rs/indexmap <-> https://github.com/rust-lang/rustc-rayon (1,099,585,205 downloads)
+  ->
+    nam-indexmap 2.7.1-nam.0 -> rustc-rayon
+  <-
+    indexmap <- rustc-rayon 0.5.1
+
+https://github.com/eyre-rs/eyre <-> https://github.com/pyo3/pyo3 (1,054,864,782 downloads)
+  ->
+    eyre 0.6.12 -> pyo3
+  <-
+    eyre <- pyo3 0.28.3
+
+https://github.com/burntsushi/memchr <-> https://github.com/rust-lang/rust (1,044,725,235 downloads)
+  ->
+    memchr 2.8.0 -> rustc-std-workspace-core
+  <-
+    memchr <- ra-ap-rustc_lexer 0.167.0
+
+https://github.com/rustls/webpki-roots <-> https://github.com/seanmonstar/reqwest (1,034,666,841 downloads)
+  ->
+    webpki-ccadb 0.2.1 -> reqwest
+  <-
+    webpki-roots <- fast_reqwest 0.11.14
+    webpki-roots <- reqwest-patched 0.12.5
+    webpki-roots <- reqwest-spider 0.12.19
+    webpki-roots <- reqwest-tor 0.12.20
+    webpki-roots <- zed-reqwest 0.12.15-zed
+
+https://github.com/paritytech/polkadot-sdk <-> https://github.com/rust-random/rngs (1,032,105,985 downloads)
+  ->
+    frame-benchmarking-cli 56.0.0 -> rand_pcg
+    pallet-contracts 48.0.0 -> rand_pcg
+    pallet-contracts-next 27.0.1 -> rand_pcg
+    pallet-revive 0.17.0 -> rand_pcg
+    sc-sysinfo 48.0.0 -> rand_pcg
+  <-
+    sp-std <- fullcodec_rand_xorshift 0.2.0
+
+https://github.com/open-telemetry/opentelemetry-rust <-> https://github.com/tokio-rs/tracing-opentelemetry (1,012,047,670 downloads)
+  ->
+    opentelemetry-appender-tracing-patched 0.29.4 -> tracing-opentelemetry
+  <-
+    opentelemetry <- tracing-opentelemetry 0.33.0
+
+https://github.com/console-rs/indicatif <-> https://github.com/rayon-rs/rayon (932,078,345 downloads)
+  ->
+    indicatif 0.18.4 -> rayon
+  <-
+    indicatif <- rayon-progress-bar 1.9.0
+
+https://github.com/anza-xyz/solana-sdk <-> https://github.com/near/borsh-rs (771,227,211 downloads)
+  ->
+    solana-address 2.6.0 -> borsh
+    solana-borsh 3.0.2 -> borsh
+    solana-compute-budget-interface 3.0.0 -> borsh
+    solana-hash 4.3.0 -> borsh
+    solana-hash-512 1.1.0 -> borsh
+    ... 5 more -> edges
+  <-
+    solana-program <- serum-borsh 0.8.1-serum.1
+
+https://github.com/akubera/bigdecimal-rs <-> https://github.com/launchbadge/sqlx (722,325,532 downloads)
+  ->
+    bigfloppa 0.3.5 -> sqlx-core
+  <-
+    bigdecimal <- msqlx-core 0.9.0-msqlx.1
+    bigdecimal <- msqlx-mysql 0.9.0-msqlx.1
+    bigdecimal <- msqlx-postgres 0.9.0-msqlx.1
+    bigdecimal <- sqlx-build-trust-core 0.7.9
+    bigdecimal <- sqlx-build-trust-postgres 0.7.9
+    ... 6 more <- edges
+
+https://github.com/rust-lang/rust <-> https://github.com/unicode-rs/unicode-width (663,687,408 downloads)
+  ->
+    fast-rustc-ap-rustc_errors 1.0.0 -> unicode-width
+    fast-rustc-ap-rustc_span 1.0.0 -> unicode-width
+    msiz_rustc-ap-rustc_errors 3.0.0 -> unicode-width
+    msiz_rustc-ap-syntax_pos 3.0.0 -> unicode-width
+    rustc-ap-rustc_cratesio_shim 520.0.0 -> unicode-width
+    ... 3 more -> edges
+  <-
+    rustc-std-workspace-core <- unicode-width 0.2.2
+
+https://github.com/actix/actix <-> https://github.com/actix/actix-net (647,177,423 downloads)
+  ->
+    actix 0.13.5 -> actix-macros
+    actix 0.13.5 -> actix-rt
+    requiem 0.9.0 -> actix-rt
+  <-
+    actix <- actix-net 0.2.6
+
+https://github.com/dudykr/ddbase <-> https://github.com/swc-project/swc (614,890,824 downloads)
+  ->
+    appcore-cli 0.2.1 -> swc_malloc
+  <-
+    is-macro <- bright_swc_css_ast 0.105.0
+    is-macro <- bright_swc_html_ast 0.24.0-alpha.1
+    par-core <- dbg-swc 54.0.0
+    par-iter <- dbg-swc 54.0.0
+    st-map <- preset_env_base 8.0.0
+    ... 37 more <- edges
+
+https://github.com/n0-computer/iroh <-> https://github.com/quinn-rs/quinn (547,185,837 downloads)
+  ->
+    iroh-bytes 0.15.0 -> quinn
+    iroh-holochain 0.95.1 -> iroh-quinn
+    iroh-holochain 0.95.1 -> iroh-quinn-proto
+    iroh-holochain 0.95.1 -> iroh-quinn-udp
+    iroh-net 0.28.2 -> iroh-quinn
+    ... 6 more -> edges
+  <-
+    sorted-index-buffer <- iroh-quinn-proto 0.15.1
+
+https://github.com/anza-xyz/solana-sdk <-> https://github.com/anza-xyz/wincode (539,045,146 downloads)
+  ->
+    solana-account 4.3.0 -> wincode
+    solana-address 2.6.0 -> wincode
+    solana-address-lookup-table-interface 3.1.0 -> wincode
+    solana-bls-signatures 3.3.0 -> wincode
+    solana-clock 3.1.0 -> wincode
+    ... 28 more -> edges
+  <-
+    solana-short-vec <- wincode 0.5.4
+    solana-short-vec <- wincode-arcium-fork 0.2.7
+
+https://github.com/dalek-cryptography/curve25519-dalek <-> https://github.com/normano/curve25519-dalek (488,083,691 downloads)
+  ->
+    xs_ed25519-dalek 2.1.2 -> xs_curve25519-dalek
+    xs_x25519-dalek 2.0.2 -> xs_curve25519-dalek
+  <-
+    curve25519-dalek-derive <- xs_curve25519-dalek 4.1.4
+
+https://github.com/akubera/bigdecimal-rs <-> https://github.com/gresau/schemars (483,478,791 downloads)
+  ->
+    bigfloppa 0.3.5 -> schemars
+  <-
+    bigdecimal <- architect-schemars 1.2.0
+    bigdecimal <- ckb_schemars 0.8.22
+    bigdecimal <- schemars 1.2.1
+
+https://github.com/bytecodealliance/wasm-tools <-> https://github.com/rust-secure-code/cargo-auditable (475,994,757 downloads)
+  ->
+    wasm-metadata 0.250.0 -> auditable-serde
+  <-
+    wasmparser <- auditable-extract 0.3.5
+
+https://github.com/arkworks-rs/algebra <-> https://github.com/arkworks-rs/snark (443,882,518 downloads)
+  ->
+    ark-curve-constraint-tests 0.6.0 -> ark-relations
+  <-
+    ark-ff <- ark-relations 0.6.0
+    ark-poly <- ark-relations 0.6.0
+    ark-serialize <- ark-relations 0.6.0
+    ark-ff <- ark-relations-zkhub 0.4.7
+    ark-ff <- ark-snark 0.6.0
+    ... 1 more <- edges
+
+https://github.com/arkworks-rs/algebra <-> https://github.com/arkworks-rs/r1cs-std (434,003,491 downloads)
+  ->
+    ark-bls12-377 0.6.0 -> ark-r1cs-std
+    ark-bn254 0.6.0 -> ark-r1cs-std
+    ark-curve-constraint-tests 0.6.0 -> ark-r1cs-std
+    ark-curve25519 0.6.0 -> ark-r1cs-std
+    ark-ed-on-bls12-377 0.6.0 -> ark-r1cs-std
+    ... 20 more -> edges
+  <-
+    ark-ec <- ark-r1cs-std 0.6.0
+    ark-ff <- ark-r1cs-std 0.6.0
+
+https://github.com/paritytech/polkadot-sdk <-> https://github.com/paritytech/subxt (432,525,988 downloads)
+  ->
+    frame-benchmarking-cli 56.0.0 -> subxt
+    frame-benchmarking-cli 56.0.0 -> subxt-signer
+    pallet-revive 0.17.0 -> subxt-signer
+    pallet-revive-eth-rpc 0.17.0 -> subxt
+    pallet-revive-eth-rpc 0.17.0 -> subxt-signer
+    ... 3 more -> edges
+  <-
+    sp-core <- gear-subxt 0.29.0
+    sp-core-hashing <- gear-subxt 0.29.0
+    sp-runtime <- gear-subxt 0.29.0
+    sp-crypto-hashing <- subxt 0.50.1
+    sp-crypto-hashing <- subxt-core 0.44.3
+    ... 8 more <- edges
+
+https://github.com/libp2p/rust-libp2p <-> https://github.com/multiformats/rust-multiaddr (393,965,927 downloads)
+  ->
+    ant-libp2p-webtransport-websys 0.4.1 -> multiaddr
+    libp2p 0.56.0 -> multiaddr
+    libp2p-core 0.43.2 -> multiaddr
+    libp2p-noise 0.46.1 -> multiaddr
+    libp2p-webtransport-websys 0.5.2 -> multiaddr
+  <-
+    libp2p-identity <- multiaddr 0.18.2
+
+https://github.com/paritytech/polkadot-sdk <-> https://github.com/paritytech/substrate (390,991,640 downloads)
+  ->
+    polkadot-sdk 2604.1.0 -> pallet-mixnet
+    polkadot-sdk 2604.1.0 -> sc-mixnet
+    polkadot-sdk 2604.1.0 -> sp-mixnet
+    sc-cli 0.59.0 -> sc-mixnet
+    sc-rpc 52.0.0 -> sc-mixnet
+    ... 1 more -> edges
+  <-
+    sc-client-api <- beefy-gadget 18.0.0
+    sc-consensus <- beefy-gadget 18.0.0
+    sc-keystore <- beefy-gadget 18.0.0
+    sc-network <- beefy-gadget 18.0.0
+    sc-network-common <- beefy-gadget 18.0.0
+    ... 206 more <- edges
+
+https://github.com/fluencelabs/trust-graph <-> https://github.com/libp2p/rust-libp2p (369,188,932 downloads)
+  ->
+    fluence-identity 0.3.0 -> fluence-fork-libp2p-core
+    fluence-keypair 0.10.4 -> libp2p-identity
+  <-
+    fluence-identity <- fluence-fork-libp2p-kad 0.29.2
+    trust-graph <- fluence-fork-libp2p-kad 0.29.2
+
+https://github.com/libp2p/rust-libp2p <-> https://github.com/maidsafe/ant-rust-libp2p (369,135,405 downloads)
+  ->
+    ant-libp2p-allow-block-list 0.4.2 -> ant-libp2p-core
+    ant-libp2p-allow-block-list 0.4.2 -> ant-libp2p-swarm
+    ant-libp2p-kad 0.47.1 -> ant-libp2p-core
+    ant-libp2p-kad 0.47.1 -> ant-libp2p-swarm
+    ant-libp2p-upnp 0.3.1 -> ant-libp2p-core
+    ... 5 more -> edges
+  <-
+    ant-libp2p-allow-block-list <- ant-libp2p 0.54.2
+    ant-libp2p-kad <- ant-libp2p 0.54.2
+    ant-libp2p-upnp <- ant-libp2p 0.54.2
+    ant-libp2p-websocket <- ant-libp2p 0.54.2
+    ant-libp2p-websocket-websys <- ant-libp2p 0.54.2
+    ... 42 more <- edges
+
+https://github.com/actix/actix <-> https://github.com/actix/actix-web (340,625,007 downloads)
+  ->
+    requiem 0.9.0 -> actix-http
+  <-
+    actix <- actix-web-actors 4.3.1+deprecated
+    requiem <- requiem-web-actors 2.0.0-r1
+
+https://github.com/anza-xyz/agave <-> https://github.com/solana-program/token-2022 (305,851,783 downloads)
+  ->
+    solana-account-decoder 4.0.0 -> spl-token-2022-interface
+    solana-rpc 4.0.0 -> spl-token-2022-interface
+    solana-transaction-status 4.0.0 -> spl-token-2022-interface
+  <-
+    solana-account-decoder <- spl-token-cli 5.5.0
+    solana-clap-v3-utils <- spl-token-cli 5.5.0
+    solana-cli-config <- spl-token-cli 5.5.0
+    solana-cli-output <- spl-token-cli 5.5.0
+    solana-client <- spl-token-cli 5.5.0
+    ... 8 more <- edges
+
+https://github.com/bytecodealliance/wit-bindgen <-> https://github.com/cpetig/wit-bindgen (301,821,736 downloads)
+  ->
+    wit-bindgen-cli 0.57.1 -> wit-bindgen-cpp
+  <-
+    wit-bindgen-c <- wit-bindgen-cpp 0.57.1
+    wit-bindgen-core <- wit-bindgen-cpp 0.57.1
+
+https://github.com/anza-xyz/agave <-> https://github.com/solana-labs/solana-program-library (296,603,559 downloads)
+  ->
+    solana-cli 4.0.0 -> spl-memo-interface
+    solana-cli-output 4.0.0 -> spl-memo-interface
+    solana-faucet 4.0.0 -> spl-memo-interface
+    solana-transaction-status 4.0.0 -> spl-memo-interface
+  <-
+    solana-account-decoder <- solana-farm-client 1.1.3
+    solana-clap-utils <- solana-farm-client 1.1.3
+    solana-cli-config <- solana-farm-client 1.1.3
+    solana-client <- solana-farm-client 1.1.3
+    solana-version <- solana-farm-client 1.1.3
+    ... 27 more <- edges
+
+https://github.com/gnomeddev/typesize <-> https://github.com/xacrimon/dashmap (276,671,684 downloads)
+  ->
+    typesize 0.1.14 -> dashmap
+  <-
+    typesize <- dashmap 6.2.1
+
+https://github.com/anza-xyz/agave <-> https://github.com/solana-program/config (276,249,381 downloads)
+  ->
+    agave-install 4.0.0 -> solana-config-interface
+    solana-account-decoder 4.0.0 -> solana-config-interface
+    solana-cli 4.0.0 -> solana-config-interface
+    solana-runtime 4.0.0 -> solana-config-interface
+    solana-stake-program 3.1.14 -> solana-config-interface
+  <-
+    solana-client <- solana-config-program-client 1.1.0
+
+https://github.com/anza-xyz/agave <-> https://github.com/anza-xyz/clone-solana-sdk (274,281,602 downloads)
+  ->
+    clone-agave-feature-set 2.2.12 -> clone-solana-epoch-schedule
+    clone-agave-feature-set 2.2.12 -> clone-solana-frozen-abi
+    clone-agave-feature-set 2.2.12 -> clone-solana-frozen-abi-macro
+    clone-agave-feature-set 2.2.12 -> clone-solana-hash
+    clone-agave-feature-set 2.2.12 -> clone-solana-pubkey
+    ... 508 more -> edges
+  <-
+    clone-solana-transaction-context <- clone-solana-sdk 2.2.2
+
+https://github.com/anza-xyz/agave <-> https://github.com/clone-solana-program/token-2022 (273,565,662 downloads)
+  ->
+    clone-solana-account-decoder 2.2.12 -> clone-spl-token-2022
+    clone-solana-ledger 2.2.12 -> clone-spl-token-2022
+    clone-solana-rpc 2.2.12 -> clone-spl-token-2022
+    clone-solana-transaction-status 2.2.12 -> clone-spl-token-2022
+  <-
+    clone-solana-zk-sdk <- clone-spl-elgamal-registry 0.1.1
+    clone-solana-zk-sdk <- clone-spl-token-2022 7.0.0
+    clone-solana-curve25519 <- clone-spl-token-confidential-transfer-ciphertext-arithmetic 0.2.1
+    clone-solana-zk-sdk <- clone-spl-token-confidential-transfer-ciphertext-arithmetic 0.2.1
+    clone-solana-curve25519 <- clone-spl-token-confidential-transfer-proof-extraction 0.2.1
+    ... 2 more <- edges
+
+https://github.com/anza-xyz/agave <-> https://github.com/anza-xyz/atlas (273,550,173 downloads)
+  ->
+    atlas-program-runtime 3.1.1 -> atlas-svm-feature-set
+    atlas-program-runtime 3.1.1 -> atlas-transaction-context
+    atlas-vote-program 3.0.0 -> atlas-transaction-context
+  <-
+    atlas-measure <- atlas-accounts-db 3.0.1
+    atlas-rayon-threadlimit <- atlas-accounts-db 3.0.1
+    atlas-measure <- atlas-bucket-map 3.0.0
+
+https://github.com/informalsystems/tendermint-rs <-> https://github.com/iqlusioninc/crates (194,577,263 downloads)
+  ->
+    tendermint 0.40.4 -> subtle-encoding
+    tendermint-proto 0.40.4 -> subtle-encoding
+    tendermint-rpc 0.40.4 -> subtle-encoding
+    tendermint-whs 0.40.3 -> subtle-encoding
+  <-
+    tendermint <- mintscan 0.4.0
+
+https://github.com/denoland/deno <-> https://github.com/gfx-rs/wgpu (183,713,962 downloads)
+  ->
+    deno_runtime 0.255.0 -> deno_webgpu
+    deno_simple_runtime 0.73.2 -> deno_webgpu
+  <-
+    deno_core <- deno_webgpu 0.214.0
+
+https://github.com/rust-lang/getopts <-> https://github.com/rust-lang/rust (182,418,432 downloads)
+  ->
+    getopts 0.2.24 -> rustc-std-workspace-core
+  <-
+    getopts <- rustc-ap-rustc_session 727.0.0
+
+https://github.com/salvo-rs/salvo <-> https://pyrossh.dev/repos/rust-embed (177,931,691 downloads)
+  ->
+    salvo-oapi 0.93.0 -> rust-embed
+    salvo-serve-static 0.93.0 -> rust-embed
+    salvo-static 0.37.9 -> rust-embed
+  <-
+    salvo <- rust-embed 8.11.0
+
+https://github.com/rust-cli/paw <-> https://github.com/texitoi/structopt (168,651,556 downloads)
+  ->
+    paw-structopt 1.0.0 -> structopt
+  <-
+    paw <- indigo-structopt 0.3.21
+    paw <- structopt 0.3.26
+
+https://github.com/gfx-rs/gfx <-> https://github.com/gfx-rs/wgpu (149,329,777 downloads)
+  ->
+    gfx-backend-dx12 0.9.1 -> d3d12
+    gfx-backend-gl 0.9.0 -> naga
+    gfx-backend-metal 0.9.1 -> naga
+    gfx-backend-vulkan 0.9.0 -> naga
+    gfx-hal 0.9.0 -> naga
+  <-
+    gfx-backend-dx11 <- cart-tmp-wgc 0.1.0
+    gfx-backend-dx12 <- cart-tmp-wgc 0.1.0
+    gfx-backend-metal <- cart-tmp-wgc 0.1.0
+    gfx-backend-vulkan <- cart-tmp-wgc 0.1.0
+    gfx-hal <- cart-tmp-wgc 0.1.0
+
+https://github.com/embarkstudios/puffin <-> https://github.com/emilk/egui (138,631,606 downloads)
+  ->
+    puffin_egui 0.30.0 -> egui
+    puffin_egui 0.30.0 -> egui_extras
+    puffin_viewer 0.23.0 -> eframe
+  <-
+    puffin <- eframe_tao 0.23.0
+    puffin <- egui-tao 0.23.0
+    puffin <- egui_glow_tao 0.23.0
+    puffin <- luminol-eframe 0.4.0
+    puffin <- luminol-egui-wgpu 0.4.0
+
+https://github.com/emilk/egui <-> https://github.com/speak2erase/luminol (131,393,705 downloads)
+  ->
+    luminol-eframe 0.4.0 -> luminol-web
+  <-
+    egui <- luminol 0.4.0
+    egui_extras <- luminol 0.4.0
+    luminol-eframe <- luminol 0.4.0
+    luminol-egui-wgpu <- luminol 0.4.0
+    egui <- luminol-config 0.4.0
+    ... 7 more <- edges
+
+https://github.com/poem-web/poem <-> https://pyrossh.dev/repos/rust-embed (117,402,398 downloads)
+  ->
+    poem 3.1.12 -> rust-embed
+  <-
+    poem <- rust-embed 8.11.0
+
+https://github.com/wasmerio/pirita <-> https://github.com/wasmerio/wasmer (104,587,917 downloads)
+  ->
+    wapm-targz-to-pirita 0.4.4 -> wasmer-config
+    wapm-to-webc 6.0.0-rc1 -> wasmer-config
+  <-
+    webc <- virtual-fs 0.702.0-alpha.2
+    webc <- wasmer-api 0.1.0
+    webc <- wasmer-backend-api 0.702.0-alpha.2
+    webc <- wasmer-c-api 7.2.0-alpha.2
+    webc <- wasmer-cli 7.2.0-alpha.2
+    ... 4 more <- edges
+
+https://github.com/dioxuslabs/dioxus <-> https://github.com/leptos-rs/leptos (96,600,170 downloads)
+  ->
+    dioxus_server_macro 0.7.0-rc.0 -> server_fn_macro
+  <-
+    dioxus-cli-config <- leptos 0.9.0-alpha
+    dioxus-devtools <- leptos 0.9.0-alpha
+    subsecond <- leptos 0.9.0-alpha
+    subsecond <- reactive_graph 0.3.0-alpha
+
+https://github.com/wez/wezterm <-> https://github.com/wezterm/wezterm (90,523,208 downloads)
+  ->
+    tabout 0.3.0 -> termwiz
+    wezterm-bidi 0.2.3 -> wezterm-dynamic
+    wezterm-color-types 0.3.0 -> wezterm-dynamic
+    wezterm-input-types 0.1.0 -> wezterm-dynamic
+    wezterm-ssh 0.4.0 -> filedescriptor
+    ... 1 more -> edges
+  <-
+    wezterm-bidi <- tattoy-wezterm-surface 0.1.0-fork.2
+    wezterm-bidi <- termwiz 0.23.3
+    wezterm-color-types <- termwiz 0.23.3
+    wezterm-input-types <- termwiz 0.23.3
+
+https://github.com/rust-lang/literal-escaper <-> https://github.com/rust-lang/rust (90,511,858 downloads)
+  ->
+    rustc-literal-escaper 0.0.7 -> rustc-std-workspace-core
+  <-
+    rustc-literal-escaper <- ra-ap-rustc_parse_format 0.167.0
+
+https://github.com/japaric/ufmt <-> https://github.com/rust-embedded/heapless (89,568,509 downloads)
+  ->
+    ufmt-utils 0.2.0 -> heapless
+  <-
+    ufmt <- heapless 0.9.3
+    ufmt-write <- heapless 0.9.3
+
+https://github.com/solana-labs/solana-program-library <-> https://github.com/solana-program/libraries (86,012,787 downloads)
+  ->
+    spl-discriminator-derive 0.2.0 -> spl-discriminator-syn
+    spl-stake-pool 2.0.3 -> spl-pod
+    spl-token-collection 0.1.0 -> spl-pod
+    spl-token-collection 0.1.0 -> spl-program-error
+    spl-token-collection 0.1.0 -> spl-type-length-value
+    ... 6 more -> edges
+  <-
+    spl-discriminator-derive <- spl-discriminator 0.5.2
+
+https://github.com/async-rs/async-std <-> https://github.com/http-rs/surf (84,236,612 downloads)
+  ->
+    async-std 1.13.2 -> surf
+  <-
+    async-std <- li-surf 2.3.3
+    async-std <- mio_surf 2.1.0
+    async-std <- surf 2.3.2
+
+https://github.com/gakonst/ethers-rs <-> https://github.com/hyperledger-solang/solang (83,734,971 downloads)
+  ->
+    ethers-solc 2.0.14 -> solang-parser
+  <-
+    ethers-core <- solang 0.3.4
+
+https://github.com/solana-foundation/anchor <-> https://github.com/solana-labs/solana-program-library (81,237,231 downloads)
+  ->
+    anchor-spl 1.0.2 -> spl-memo-interface
+  <-
+    anchor-lang <- hpl-account-compression 0.4.2-mpl.1
+    anchor-lang <- spl-account-compression 1.0.0
+
+https://github.com/bitshifter/glam-rs <-> https://github.com/koute/speedy (79,265,802 downloads)
+  ->
+    glam 0.33.0 -> speedy
+  <-
+    glam <- corro-speedy 0.8.7
+    glam <- speedy 0.8.7
+
+https://github.com/coral-xyz/anchor <-> https://github.com/solana-foundation/anchor (65,494,391 downloads)
+  ->
+    anchor-attribute-interface 0.26.0 -> anchor-syn
+    anchor-attribute-state 0.26.0 -> anchor-syn
+    bolt-anchor-attribute-access-control 0.29.1 -> anchor-syn
+    bolt-anchor-attribute-account 0.29.1 -> anchor-syn
+    bolt-anchor-attribute-constant 0.29.1 -> anchor-syn
+    ... 2 more -> edges
+  <-
+    anchor-lang-idl <- anchor-attribute-program 1.0.2
+    anchor-lang-idl <- anchor-cli 1.0.2
+    anchor-lang-idl <- anchor-lang 1.0.2
+
+https://github.com/paritytech/parity <-> https://github.com/paritytech/trie (56,284,389 downloads)
+  ->
+    keccak-hasher 0.16.0 -> hash-db
+  <-
+    keccak-hasher <- reference-trie 0.29.2
+    keccak-hasher <- trie-bench 0.42.1
+
+https://github.com/solana-labs/solana-program-library <-> https://github.com/solana-program/token-2022 (55,363,980 downloads)
+  ->
+    spl-stake-pool 2.0.3 -> spl-token-2022
+    spl-token-collection 0.1.0 -> spl-token-2022
+    spl-token-group-example 0.2.1 -> spl-token-2022
+    spl-token-metadata-example 0.3.1 -> spl-token-2022
+    spl-token-upgrade 0.1.0 -> spl-token-2022
+    ... 3 more -> edges
+  <-
+    spl-memo-interface <- spl-token-2022 11.0.0
+    spl-memo-interface <- spl-token-cli 5.5.0
+    spl-memo-interface <- spl-token-client 0.18.0
+
+https://github.com/software-mansion/scarb <-> https://github.com/starkware-libs/cairo (54,478,170 downloads)
+  ->
+    cairo-lang-macro 0.2.2 -> cairo-lang-primitive-token
+    scarb 0.6.0-alpha.1 -> cairo-lang-compiler
+    scarb 0.6.0-alpha.1 -> cairo-lang-filesystem
+    scarb 0.6.0-alpha.1 -> cairo-lang-formatter
+    scarb 0.6.0-alpha.1 -> cairo-lang-semantic
+    ... 3 more -> edges
+  <-
+    cairo-lang-macro <- cairo-lang-language-server 2.9.4
+    scarb-metadata <- cairo-lang-language-server 2.9.4
+    scarb-proc-macro-server-types <- cairo-lang-language-server 2.9.4
+    scarb-stable-hash <- cairo-lang-language-server 2.9.4
+
+https://github.com/lambdaclass/cairo-vm <-> https://github.com/starkware-libs/cairo (54,319,263 downloads)
+  ->
+    cairo-vm 3.2.0 -> cairo-lang-casm
+    cairo-vm 3.2.0 -> cairo-lang-starknet-classes
+  <-
+    cairo-vm <- cairo-execute 2.19.0-rc.0
+    cairo-vm <- cairo-lang-executable 2.19.0-rc.0
+    cairo-vm <- cairo-lang-execute-utils 2.19.0-rc.0
+    cairo-vm <- cairo-lang-runnable-utils 2.19.0-rc.0
+    cairo-vm <- cairo-lang-runner 2.19.0-rc.0
+
+https://github.com/aws/aws-lambda-rust-runtime <-> https://github.com/zenlist/serde_dynamo (49,703,762 downloads)
+  ->
+    aws_lambda_events 1.2.0 -> serde_dynamo
+  <-
+    aws_lambda_events <- serde_dynamo 4.3.0
+
+https://github.com/denoland/deno <-> https://github.com/tyrchen/deno-utils (49,289,990 downloads)
+  ->
+    deno_simple_runtime 0.73.2 -> deno-snapshot
+  <-
+    deno_core <- deno-bundler 0.6.0
+    deno_broadcast_channel <- deno-snapshot 0.6.1
+    deno_console <- deno-snapshot 0.6.1
+    deno_core <- deno-snapshot 0.6.1
+    deno_crypto <- deno-snapshot 0.6.1
+    ... 11 more <- edges
+
+https://github.com/solana-program/associated-token-account <-> https://github.com/solana-program/token-2022 (43,368,131 downloads)
+  ->
+    spl-associated-token-account 8.0.0 -> spl-token-2022-interface
+    spl-associated-token-account-mollusk-harness 1.0.0 -> spl-token-2022-interface
+  <-
+    spl-associated-token-account-interface <- spl-token-cli 5.5.0
+    spl-associated-token-account-interface <- spl-token-client 0.18.0
+
+https://github.com/bearcove/arborium <-> https://github.com/tree-sitter/tree-sitter (43,290,071 downloads)
+  ->
+    arborium 2.17.0 -> arborium-tree-sitter
+    arborium-ada 2.17.0 -> tree-sitter-language
+    arborium-agda 2.17.0 -> tree-sitter-language
+    arborium-asciidoc 2.17.0 -> tree-sitter-language
+    arborium-asciidoc_inline 0.1.3 -> tree-sitter-patched-arborium
+    ... 113 more -> edges
+  <-
+    arborium-sysroot <- arborium-tree-sitter 2.17.0
+
+https://github.com/embassy-rs/embassy <-> https://github.com/esp-rs/esp-hal (43,062,271 downloads)
+  ->
+    embassy-usb-dfu 0.3.0 -> esp32c3-hal
+  <-
+    embassy-embedded-hal <- esp-hal 1.1.1
+    embassy-futures <- esp-hal 1.1.1
+    embassy-sync <- esp-hal 1.1.1
+    embassy-usb-driver <- esp-hal 1.1.1
+    embassy-usb-synopsys-otg <- esp-hal 1.1.1
+    ... 18 more <- edges
+
+https://github.com/shadaj/tree-sitter-c2rust <-> https://github.com/tree-sitter/tree-sitter (41,440,257 downloads)
+  ->
+    tree-sitter-c2rust 0.25.2 -> tree-sitter-language
+  <-
+    tree-sitter-c2rust <- tree-sitter-highlight-wasm 0.25.9
+
+https://github.com/awslabs/metrique <-> https://github.com/tokio-rs/tokio-metrics (40,206,851 downloads)
+  ->
+    metrique-util 0.1.4 -> tokio-metrics
+  <-
+    metrique <- tokio-metrics 0.5.0
+
+https://github.com/georust/geo <-> https://github.com/georust/proj (38,628,125 downloads)
+  ->
+    geo 0.33.1 -> proj
+  <-
+    geo-types <- proj 0.31.0
+
+https://github.com/servo/font-kit <-> https://github.com/servo/pathfinder (38,367,523 downloads)
+  ->
+    deft-font-kit 0.15.0 -> pathfinder_geometry
+    deft-font-kit 0.15.0 -> pathfinder_simd
+    font-kit 0.14.3 -> pathfinder_geometry
+    font-kit 0.14.3 -> pathfinder_simd
+    zed-font-kit 0.14.1-zed -> pathfinder_geometry
+    ... 1 more -> edges
+  <-
+    font-kit <- pathfinder_canvas 0.5.0
+    font-kit <- pathfinder_text 0.5.0
+
+https://github.com/knurling-rs/defmt <-> https://github.com/probe-rs/rtt-target (33,469,618 downloads)
+  ->
+    panic-probe 1.0.0 -> rtt-target
+  <-
+    defmt <- panic-rtt-target 0.2.0
+    defmt <- rtt-target 0.6.2
+
+https://github.com/solana-program/token-2022 <-> https://github.com/subzerolabs/rialo (32,688,561 downloads)
+  ->
+    rialo-s-spl-elgamal-registry 0.4.2 -> rialo-s-account-info
+    rialo-s-spl-elgamal-registry 0.4.2 -> rialo-s-cpi
+    rialo-s-spl-elgamal-registry 0.4.2 -> rialo-s-instruction
+    rialo-s-spl-elgamal-registry 0.4.2 -> rialo-s-msg
+    rialo-s-spl-elgamal-registry 0.4.2 -> rialo-s-program-entrypoint
+    ... 54 more -> edges
+  <-
+    rialo-spl-token-2022 <- rialo-s-spl-token-group 0.4.2
+    rialo-spl-token-2022 <- rialo-s-spl-token-metadata 0.4.2
+    rialo-spl-token-2022 <- rialo-s-spl-transfer-hook 0.4.2
+
+https://github.com/embassy-rs/bt-hci <-> https://github.com/embassy-rs/embassy (30,981,443 downloads)
+  ->
+    bt-hci 0.9.0 -> embassy-sync
+    bt-hci 0.9.0 -> embassy-time
+  <-
+    bt-hci <- cyw43 0.7.0
+
+https://github.com/embassy-rs/embassy <-> https://github.com/embassy-rs/nrf-softdevice (30,946,636 downloads)
+  ->
+    embassy-boot-nrf 0.11.0 -> nrf-softdevice-mbr
+  <-
+    embassy-futures <- nrf-softdevice 0.1.0
+    embassy-sync <- nrf-softdevice 0.1.0
+
+https://github.com/capnproto/capnproto-rust <-> https://github.com/dwrensha/capnproto-rust (29,028,914 downloads)
+  ->
+    capnp-rpc 0.25.1 -> capnp-futures
+  <-
+    capnp <- capnp-futures 0.25.2
+
+https://github.com/aws/s2n-quic <-> https://github.com/aws/s2n-tls (28,040,846 downloads)
+  ->
+    s2n-quic-dc 0.80.0 -> s2n-tls
+    s2n-quic-tls 0.80.0 -> s2n-tls
+  <-
+    s2n-codec <- s2n-tls-metrics-subscriber 0.0.2
+
+https://github.com/njaard/libavif-rs <-> https://github.com/xiph/rav1e (27,962,481 downloads)
+  ->
+    libavif-sys 0.17.0+libavif.1.0.4 -> rav1e
+  <-
+    libdav1d-sys <- rav1e 0.8.1
+
+https://github.com/kanidm/compact-jwt <-> https://github.com/kanidm/webauthn-rs (27,055,635 downloads)
+  ->
+    compact_jwt 0.5.6 -> base64urlsafedata
+  <-
+    compact_jwt <- fido-mds 0.6.1-dev
+
+https://github.com/paritytech/bn <-> https://github.com/succinctlabs/sp1 (27,033,172 downloads)
+  ->
+    substrate-bn-succinct 0.6.0-v5.0.0 -> sp1-lib
+  <-
+    substrate-bn-succinct-rs <- sp1-verifier 6.2.1
+    substrate-bn-succinct-rs <- sp1-verifier-legacy 6.0.2
+
+https://github.com/linebender/skribo <-> https://github.com/servo/pathfinder (25,698,382 downloads)
+  ->
+    skribo 0.1.0 -> pathfinder_geometry
+  <-
+    skribo <- pathfinder_canvas 0.5.0
+    skribo <- pathfinder_text 0.5.0
+
+https://github.com/rustpython/parser <-> https://github.com/rustpython/rustpython (24,059,654 downloads)
+  ->
+    rustpython-ast 0.4.0 -> rustpython-literal
+    rustpython-format 0.4.0 -> rustpython-literal
+  <-
+    rustpython-parser <- rustpython_wasm 0.4.0
+
+https://github.com/quarryprotocol/quarry <-> https://github.com/solana-labs/solana-program-library (23,337,312 downloads)
+  ->
+    quarry-mine 5.2.0 -> spl-math
+    quarry-mine-ntoken 5.0.3 -> spl-math
+  <-
+    quarry-mine <- solana-farm-client 1.1.3
+    quarry-mine <- solana-farm-ctrl 1.1.3
+    quarry-mine <- solana-farm-sdk 1.1.3
+    quarry-mint-wrapper <- solana-farm-sdk 1.1.3
+    quarry-redeemer <- solana-farm-sdk 1.1.3
+    ... 3 more <- edges
+
+https://github.com/gorblin-gabana/token2022 <-> https://github.com/solana-labs/solana-program-library (23,062,657 downloads)
+  ->
+    gor22-token 1.0.0 -> spl-memo
+  <-
+    gor22-token <- token-goat 1.0.0
+
+https://github.com/cryspen/hpke-rs <-> https://github.com/cryspen/libcrux (19,454,220 downloads)
+  ->
+    hpke-rs 0.6.1 -> libcrux-sha3
+    hpke-rs-libcrux 0.6.1 -> libcrux-aead
+    hpke-rs-libcrux 0.6.1 -> libcrux-ecdh
+    hpke-rs-libcrux 0.6.1 -> libcrux-hkdf
+    hpke-rs-libcrux 0.6.1 -> libcrux-kem
+    ... 1 more -> edges
+  <-
+    hpke-rs <- libcrux 0.0.4
+
+https://github.com/dfinity/cdk-rs <-> https://github.com/dfinity/ic (18,898,138 downloads)
+  ->
+    ic-cdk 0.20.1 -> ic-error-types
+    ic-cdk-management-canister 0.1.1 -> ic-management-canister-types
+  <-
+    ic0 <- canlog 0.2.0
+    ic-cdk <- ic-canister-serve 0.1.0
+    ic-cdk <- icrc-ledger-client-cdk 0.2.0
+
+https://github.com/esp-rs/esp-hal <-> https://github.com/esp-rs/esp-pacs (17,975,666 downloads)
+  ->
+    esp-hal 1.1.1 -> esp32
+    esp-hal 1.1.1 -> esp32c2
+    esp-hal 1.1.1 -> esp32c3
+    esp-hal 1.1.1 -> esp32c5
+    esp-hal 1.1.1 -> esp32c6
+    ... 41 more -> edges
+  <-
+    xtensa-lx <- esp8266 0.6.0
+    xtensa-lx-rt <- esp8266 0.6.0
+
+https://github.com/snipsco/tract <-> https://github.com/sonos/tract (16,892,938 downloads)
+  ->
+    tract-ffi 0.23.0-dev.5 -> tract
+    tract-ffi 0.23.0-dev.5 -> tract-api
+  <-
+    tract-cuda <- tract 0.23.0-dev.5
+    tract-extra <- tract 0.23.0-dev.5
+    tract-libcli <- tract 0.23.0-dev.5
+    tract-metal <- tract 0.23.0-dev.5
+    tract-nnef <- tract 0.23.0-dev.5
+    ... 11 more <- edges
+
+https://github.com/rodrimati1992/abi_stable_crates <-> https://github.com/rodrimati1992/repr_offset_crates (14,998,052 downloads)
+  ->
+    abi_stable 0.11.3 -> repr_offset
+  <-
+    as_derive_utils <- repr_offset_derive 0.2.0
+
+https://github.com/oxidecomputer/progenitor <-> https://github.com/sammccord/progenitor (14,787,302 downloads)
+  ->
+    progenitor-middleware-macro 0.12.4 -> progenitor-middleware-impl
+  <-
+    progenitor-middleware-macro <- progenitor-middleware 0.12.4
+
+https://github.com/near/nearcore <-> https://github.com/nearprotocol/nearcore (13,927,519 downloads)
+  ->
+    near-primitives-v01 0.1.0 -> near-primitives-core-v01
+    near-primitives-v01 0.1.0 -> near-vm-errors-v3
+  <-
+    near-crypto <- near-pool 0.1.0-pre.1
+    near-primitives <- near-pool 0.1.0-pre.1
+    near-crypto <- near-runtime 4.0.0-pre.1
+    near-metrics <- near-runtime 4.0.0-pre.1
+    near-primitives <- near-runtime 4.0.0-pre.1
+    ... 8 more <- edges
+
+https://github.com/anza-xyz/mollusk <-> https://github.com/solana-program/associated-token-account (11,856,812 downloads)
+  ->
+    mollusk-svm-programs-token 0.13.0 -> spl-associated-token-account-interface
+  <-
+    mollusk-svm <- spl-associated-token-account-mollusk-harness 1.0.0
+    mollusk-svm-programs-token <- spl-associated-token-account-mollusk-harness 1.0.0
+
+https://github.com/abdolence/gcloud-sdk-rs <-> https://github.com/abdolence/secret-vault-rs (9,938,644 downloads)
+  ->
+    gcloud-sdk 0.30.0 -> secret-vault-value
+  <-
+    gcloud-sdk <- secret-vault 1.20.0
+
+https://github.com/solana-labs/solana <-> https://github.com/waffles-labs/solana (8,719,899 downloads)
+  ->
+    waffles-solana-connection-cache 1.16.0-alpha.11 -> waffles-solana-measure
+    waffles-solana-connection-cache 1.16.0-alpha.11 -> waffles-solana-metrics
+    waffles-solana-connection-cache 1.16.0-alpha.11 -> waffles-solana-net-utils
+    waffles-solana-connection-cache 1.16.0-alpha.11 -> waffles-solana-sdk
+  <-
+    waffles-solana-connection-cache <- waffles-solana-client 1.16.0-alpha.10
+    waffles-solana-connection-cache <- waffles-solana-quic-client 1.16.0-alpha.10
+    waffles-solana-connection-cache <- waffles-solana-thin-client 1.16.0-alpha.10
+    waffles-solana-connection-cache <- waffles-solana-tpu-client 1.16.0-alpha.10
+    waffles-solana-connection-cache <- waffles-solana-udp-client 1.16.0-alpha.10
+
+https://github.com/embarkstudios/crash-handling <-> https://github.com/rust-minidump/minidump-writer (8,717,162 downloads)
+  ->
+    minidumper 0.10.1 -> minidump-writer
+  <-
+    crash-context <- minidump-writer 0.12.0
+
+https://github.com/abstractsdk/cw-orchestrator <-> https://github.com/cosmwasm/cw-plus (8,627,673 downloads)
+  ->
+    cw-orch-cli 0.2.3 -> cw20
+    cw-orch-interchain 0.9.0 -> cw1
+    cw-orch-interchain 0.9.0 -> cw1-whitelist
+  <-
+    cw-orch <- abstract-cw-plus-interface 3.0.0
+    cw-orch <- abstract-cw1-subkeys 3.0.0
+    cw-orch <- abstract-cw1-whitelist 3.0.0
+    cw-orch <- abstract-cw20 3.0.0
+    cw-orch <- abstract-cw20-base 3.0.0
+    ... 6 more <- edges
+
+https://github.com/paritytech/frontier <-> https://github.com/paritytech/substrate (8,500,112 downloads)
+  ->
+    fc-consensus 2.0.0 -> fp-consensus
+  <-
+    fp-evm <- pallet-evm-precompile-blake2 1.0.0
+    fp-evm <- pallet-evm-precompile-bn128 1.0.0
+    fp-evm <- pallet-evm-precompile-dispatch 1.0.0
+    pallet-evm <- pallet-evm-precompile-dispatch 1.0.0
+    fp-evm <- pallet-evm-precompile-ed25519 1.0.0
+    ... 3 more <- edges
+
+https://github.com/wandalen/wmath <-> https://github.com/wandalen/wtools (7,978,198 downloads)
+  ->
+    math_adapter 0.3.8 -> mem_tools
+    math_adapter 0.3.8 -> meta_tools
+    wmath 0.3.8 -> meta_tools
+  <-
+    wmath <- wplot 0.1.7
+
+https://github.com/wandalen/unilang <-> https://github.com/wandalen/wtools (7,830,260 downloads)
+  ->
+    unilang 0.53.0 -> error_tools
+    unilang 0.53.0 -> former
+    unilang 0.53.0 -> mod_interface
+    unilang_parser 0.35.0 -> error_tools
+    unilang_parser 0.35.0 -> iter_tools
+    ... 1 more -> edges
+  <-
+    unilang <- genfile 0.4.0
+    unilang_parser <- unilang_instruction_parser 0.2.0
+
+https://github.com/ntex-rs/ntex <-> https://github.com/ntex-rs/ntex-h2 (7,829,444 downloads)
+  ->
+    ntex 3.9.6 -> ntex-h2
+  <-
+    ntex-bytes <- ntex-h2 3.11.1
+    ntex-codec <- ntex-h2 3.11.1
+    ntex-dispatcher <- ntex-h2 3.11.1
+    ntex-error <- ntex-h2 3.11.1
+    ntex-http <- ntex-h2 3.11.1
+    ... 5 more <- edges
+
+https://github.com/zcash/librustzcash <-> https://github.com/zcash/orchard (7,719,821 downloads)
+  ->
+    pczt 0.6.0 -> orchard
+    zcash_client_backend 0.22.0 -> orchard
+    zcash_client_sqlite 0.20.2 -> orchard
+    zcash_keys 0.13.0 -> orchard
+    zcash_primitives 0.27.1 -> orchard
+  <-
+    zcash_note_encryption <- orchard 0.13.1
+
+https://github.com/fortanix/rust-mbedtls <-> https://github.com/fortanix/rust-sgx (7,664,575 downloads)
+  ->
+    mbedtls 0.13.5 -> rs-libc
+  <-
+    mbedtls <- dcap-artifact-retrieval 0.5.2
+    mbedtls <- dcap-ql 0.4.2
+    mbedtls <- em-app 0.5.2
+    mbedtls <- pcs 0.8.3
+
+https://github.com/lightningdevkit/lightning-liquidity <-> https://github.com/lightningdevkit/rust-lightning (7,644,863 downloads)
+  ->
+    lightning-liquidity 0.2.0 -> lightning
+    lightning-liquidity 0.2.0 -> lightning-invoice
+    lightning-liquidity 0.2.0 -> lightning-macros
+    lightning-liquidity 0.2.0 -> lightning-types
+  <-
+    lightning-liquidity <- lightning-background-processor 0.2.0
+
+https://github.com/fuellabs/fuels-rs <-> https://github.com/fuellabs/sway (7,474,953 downloads)
+  ->
+    fuels-rs 0.2.1 -> forc
+    fuels-rs 0.2.1 -> sway-types
+    fuels-rs 0.2.1 -> sway-utils
+  <-
+    fuels-core <- forc-mcp 0.70.3
+    fuels-core <- forc-tx 0.71.0
+    fuels-core <- forc-util 0.71.0
+
+https://github.com/foundry-rs/foundry <-> https://github.com/hyperledger-solang/solang (7,469,164 downloads)
+  ->
+    forge-fmt 0.2.0 -> solang-parser
+    solang-forge-fmt 0.2.0 -> solang-parser
+  <-
+    solang-forge-fmt <- solang 0.3.4
+
+https://github.com/spider-rs/chromey <-> https://github.com/spider-rs/spider (7,448,245 downloads)
+  ->
+    chromey 2.49.1 -> http-global-cache
+  <-
+    chromey <- spider 2.51.197
+    chromey <- spider_agent 2.51.197
+
+https://github.com/abdolence/kms-aead-rs <-> https://github.com/abdolence/secret-vault-rs (7,388,276 downloads)
+  ->
+    kms-aead 0.25.0 -> secret-vault-value
+  <-
+    kms-aead <- secret-vault 1.20.0
+
+https://github.com/pavlo-u/solomka-chain <-> https://github.com/solana-labs/solana (7,275,224 downloads)
+  ->
+    solomka-clap-utils 1.14.12 -> solomka-remote-wallet
+    solomka-clap-utils 1.14.12 -> solomka-sdk
+    solomka-clap-v3-utils 1.14.12 -> solomka-remote-wallet
+    solomka-clap-v3-utils 1.14.12 -> solomka-sdk
+    solomka-cli-config 1.14.12 -> solomka-sdk
+  <-
+    solomka-program <- solomka-sdk 1.14.12
+    solomka-sdk-macro <- solomka-sdk 1.14.12
+
+https://github.com/zcash/librustzcash <-> https://github.com/zcash/sapling-crypto (7,179,028 downloads)
+  ->
+    pczt 0.6.0 -> sapling-crypto
+    zcash_client_backend 0.22.0 -> sapling-crypto
+    zcash_client_sqlite 0.20.2 -> sapling-crypto
+    zcash_keys 0.13.0 -> sapling-crypto
+    zcash_primitives 0.27.1 -> sapling-crypto
+    ... 1 more -> edges
+  <-
+    zcash_note_encryption <- sapling-crypto 0.7.0
+
+https://github.com/dfinity/agent-rs <-> https://github.com/dfinity/ic (7,157,041 downloads)
+  ->
+    ic-agent 0.47.3 -> ic-ed25519
+    ic-utils 0.47.3 -> ic-management-canister-types
+    icx 0.47.3 -> ic-ed25519
+    icx 0.47.3 -> pocket-ic
+  <-
+    ic-agent <- icrc-ledger-agent 0.2.0
+    ic-transport-types <- pocket-ic 13.0.0
+
+https://github.com/spider-rs/spider <-> https://github.com/spider-rs/spider_transformations (6,923,260 downloads)
+  ->
+    spider_cli 2.51.197 -> spider_transformations
+    spider_mcp 2.51.197 -> spider_transformations
+  <-
+    spider <- spider_transformations 2.39.13
+
+https://github.com/fortanix/em-client-rust <-> https://github.com/fortanix/rust-sgx (6,686,570 downloads)
+  ->
+    em-cli 0.1.0 -> sgx-isa
+  <-
+    em-client <- em-app 0.5.2
+
+https://github.com/use-ink/cargo-contract <-> https://github.com/use-ink/ink (6,622,726 downloads)
+  ->
+    cargo-contract 6.0.0-beta.2 -> ink_env
+    cargo-contract 6.0.0-beta.2 -> ink_metadata
+    contract-build 6.0.0-beta.2 -> ink_metadata
+    contract-extrinsics 6.0.0-beta.2 -> ink_env
+    contract-extrinsics 6.0.0-beta.2 -> ink_metadata
+    ... 2 more -> edges
+  <-
+    contract-build <- ink_e2e 6.0.0-beta.2
+
+https://github.com/chainsafe/forest <-> https://github.com/filecoin-project/ref-fvm (6,591,154 downloads)
+  ->
+    forest-filecoin 0.33.4 -> fvm
+    forest-filecoin 0.33.4 -> fvm_ipld_blockstore
+    forest-filecoin 0.33.4 -> fvm_ipld_encoding
+    forest-filecoin 0.33.4 -> fvm_ipld_kamt
+    forest-filecoin 0.33.4 -> fvm_shared
+  <-
+    forest_hash_utils <- fvm_ipld_hamt 0.10.6
+
+https://github.com/bitcoindevkit/bdk <-> https://github.com/bitcoindevkit/bdk_wallet (6,118,045 downloads)
+  ->
+    bdk_hwi 0.5.0 -> bdk_wallet
+  <-
+    bdk_chain <- bdk_wallet 2.4.0
+    bdk_file_store <- bdk_wallet 2.4.0
+
+https://github.com/sparsemat/sprs <-> https://github.com/vbarrielle/sprs (6,012,682 downloads)
+  ->
+    sprs_suitesparse_ldl 0.8.0 -> suitesparse_ldl_sys
+  <-
+    suitesparse-src <- suitesparse_ldl_sys 0.3.0
+
+https://github.com/orxfun/orx-concurrent-iter <-> https://github.com/orxfun/orx-split-vec (5,970,012 downloads)
+  ->
+    orx-concurrent-recursive-iter 2.0.0 -> orx-split-vec
+  <-
+    orx-concurrent-iter <- orx-split-vec 3.23.0
+
+https://github.com/orxfun/orx-concurrent-iter <-> https://github.com/orxfun/orx-fixed-vec (5,940,816 downloads)
+  ->
+    orx-concurrent-recursive-iter 2.0.0 -> orx-fixed-vec
+  <-
+    orx-concurrent-iter <- orx-fixed-vec 3.24.0
+
+https://github.com/aws/s2n-quic <-> https://github.com/camshaft/bach (5,391,842 downloads)
+  ->
+    s2n-quic-dc 0.80.0 -> bach
+    s2n-quic-platform 0.80.0 -> bach
+  <-
+    s2n-quic-core <- bach 0.1.2
+
+https://github.com/pcodec/pcodec <-> https://github.com/spiraldb/vortex (5,266,738 downloads)
+  ->
+    pco_cli 1.0.1 -> vortex
+  <-
+    pco <- vortex-btrblocks 0.72.0
+    pco <- vortex-pco 0.72.0
+
+https://github.com/ast-grep/ast-grep <-> https://github.com/ast-grep/tree-sitter-facade (4,972,529 downloads)
+  ->
+    ast-grep-napi 0.33.1 -> tree-sitter-facade-sg
+  <-
+    web-tree-sitter-sg <- tree-sitter-facade-sg 0.25.3
+
+https://github.com/197g/static-alloc <-> https://github.com/heroickatora/static-alloc (4,754,336 downloads)
+  ->
+    static-alloc 0.2.6 -> alloc-traits
+  <-
+    static-alloc <- exit-stack 0.1.0
+
+https://github.com/bearcove/arborium <-> https://github.com/facet-rs/facet (4,358,643 downloads)
+  ->
+    arborium-cli 2.17.0 -> facet
+  <-
+    arborium <- facet-showcase 0.43.0
+
+https://github.com/gnomeddev/extract_map <-> https://github.com/gnomeddev/typesize (4,193,850 downloads)
+  ->
+    extract_map 0.3.1 -> typesize
+  <-
+    extract_map <- typesize 0.1.14
+
+https://github.com/gear-tech/gear <-> https://github.com/gear-tech/sails (4,155,736 downloads)
+  ->
+    awesome-sails-access-control 0.2.0 -> sails-rs
+    awesome-sails-msg-tracker 0.2.0 -> sails-rs
+    awesome-sails-vft 0.2.0 -> sails-rs
+    awesome-sails-vft-admin 0.2.0 -> sails-rs
+    awesome-sails-vft-extension 0.2.0 -> sails-rs
+    ... 4 more -> edges
+  <-
+    gprimitives <- sails-idl-gen 1.0.0
+    gprimitives <- sails-reflect-hash 1.0.0
+    gclient <- sails-rs 1.0.0
+    gcore <- sails-rs 1.0.0
+    gear-core <- sails-rs 1.0.0
+    ... 7 more <- edges
+
+https://github.com/fuellabs/forc <-> https://github.com/fuellabs/sway (4,125,464 downloads)
+  ->
+    forc-client 0.71.2 -> forc
+    forc-client 0.71.2 -> forc-debug
+    forc-client 0.71.2 -> forc-pkg
+    forc-client 0.71.2 -> forc-tx
+    forc-client 0.71.2 -> forc-util
+    ... 6 more -> edges
+  <-
+    forc-tracing <- forc 0.71.0
+    forc-tracing <- forc-debug 0.71.0
+    forc-tracing <- forc-doc 0.71.0
+    forc-tracing <- forc-explore 0.29.0
+    forc-tracing <- forc-fmt 0.71.0
+    ... 7 more <- edges
+
+https://github.com/compio-rs/compio <-> https://github.com/compio-rs/compio-py (4,009,626 downloads)
+  ->
+    compio-tls 0.10.0-rc.2 -> compio-py-dynamic-openssl
+  <-
+    compio-log <- compio-py-dynamic-openssl 0.5.0
+
+https://github.com/gear-tech/gear <-> https://github.com/gear-tech/polkadot-sdk (3,965,394 downloads)
+  ->
+    gear-runtime-interface 1.4.2 -> gp-runtime-interface
+    gear-runtime-interface 1.4.2 -> gp-wasm-interface
+    gear-sandbox-interface 1.10.0 -> gp-runtime-interface
+    gear-sandbox-interface 1.10.0 -> gp-wasm-interface
+    gp-core 7.0.0 -> gp-externalities
+    ... 1 more -> edges
+  <-
+    sp-wasm-interface-common <- gp-wasm-interface 18.0.0-pre.1
+
+https://github.com/10xgenomics/rust-boomphf <-> https://github.com/beling/bsuccinct-rs (3,930,430 downloads)
+  ->
+    boomphf-patched 0.5.9-0 -> dyn_size_of
+  <-
+    boomphf-patched <- mphf_benchmark 0.3.6
+
+https://github.com/gear-tech/gear <-> https://github.com/gear-tech/substrate (3,914,434 downloads)
+  ->
+    gear-sandbox-host 1.10.0 -> gp-allocator
+    gp-core 7.0.0 -> gp-allocator
+  <-
+    sp-wasm-interface-common <- gear-sp-allocator 4.1.0
+    sp-wasm-interface-common <- gear-sp-wasm-interface 7.0.0
+    sp-wasm-interface-common <- gp-allocator 4.1.2
+
+https://github.com/n0-computer/iroh <-> https://github.com/n0-computer/noq (3,537,437 downloads)
+  ->
+    iroh 1.0.0-rc.0 -> noq
+    iroh 1.0.0-rc.0 -> noq-proto
+    iroh 1.0.0-rc.0 -> noq-udp
+    iroh-relay 1.0.0-rc.0 -> noq
+    iroh-relay 1.0.0-rc.0 -> noq-proto
+  <-
+    sorted-index-buffer <- noq-proto 1.0.0-rc.0
+
+https://github.com/n0-computer/iroh <-> https://github.com/n0-computer/quic-rpc (3,456,131 downloads)
+  ->
+    iroh-cli 0.28.1 -> quic-rpc
+    iroh-rpc-client 0.2.0 -> quic-rpc
+    iroh-rpc-types 0.2.0 -> quic-rpc
+  <-
+    iroh <- quic-rpc 0.20.0
+
+https://github.com/n0-computer/iroh <-> https://github.com/n0-computer/iroh-gossip (3,401,534 downloads)
+  ->
+    iroh-cli 0.28.1 -> iroh-gossip
+  <-
+    iroh <- iroh-gossip 0.99.0
+    iroh-base <- iroh-gossip 0.99.0
+
+https://github.com/n0-computer/bao-tree <-> https://github.com/n0-computer/iroh (3,396,673 downloads)
+  ->
+    bao-tree 0.16.0 -> iroh-io
+  <-
+    bao-tree <- iroh-bytes 0.15.0
+    bao-tree <- iroh-cli 0.28.1
+
+https://github.com/abstractsdk/cw-orchestrator <-> https://github.com/cosmwasm/cw-multi-test (3,384,127 downloads)
+  ->
+    cw-orch-clone-testing 0.9.2 -> clone-cw-multi-test
+    cw-orch-core 2.1.4 -> abstract-cw-multi-test
+    cw-orch-mock 0.24.4 -> abstract-cw-multi-test
+    cw-orch-publish-test 0.11.2 -> cw-multi-test
+  <-
+    cw-orch <- clone-cw-multi-test 0.6.5
+
+https://github.com/miraland-labs/miraland <-> https://github.com/miraland-labs/solarti-program-library (3,306,288 downloads)
+  ->
+    miraland-account-decoder 1.19.2 -> solarti-token
+    miraland-account-decoder 1.19.2 -> solarti-token-2022
+    miraland-account-decoder 1.19.2 -> solarti-token-group-interface
+    miraland-account-decoder 1.19.2 -> solarti-token-metadata-interface
+    miraland-cli 1.19.2 -> solarti-memo
+    ... 13 more -> edges
+  <-
+    miraland-program <- solarti-associated-token-account 2.2.0
+    miraland-program <- solarti-concurrent-merkle-tree 0.1.7
+    miraland-program <- solarti-discriminator 0.1.10
+    miraland-program <- solarti-feature-proposal 1.0.5
+    miraland-clap-utils <- solarti-feature-proposal-cli 1.2.4
+    ... 61 more <- edges
+
+https://github.com/chia-network/chia_rs <-> https://github.com/chia-network/clvm_rs (3,258,684 downloads)
+  ->
+    chia 0.44.0 -> clvmr
+    chia-consensus 0.44.0 -> clvmr
+    chia-fuzzing 0.28.1 -> clvmr
+    chia-protocol 0.44.0 -> clvmr
+    chia-puzzle-types 0.44.0 -> clvmr
+    ... 5 more -> edges
+  <-
+    chia-bls <- clvm-fuzzing 0.17.7
+    chia-sha2 <- clvm-fuzzing 0.17.7
+    chia-bls <- clvmr 0.17.7
+    chia-sha2 <- clvmr 0.17.7
+
+https://github.com/build-trust/ockam <-> https://github.com/ockam-network/ockam (3,179,420 downloads)
+  ->
+    ockam 0.150.0 -> ockam_transport_udp
+    ockam_command 0.150.0 -> ockam_api
+    ockam_command 0.150.0 -> ockam_multiaddr
+  <-
+    ockam <- ockam_api 0.93.0
+    ockam_abac <- ockam_api 0.93.0
+    ockam_core <- ockam_api 0.93.0
+    ockam_node <- ockam_api 0.93.0
+    ockam_transport_core <- ockam_api 0.93.0
+    ... 26 more <- edges
+
+https://github.com/n0-computer/iroh <-> https://github.com/n0-computer/iroh-util (3,114,261 downloads)
+  ->
+    iroh-api 0.2.0 -> iroh-util
+    iroh-bitswap 0.2.0 -> iroh-util
+    iroh-gateway 0.2.0 -> iroh-util
+    iroh-one 0.2.0 -> iroh-util
+    iroh-p2p 0.2.0 -> iroh-util
+    ... 6 more -> edges
+  <-
+    iroh <- iroh-util 0.4.0
+
+https://github.com/fluencelabs/marine <-> https://github.com/fluencelabs/marine-rs-sdk (2,616,619 downloads)
+  ->
+    marine-it-generator 0.18.0 -> marine-macro-impl
+    marine-module-info-parser 0.16.0 -> marine-rs-sdk-main
+    marine-runtime 0.37.0 -> marine-call-parameters
+    marine-runtime 0.37.0 -> marine-rs-sdk
+    marine-runtime 0.37.0 -> marine-rs-sdk-main
+    ... 1 more -> edges
+  <-
+    fluence-app-service <- marine-test-macro-impl 0.16.1
+    marine-it-parser <- marine-test-macro-impl 0.16.1
+
+https://github.com/wasmcloud/wadm <-> https://github.com/wasmcloud/wasmcloud (2,495,291 downloads)
+  ->
+    wadm 0.21.1 -> wasmcloud-control-interface
+    wadm 0.21.1 -> wasmcloud-secrets-types
+  <-
+    wadm-client <- wash 0.43.0
+    wadm-types <- wash 0.43.0
+    wadm-client <- wash-cli 0.39.0
+    wadm-types <- wash-cli 0.39.0
+    wadm-client <- wash-lib 0.33.0
+    ... 1 more <- edges
+
+https://github.com/facet-rs/facet <-> https://github.com/facet-rs/facet-format (2,488,929 downloads)
+  ->
+    facet-format-json 0.35.0 -> facet-format
+    facet-format-msgpack 0.35.0 -> facet-format
+    facet-format-postcard 0.35.0 -> facet-format
+    facet-format-toml 0.35.0 -> facet-format
+    facet-format-xml 0.35.0 -> facet-format
+    ... 4 more -> edges
+  <-
+    facet-core <- facet-asn1 0.46.1
+    facet-reflect <- facet-asn1 0.46.1
+    facet <- facet-csv 0.46.1
+    facet-core <- facet-csv 0.46.1
+    facet-reflect <- facet-csv 0.46.1
+    ... 31 more <- edges
+
+https://github.com/moonrepo/schematic <-> https://github.com/moonrepo/starbase (2,290,892 downloads)
+  ->
+    schematic 0.19.7 -> starbase_styles
+  <-
+    schematic <- starbase_id 0.3.2
+
+https://github.com/facet-rs/facet <-> https://github.com/facet-rs/facet-xml (2,213,852 downloads)
+  ->
+    facet-html 0.42.0 -> facet-xml
+    facet-kdl-legacy 0.36.0 -> facet-singularize
+  <-
+    facet <- facet-atom 0.46.0
+    facet-core <- facet-dom 0.46.0
+    facet-reflect <- facet-dom 0.46.0
+    facet <- facet-singularize 0.46.0
+    facet <- facet-svg 0.46.0
+    ... 6 more <- edges
+
+https://github.com/gz/rust-klogger <-> https://github.com/gz/rust-x86 (2,202,887 downloads)
+  ->
+    klogger 0.0.16 -> x86
+  <-
+    klogger <- x86test 0.0.5
+
+https://github.com/i18n-site/rust <-> https://github.com/js0-site/rust (2,079,161 downloads)
+  ->
+    axum_graceful_restart 0.1.5 -> kill_port
+    ghapi 0.1.10 -> ireq
+    hi 0.1.18 -> ireq
+    i18 0.1.293 -> vb
+    i18_hash 0.1.19 -> vb
+    ... 12 more -> edges
+  <-
+    aok <- add_space 0.1.19
+    xkv <- cert_by_host 0.1.8
+    aok <- citer 0.1.16
+    aok <- clap_args 0.1.8
+    xerr <- clap_args 0.1.8
+    ... 32 more <- edges
+
+https://github.com/iotaledger/bee <-> https://github.com/iotaledger/crypto.rs (2,057,444 downloads)
+  ->
+    bee-block 1.0.1 -> iota-crypto
+    bee-crypto 0.3.0 -> iota-crypto
+    bee-ledger 0.6.1 -> iota-crypto
+    bee-message 0.1.7 -> iota-crypto
+    bee-pow 0.2.1 -> iota-crypto
+  <-
+    bee-common-derive <- iota-crypto 0.23.2
+
+https://github.com/public-awesome/core <-> https://github.com/public-awesome/launchpad (2,033,054 downloads)
+  ->
+    stargaze-royalty-registry 0.3.0 -> sg721
+    stargaze-royalty-registry 0.3.0 -> sg721-base
+  <-
+    sg-std <- base-factory 3.15.0
+    sg-std <- base-minter 3.15.0
+    sg-std <- open-edition-factory 3.15.0
+    sg-std <- open-edition-minter 3.15.0
+    sg-std <- sg-controllers 3.15.0
+    ... 18 more <- edges
+
+https://github.com/pact-foundation/pact-plugins <-> https://github.com/pact-foundation/pact-reference (1,987,421 downloads)
+  ->
+    pact-plugin-driver 0.7.6 -> pact_models
+  <-
+    pact-plugin-driver <- pact_consumer 1.4.3
+    pact-plugin-driver <- pact_ffi 0.5.4
+    pact-plugin-driver <- pact_matching 2.0.3
+    pact-plugin-driver <- pact_verifier 1.3.5
+
+https://github.com/pact-foundation/pact-core-mock-server <-> https://github.com/pact-foundation/pact-reference (1,985,089 downloads)
+  ->
+    pact_mock_server 2.2.1 -> pact_matching
+    pact_mock_server 2.2.1 -> pact_models
+    pact_mock_server_cli 2.0.0 -> pact_matching
+    pact_mock_server_cli 2.0.0 -> pact_models
+  <-
+    pact_mock_server <- pact_consumer 1.4.3
+    pact_mock_server <- pact_ffi 0.5.4
+    pact_mock_server <- pact_mock_server_ffi 0.1.1
+
+https://github.com/i18n-site/rust <-> https://github.com/i18n-site/srv (1,984,206 downloads)
+  ->
+    mysql_macro 0.1.47 -> trt
+    xsmtp 0.1.19 -> trt
+  <-
+    re <- t3 0.1.21
+    xtld <- t3 0.1.21
+    aok <- trt 0.1.29
+
+https://github.com/i18n-site/lib <-> https://github.com/i18n-site/rust (1,958,242 downloads)
+  ->
+    lang 0.2.26 -> index_of
+  <-
+    lang <- cnu 0.1.16
+    lang <- ft 0.1.24
+    lang <- i18 0.1.293
+    lang <- i18_hash 0.1.19
+    lang <- i18n-site 0.2.104
+    ... 3 more <- edges
+
+https://github.com/deland-labs/core-canister <-> https://github.com/deland-labs/ex3-node (1,954,940 downloads)
+  ->
+    ex3-asset-creator-detector-client 0.17.3 -> ex3-node-types
+    ex3-asset-creator-detector-public-types 0.17.1 -> ex3-common-error-info
+    ex3-asset-creator-detector-public-types 0.17.1 -> ex3-node-types
+    ex3-asset-creator-detector-public-types 0.17.1 -> ex3-serde
+    ex3-asset-creator-detector-public-types 0.17.1 -> ex3-timestamp
+    ... 64 more -> edges
+  <-
+    ex3-balance-vault-public-types <- ex3-block-builder 0.15.29
+    ex3-blockchain-public-types <- ex3-block-builder 0.15.29
+    ex3-canister-types <- ex3-block-builder 0.15.29
+    ex3-core-registry-public-types <- ex3-block-builder 0.15.29
+    ex3-deposit-detector-public-types <- ex3-block-builder 0.15.29
+    ... 15 more <- edges
+
+https://github.com/i18n-site/rust <-> https://github.com/js0-site/xboot (1,932,254 downloads)
+  ->
+    volo_boot 0.1.5 -> static_
+    xkv 0.1.51 -> static_
+  <-
+    aok <- static_ 0.1.21
+    async_wrap <- static_ 0.1.21
+    aok <- xboot 0.1.35
+
+https://atomgit.com/i18n-in/in <-> https://github.com/i18n-site/rust (1,922,895 downloads)
+  ->
+    md_htm 0.1.0 -> rany
+  <-
+    i18_json <- i18 0.1.293
+
+https://github.com/orhun/git-cliff <-> https://github.com/release-plz/release-plz (1,864,579 downloads)
+  ->
+    git-cliff-core 2.13.1 -> next_version
+  <-
+    git-cliff-core <- release-plz 0.3.158
+    git-cliff-core <- release_plz_core 0.36.14
+
+https://github.com/psichix/spitfire <-> https://github.com/raui-labs/raui (1,862,195 downloads)
+  ->
+    spitfire-gui 0.36.14 -> raui-core
+    spitfire-gui 0.36.14 -> raui-immediate
+  <-
+    spitfire-core <- raui-app 0.70.17
+    spitfire-fontdue <- raui-app 0.70.17
+    spitfire-glow <- raui-app 0.70.17
+    spitfire-core <- raui-tesselate-renderer 0.70.17
+    spitfire-fontdue <- raui-tesselate-renderer 0.70.17
+
+https://github.com/kiffie/pic32-pac <-> https://github.com/kiffie/pic32-rs (1,858,117 downloads)
+  ->
+    pic32mx2xx 0.7.0 -> mips-rt
+    pic32mx567 0.1.0 -> mips-mcu
+    pic32mx567 0.1.0 -> mips-rt
+  <-
+    pic32mx2xx <- pic32-hal 0.13.0
+
+https://github.com/dragonflyoss/nydus <-> https://github.com/openanolis/dragonball-sandbox (1,785,302 downloads)
+  ->
+    nydus-service 0.4.0 -> dbs-allocator
+  <-
+    nydus-api <- dbs-virtio-devices 0.3.1
+    nydus-rafs <- dbs-virtio-devices 0.3.1
+
+https://github.com/bicarus-labs/elrond-sdk-erdrs <-> https://github.com/elrondnetwork/elrond-wasm-rs (1,684,820 downloads)
+  ->
+    elrond-sdk-erdrs 0.2.16 -> elrond-codec
+    elrond-sdk-erdrs 0.2.16 -> elrond-codec-derive
+  <-
+    elrond-sdk-erdrs <- elrond-interact-snippets 0.38.0
+
+https://github.com/databendlabs/openraft <-> https://github.com/drmingdrmer/openraft (1,453,442 downloads)
+  ->
+    openraft 0.10.0-alpha.20 -> openraft-rt-tokio
+  <-
+    openraft-rt <- openraft-rt-tokio 0.10.0-alpha.20
+
+https://github.com/crypto-crawler/crypto-crawler-rs <-> https://github.com/crypto-crawler/crypto-msg-parser (1,419,729 downloads)
+  ->
+    crypto-crawler 4.7.9 -> crypto-msg-parser
+    crypto-crawler 4.7.9 -> crypto-pair
+    crypto-markets 1.3.11 -> crypto-pair
+  <-
+    crypto-market-type <- crypto-contract-value 1.7.25
+    crypto-market-type <- crypto-message 1.1.21
+    crypto-msg-type <- crypto-message 1.1.21
+    crypto-market-type <- crypto-msg-parser 2.9.2
+    crypto-msg-type <- crypto-msg-parser 2.9.2
+    ... 1 more <- edges
+
+https://github.com/metaplex-foundation/metaplex-program-library <-> https://github.com/metaplex-foundation/mpl-token-auth-rules (1,412,069 downloads)
+  ->
+    mpl-auction-house 1.4.1 -> mpl-token-auth-rules
+  <-
+    lpl-token-metadata-context-derive <- lpl-token-auth-rules 1.1.0
+    mpl-token-metadata-context-derive <- mpl-token-auth-rules 1.5.1
+
+https://github.com/ethereumproject/etcommon <-> https://github.com/ethereumproject/etcommon-rs (1,335,583 downloads)
+  ->
+    etcommon 0.1.1 -> etcommon-bigint
+    etcommon 0.1.1 -> etcommon-rlp
+    etcommon-bloom 0.2.1 -> etcommon-bigint
+    etcommon-bloom 0.2.1 -> etcommon-rlp
+    etcommon-crypto 0.1.2 -> etcommon-bigint
+  <-
+    etcommon-bloom <- etcommon-block 0.5.2
+
+https://github.com/clockwork-xyz/anchor-gen <-> https://github.com/saber-hq/anchor-gen (1,229,675 downloads)
+  ->
+    clockwork-anchor-gen 0.3.2 -> clockwork-anchor-generate-cpi-interface
+  <-
+    clockwork-anchor-idl <- clockwork-anchor-generate-cpi-interface 0.3.2
+
+https://github.com/penguinliong/spirq-rs <-> https://github.com/penguinliong/spq-rs (1,229,007 downloads)
+  ->
+    spirq 1.2.2 -> spq-core
+  <-
+    spirq <- spq-spvasm 0.1.4
+
+https://github.com/rcore-os/somehal <-> https://github.com/rcore-os/tgoskits (1,200,957 downloads)
+  ->
+    pie-boot-loader-aarch64 0.3.6 -> kasm-aarch64
+    pie-boot-loader-aarch64 0.3.6 -> page-table-generic
+  <-
+    num-align <- kernutil 0.2.2
+    num-align <- page-table-generic 0.7.2
+    num-align <- rockchip-npu 0.2.0
+    num-align <- someboot 0.1.15
+
+https://github.com/golemcloud/golem <-> https://github.com/golemcloud/golem-cli (1,199,114 downloads)
+  ->
+    golem-cloud-cli 1.1.3 -> golem-wasm-rpc-stubgen
+  <-
+    golem-wasm-ast <- golem-wasm-rpc-stubgen 1.2.1
+    golem-wasm-rpc <- golem-wasm-rpc-stubgen 1.2.1
+
+https://github.com/galoymoney/cala <-> https://github.com/galoymoney/es-entity (1,161,374 downloads)
+  ->
+    cala-cel-interpreter 0.15.9 -> es-entity
+    cala-ledger 0.15.9 -> es-entity
+    cala-ledger-core-types 0.15.9 -> es-entity
+    cala-server 0.13.20 -> es-entity
+  <-
+    es-entity-macros <- es-entity 0.10.36
+
+https://github.com/rcore-os/tgoskits <-> https://github.com/starry-os/axbacktrace (1,103,225 downloads)
+  ->
+    ax-alloc 0.7.1 -> axbacktrace
+    ax-cpu 0.6.3 -> axbacktrace
+    ax-feat 0.5.15 -> axbacktrace
+    ax-runtime 0.5.15 -> axbacktrace
+    starry-kernel 0.5.11 -> axbacktrace
+  <-
+    axpanic <- axbacktrace 0.3.9
+
+https://github.com/rcore-os/tgoskits <-> https://github.com/starry-os/scope-local (1,098,639 downloads)
+  ->
+    ax-fs-ng 0.5.14 -> scope-local
+    ax-posix-api 0.5.15 -> scope-local
+    starry-kernel 0.5.11 -> scope-local
+  <-
+    ax-percpu <- scope-local 0.3.7
+
+https://github.com/arceos-hypervisor/axvisor_api <-> https://github.com/rcore-os/tgoskits (1,097,632 downloads)
+  ->
+    axvisor_api 0.5.10 -> ax-cpumask
+    axvisor_api 0.5.10 -> ax-crate-interface
+    axvisor_api 0.5.10 -> ax-memory-addr
+  <-
+    axvisor_api <- axplat-riscv64-qemu-virt-hv 0.5.7
+    axvisor_api <- riscv64-qemu-virt-hv 0.5.4
+
+https://github.com/rcore-os/tgoskits <-> https://github.com/starry-os/axpoll (1,096,433 downloads)
+  ->
+    ax-fs-ng 0.5.14 -> axpoll
+    ax-net-ng 0.6.0 -> axpoll
+    ax-task 0.5.15 -> axpoll
+    starry-kernel 0.5.11 -> axpoll
+  <-
+    ax-kspin <- axpoll 0.3.9
+
+https://github.com/arceos-hypervisor/axaddrspace <-> https://github.com/rcore-os/tgoskits (1,093,312 downloads)
+  ->
+    axaddrspace 0.5.10 -> ax-errno
+    axaddrspace 0.5.10 -> ax-lazyinit
+    axaddrspace 0.5.10 -> ax-memory-addr
+    axaddrspace 0.5.10 -> ax-memory-set
+    axaddrspace 0.5.10 -> ax-page-table-entry
+    ... 1 more -> edges
+  <-
+    axaddrspace <- loongarch_vcpu 0.5.2
+
+https://github.com/rcore-os/tgoskits <-> https://github.com/starry-os/axfs-ng-vfs (1,092,837 downloads)
+  ->
+    ax-fs-ng 0.5.14 -> axfs-ng-vfs
+    ax-net-ng 0.6.0 -> axfs-ng-vfs
+    starry-kernel 0.5.11 -> axfs-ng-vfs
+  <-
+    ax-errno <- axfs-ng-vfs 0.4.1
+
+https://github.com/rcore-os/tgoskits <-> https://github.com/starry-os/fxmac_rs (1,091,224 downloads)
+  ->
+    ax-driver-net 0.3.13 -> fxmac_rs
+  <-
+    ax-crate-interface <- fxmac_rs 0.5.1
+
+https://github.com/arceos-hypervisor/axklib <-> https://github.com/rcore-os/tgoskits (1,089,896 downloads)
+  ->
+    axklib 0.5.8 -> ax-errno
+    axklib 0.5.8 -> ax-memory-addr
+  <-
+    axklib <- ax-runtime 0.5.15
+    axklib <- axplat-dyn 0.6.1
+
+https://github.com/arceos-hypervisor/axvmconfig <-> https://github.com/rcore-os/tgoskits (1,089,350 downloads)
+  ->
+    axvmconfig 0.5.1 -> ax-errno
+  <-
+    axvmconfig <- axbuild 0.4.7
+
+https://github.com/rcore-os/tgoskits <-> https://github.com/starry-os/starry-vm (1,088,937 downloads)
+  ->
+    starry-kernel 0.5.11 -> starry-vm
+  <-
+    ax-errno <- starry-vm 0.5.8
+
+https://github.com/drivercraft/rockchip-pm <-> https://github.com/rcore-os/tgoskits (1,088,510 downloads)
+  ->
+    rockchip-pm 0.4.3 -> rdif-base
+  <-
+    rockchip-pm <- axplat-dyn 0.6.1
+
+https://github.com/arceos-hypervisor/axvcpu <-> https://github.com/rcore-os/tgoskits (1,087,918 downloads)
+  ->
+    axvcpu 0.5.8 -> ax-errno
+    axvcpu 0.5.8 -> ax-memory-addr
+    axvcpu 0.5.8 -> ax-percpu
+  <-
+    axvcpu <- loongarch_vcpu 0.5.2
+
+https://github.com/rcore-os/tgoskits <-> https://github.com/starry-os/starry-process (1,087,823 downloads)
+  ->
+    starry-kernel 0.5.11 -> starry-process
+  <-
+    ax-kspin <- starry-process 0.4.6
+    ax-lazyinit <- starry-process 0.4.6
+
+https://github.com/rcore-os/tgoskits <-> https://github.com/starry-os/starry-signal (1,085,486 downloads)
+  ->
+    starry-kernel 0.5.11 -> starry-signal
+  <-
+    ax-cpu <- starry-signal 0.6.2
+    ax-errno <- starry-signal 0.6.2
+    ax-kspin <- starry-signal 0.6.2
+
+https://github.com/fair-exchange/safecoin <-> https://github.com/fair-exchange/safecoin-program-library (1,085,210 downloads)
+  ->
+    safecoin-account-decoder 1.14.17 -> safe-token
+    safecoin-account-decoder 1.14.17 -> safe-token-2022
+    safecoin-cli-output 1.14.17 -> safe-memo
+    safecoin-client 1.14.17 -> safe-token-2022
+    safecoin-faucet 1.14.17 -> safe-memo
+    ... 4 more -> edges
+  <-
+    safecoin-program <- safe-associated-token-account 1.1.2
+    safecoin-program <- safe-feature-proposal 1.0.0
+    safecoin-program <- safe-memo 3.0.9
+    safecoin-program <- safe-token 3.5.1
+    safe-zk-token-sdk <- safe-token-2022 0.5.0
+    ... 2 more <- edges
+
+https://github.com/drivercraft/rockchip-soc <-> https://github.com/rcore-os/tgoskits (1,084,301 downloads)
+  ->
+    rockchip-soc 0.2.0 -> dma-api
+  <-
+    rockchip-soc <- axplat-dyn 0.6.1
+
+https://github.com/elliott10/axplat-riscv64-sg2002 <-> https://github.com/rcore-os/tgoskits (1,084,112 downloads)
+  ->
+    ax-plat-riscv64-sg2002 0.3.5 -> ax-config-macros
+    ax-plat-riscv64-sg2002 0.3.5 -> ax-cpu
+    ax-plat-riscv64-sg2002 0.3.5 -> ax-kspin
+    ax-plat-riscv64-sg2002 0.3.5 -> ax-lazyinit
+    ax-plat-riscv64-sg2002 0.3.5 -> ax-plat
+    ... 1 more -> edges
+  <-
+    ax-plat-riscv64-sg2002 <- starryos 0.5.11
+
+https://github.com/da0-da0/cw-dao <-> https://github.com/da0-da0/dao-contracts (990,637 downloads)
+  ->
+    stake-cw20-external-rewards 0.2.6 -> cw20-stake
+    stake-cw20-reward-distributor 0.1.0 -> cw20-stake
+  <-
+    stake-cw20-external-rewards <- cw20-stake-external-rewards 2.6.0
+    stake-cw20-reward-distributor <- cw20-stake-reward-distributor 2.6.0
+    stake-cw20 <- dao-testing 2.5.0
+
+https://github.com/myriad-dreamin/tinymist <-> https://github.com/myriad-dreamin/typst.ts (982,589 downloads)
+  ->
+    tinymist 0.14.18 -> reflexo
+    tinymist 0.14.18 -> reflexo-typst
+    tinymist 0.14.18 -> reflexo-vec2svg
+    tinymist-core 0.13.45 -> reflexo-typst
+    tinymist-render 0.14.18 -> reflexo-typst
+    ... 1 more -> edges
+  <-
+    tinymist-std <- reflexo 0.7.0-rc2
+    tinymist-world <- reflexo 0.7.0-rc2
+    tinymist-project <- reflexo-typst 0.7.0-rc2
+    tinymist-task <- reflexo-typst 0.7.0-rc2
+    tinymist-world <- reflexo-typst 0.7.0-rc2
+
+https://github.com/metaplex-foundation/florida <-> https://github.com/metaplex-foundation/metaplex-program-library (981,567 downloads)
+  ->
+    mpl-metaplex 0.1.0 -> mpl-token-vault
+  <-
+    mpl-metaplex <- mpl-nft-packs 0.1.0
+
+https://github.com/tetcoin/tetsy-common <-> https://github.com/tetcoin/trie (962,171 downloads)
+  ->
+    tetsy-triehash 0.8.6 -> tetsy-hash-db
+  <-
+    tetsy-util-mem <- tetsy-memory-db 0.26.0
+
+https://github.com/stratum-mining/stratum <-> https://github.com/stratum-mining/sv2-apps (890,701 downloads)
+  ->
+    pool_sv2 0.3.0 -> jd_server_sv2
+  <-
+    stratum-apps <- jd_server_sv2 0.2.0
+
+https://github.com/jelmer/deb822-lossless <-> https://github.com/jelmer/debian-parsers (780,212 downloads)
+  ->
+    dep3 0.2.2 -> deb822-lossless
+  <-
+    deb822-fast <- deb822-lossless 0.5.16
+    deb822-fast <- debian-control 0.3.11
+    deb822-fast <- debian-copyright 0.1.50
+
+https://github.com/fyroxengine/fyrox <-> https://github.com/mrdimas/lightmap (759,825 downloads)
+  ->
+    fyrox-impl 1.0.1 -> lightmap
+  <-
+    fyrox-math <- lightmap 0.6.0
+
+https://github.com/eternal-twin/etwin <-> https://github.com/eternalfest/eternalfest (751,599 downloads)
+  ->
+    eternalfest_auth_store 0.18.2 -> eternalfest_core
+    eternalfest_blob_store 0.18.2 -> eternalfest_core
+    eternalfest_buffer_store 0.18.2 -> eternalfest_core
+    eternalfest_file_store 0.18.2 -> eternalfest_core
+    eternalfest_services 0.18.2 -> eternalfest_core
+    ... 2 more -> edges
+  <-
+    eternalfest_blob_store <- eternalfest_cli 0.18.2
+    eternalfest_buffer_store <- eternalfest_cli 0.18.2
+    eternalfest_config <- eternalfest_cli 0.18.2
+    eternalfest_db_schema <- eternalfest_cli 0.18.2
+    eternalfest_file_store <- eternalfest_cli 0.18.2
+    ... 8 more <- edges
+
+https://github.com/anza-xyz/clone-solana-sdk <-> https://github.com/clone-solana-program/system (745,009 downloads)
+  ->
+    agave-solana-feature-gate-interface 2.2.1 -> clone-solana-system-interface
+    clone-solana-client-traits 2.2.1 -> clone-solana-system-interface
+    clone-solana-example-mocks 2.2.1 -> clone-solana-system-interface
+    clone-solana-feature-gate-interface 2.2.1 -> clone-solana-system-interface
+    clone-solana-loader-v3-interface 3.0.0 -> clone-solana-system-interface
+    ... 6 more -> edges
+  <-
+    clone-solana-decode-error <- clone-solana-system-interface 1.0.0
+    clone-solana-frozen-abi <- clone-solana-system-interface 1.0.0
+    clone-solana-frozen-abi-macro <- clone-solana-system-interface 1.0.0
+    clone-solana-instruction <- clone-solana-system-interface 1.0.0
+    clone-solana-logger <- clone-solana-system-interface 1.0.0
+    ... 3 more <- edges
+
+https://github.com/anza-xyz/clone-solana-sdk <-> https://github.com/clone-solana-program/stake (744,388 downloads)
+  ->
+    clone-solana-program 2.2.1 -> clone-solana-stake-interface
+    clone-solana-sysvar 2.2.1 -> clone-solana-stake-interface
+  <-
+    clone-solana-clock <- clone-solana-stake-interface 1.2.1
+    clone-solana-cpi <- clone-solana-stake-interface 1.2.1
+    clone-solana-decode-error <- clone-solana-stake-interface 1.2.1
+    clone-solana-frozen-abi <- clone-solana-stake-interface 1.2.1
+    clone-solana-frozen-abi-macro <- clone-solana-stake-interface 1.2.1
+    ... 4 more <- edges
+
+https://github.com/axiom-crypto/halo2-lib <-> https://github.com/axiom-crypto/snark-verifier (743,874 downloads)
+  ->
+    zkevm-hashes 0.3.0 -> snark-verifier-sdk
+  <-
+    halo2-base <- snark-verifier 0.2.3
+    halo2-ecc <- snark-verifier 0.2.3
+    halo2-base <- snark-verifier-sdk 0.2.3
+
+https://github.com/switchboard-xyz/sbv3 <-> https://github.com/switchboard-xyz/solana-sdk (732,080 downloads)
+  ->
+    sb-on-demand-schemas 0.1.3 -> switchboard-on-demand
+  <-
+    switchboard-protos <- switchboard-on-demand 0.12.1
+
+https://github.com/estokes/netidx <-> https://github.com/graphix-lang/graphix (716,779 downloads)
+  ->
+    netidx-tools 0.32.0 -> graphix-compiler
+    netidx-tools 0.32.0 -> graphix-package
+    netidx-tools 0.32.0 -> graphix-shell
+  <-
+    netidx <- graphix-compiler 0.9.0
+    netidx-core <- graphix-compiler 0.9.0
+    netidx-protocols <- graphix-compiler 0.9.0
+    netidx-value <- graphix-compiler 0.9.0
+    netidx <- graphix-lsp 0.9.0
+    ... 73 more <- edges
+
+https://github.com/swamp/semantic <-> https://github.com/swamp/swamp (713,475 downloads)
+  ->
+    swamp-semantic 0.2.31 -> swamp-attributes
+  <-
+    swamp-modules <- swamp 0.2.26
+    swamp-refs <- swamp 0.2.26
+    swamp-semantic <- swamp 0.2.26
+    swamp-modules <- swamp-analyzer 0.2.26
+    swamp-semantic <- swamp-analyzer 0.2.26
+    ... 15 more <- edges
+
+https://github.com/miraland-labs/miraplex-program-library <-> https://github.com/miraland-labs/solarti-program-library (713,386 downloads)
+  ->
+    miraplex-candy-machine 4.5.2 -> solarti-associated-token-account
+    miraplex-candy-machine 4.5.2 -> solarti-token
+    miraplex-redrop 0.1.1 -> solarti-associated-token-account
+    miraplex-redrop 0.1.1 -> solarti-token
+    miraplex-token-metadata 1.7.5 -> solarti-associated-token-account
+    ... 2 more -> edges
+  <-
+    miraplex-token-metadata <- solarti-stake-pool 0.7.1
+
+https://github.com/estokes/netidx <-> https://github.com/graphix-lang/graphix-rt (704,988 downloads)
+  ->
+    netidx-tools 0.32.0 -> graphix-rt
+  <-
+    netidx <- graphix-rt 0.9.0
+    netidx-core <- graphix-rt 0.9.0
+    netidx-protocols <- graphix-rt 0.9.0
+    netidx-value <- graphix-rt 0.9.0
+
+https://github.com/dioxuslabs/anyrender <-> https://github.com/dioxuslabs/blitz (688,136 downloads)
+  ->
+    anyrender_skia 0.8.0 -> debug_timer
+    anyrender_vello 0.10.1 -> debug_timer
+    anyrender_vello_cpu 0.12.1 -> debug_timer
+    anyrender_vello_hybrid 0.5.1 -> debug_timer
+    pixels_window_renderer 0.5.0 -> debug_timer
+    ... 1 more -> edges
+  <-
+    anyrender_vello <- blitz 0.3.0-alpha.4
+    anyrender <- blitz-dom 0.3.0-alpha.4
+    anyrender <- blitz-paint 0.3.0-alpha.4
+    anyrender_svg <- blitz-paint 0.3.0-alpha.4
+    anyrender <- blitz-shell 0.3.0-alpha.4
+    ... 4 more <- edges
+
+https://github.com/astroport-fi/astroport <-> https://github.com/astroport-fi/astroport-governance (687,465 downloads)
+  ->
+    astroport-generator 2.3.2 -> astroport-governance
+  <-
+    astroport <- astro-assembly 3.0.1
+    astroport <- astroport-emissions-controller 1.2.0
+    astroport <- astroport-emissions-controller-outpost 1.2.0
+    astroport <- astroport-governance 4.4.0
+    astroport <- astroport-voting-escrow 1.2.0
+    ... 1 more <- edges
+
+https://github.com/astroport-fi/astroport <-> https://github.com/astroport-fi/astroport_ibc (666,271 downloads)
+  ->
+    astroport-maker 1.7.0 -> astro-satellite-package
+  <-
+    astroport <- astro-satellite 1.2.1
+
+https://github.com/farm-fe/enhanced-magic-string <-> https://github.com/farm-fe/farm (653,078 downloads)
+  ->
+    enhanced-magic-string 0.0.16 -> farmfe_utils
+  <-
+    enhanced-magic-string <- farmfe_compiler 2.1.0
+    enhanced-magic-string <- farmfe_plugin_runtime 2.0.1
+
+https://codeberg.org/chrysn/coap-tools <-> https://gitlab.com/chrysn/scroll-ring (629,813 downloads)
+  ->
+    coap-message-demos 0.5.0 -> coap-scroll-ring-server
+    coap-message-demos 0.5.0 -> scroll-ring
+  <-
+    coap-message-utils <- coap-scroll-ring-server 0.2.1
+
+https://codeberg.org/chrysn/coap-tools <-> https://codeberg.org/chrysn/embedded-nal-coap (622,497 downloads)
+  ->
+    coap-message-demos 0.5.0 -> embedded-nal-coap
+  <-
+    coap-message-implementations <- embedded-nal-coap 0.1.0-alpha.6
+
+https://github.com/gnostr-org/gnostr <-> https://github.com/gnostr-org/gnostr-bins (620,395 downloads)
+  ->
+    gnostr-types 0.7.6 -> gnip44
+  <-
+    gnostr-types <- gnostr-bins 0.0.72
+
+https://github.com/celestiaorg/celestia-core-rpc-rs <-> https://github.com/eigerco/celestia-tendermint-rs (615,566 downloads)
+  ->
+    celestia-core-rpc 0.34.0 -> celestia-core
+  <-
+    celestia-core-proto <- celestia-core 0.34.0
+
+https://github.com/taceolabs/circom-helpers <-> https://github.com/taceolabs/eddsa-babyjubjub (601,166 downloads)
+  ->
+    taceo-ark-serde-compat 0.5.0 -> taceo-ark-babyjubjub
+  <-
+    taceo-ark-serde-compat <- taceo-eddsa-babyjubjub 0.5.5
+
+https://codeberg.org/chrysn/coap-request-implementations <-> https://codeberg.org/chrysn/coap-tools (600,243 downloads)
+  ->
+    coap-request-implementations 0.1.0-alpha.4 -> coap-message-utils
+  <-
+    coap-request-implementations <- coap-message-demos 0.5.0
+
+https://codeberg.org/chrysn/coap-tools <-> https://gitlab.com/chrysn/embedded-nal-minimal-coapserver (581,527 downloads)
+  ->
+    coap-message-demos 0.5.0 -> embedded-nal-minimal-coapserver
+  <-
+    coap-message-implementations <- embedded-nal-minimal-coapserver 0.5.0
+
+https://git.duniter.org/libs/dubp-rs-libs <-> https://git.duniter.org/nodes/rust/duniter-rs (578,060 downloads)
+  ->
+    dubp-block 0.58.0 -> json-pest-parser
+    dubp-documents-parser 0.58.0 -> json-pest-parser
+  <-
+    dubp-documents <- durs-network-documents 0.3.1
+    dup-crypto <- durs-network-documents 0.3.1
+
+https://github.com/rconan/dos-actors <-> https://github.com/rconan/m1-ctrl (574,992 downloads)
+  ->
+    gmt_dos-clients_m2-ctrl 4.1.0 -> gmt_m2-ctrl_asm_pid-damping
+    gmt_dos-clients_m2-ctrl 4.1.0 -> gmt_m2-ctrl_asm_positionner
+    gmt_dos-clients_m2-ctrl 4.1.0 -> gmt_m2-ctrl_asm_preshape-filter
+    gmt_dos-systems_m2 0.1.2 -> gmt_m2-ctrl_asm_pid-damping
+    gmt_dos-systems_m2 0.1.2 -> gmt_m2-ctrl_asm_positionner
+    ... 1 more -> edges
+  <-
+    gmt_dos-actors <- gmt_m1-ctrl 0.1.1
+    gmt_dos-clients_io <- gmt_m1-ctrl 0.1.1
+    gmt_dos-actors <- gmt_m1-ctrl_actuators 0.1.0
+    gmt_dos-clients_io <- gmt_m1-ctrl_actuators 0.1.0
+
+https://codeberg.org/chrysn/coap-tools <-> https://gitlab.com/chrysn/embedded-nal-minimal-coaptcpserver (558,371 downloads)
+  ->
+    coap-message-demos 0.5.0 -> embedded-nal-minimal-coaptcpserver
+  <-
+    coap-message-implementations <- embedded-nal-minimal-coaptcpserver 0.2.0
+
+https://github.com/affinidi/affinidi-tdk-rs <-> https://github.com/decentralized-identity/didwebvh-rs (550,804 downloads)
+  ->
+    affinidi-did-resolver-cache-sdk 0.8.6 -> didwebvh-rs
+    affinidi-did-resolver-cache-server 0.7.4 -> didwebvh-rs
+    affinidi-messaging-helpers 0.12.1 -> didwebvh-rs
+    affinidi-messaging-mediator 0.15.4 -> didwebvh-rs
+    did-scid 0.1.8 -> didwebvh-rs
+  <-
+    affinidi-data-integrity <- didwebvh-rs 0.5.2
+    affinidi-did-common <- didwebvh-rs 0.5.2
+    affinidi-secrets-resolver <- didwebvh-rs 0.5.2
+
+https://github.com/rconan/dos-actors <-> https://github.com/rconan/parse-monitors (542,902 downloads)
+  ->
+    gmt_dos-clients_windloads 3.1.0 -> parse-monitors
+  <-
+    gmt_dos-clients_domeseeing <- parse-monitors 0.4.1
+
+https://github.com/bp-wg/bp-esplora-client <-> https://github.com/bp-wg/bp-wallet (542,589 downloads)
+  ->
+    bp-esplora 0.12.0-rc.3 -> bp-invoice
+  <-
+    bp-esplora <- bp-util 0.11.0-beta.5
+    bp-esplora <- bp-wallet 0.12.0-rc.2
+
+https://github.com/affinidi/affinidi-tdk-rs <-> https://github.com/openvtc/verifiable-trust-infrastructure (531,797 downloads)
+  ->
+    affinidi-messaging-mediator 0.15.4 -> vta-sdk
+  <-
+    affinidi-did-resolver-cache-sdk <- cnm-cli 0.6.0
+    affinidi-crypto <- pnm-cli 0.6.0
+    affinidi-did-resolver-cache-sdk <- pnm-cli 0.6.0
+    affinidi-crypto <- vta-cli-common 0.6.0
+    affinidi-crypto <- vta-sdk 0.6.0
+    ... 16 more <- edges
+
+https://github.com/enter-tainer/typst-preview <-> https://github.com/myriad-dreamin/tinymist (517,537 downloads)
+  ->
+    tinymist-preview 0.14.18 -> tinymist-assets
+    tinymist-preview 0.14.18 -> tinymist-std
+  <-
+    tinymist-preview <- tinymist 0.14.18
+
+https://github.com/bastion-rs/artillery <-> https://github.com/bastion-rs/bastion (517,414 downloads)
+  ->
+    artillery-core 0.1.2 -> bastion-executor
+    artillery-core 0.1.2 -> bastion-utils
+    artillery-core 0.1.2 -> lightproc
+  <-
+    artillery-core <- bastion 0.4.5
+
+https://github.com/bsteffaniak/bmux <-> https://github.com/moosicbox/moosicbox (511,596 downloads)
+  ->
+    bmux_plugin_sdk 0.0.1-alpha.1 -> switchy
+  <-
+    bmux_codec <- hyperchad_shared_state_models 0.3.0
+
+https://github.com/fl03/contained <-> https://github.com/scattered-systems/scsys (486,193 downloads)
+  ->
+    contained-actors 0.1.3 -> scsys
+  <-
+    contained <- scsys-core 0.3.2
+    contained <- scsys-state 0.3.2
+    contained <- scsys-time 0.3.2
+
+https://github.com/spmadden/irox <-> https://github.com/spmadden/irox-unsafe (475,294 downloads)
+  ->
+    irox-cryptids 0.1.2 -> irox-arch-x86-64
+  <-
+    irox-enums <- irox-arch-x86-64 0.1.2
+    irox-enums_derive <- irox-arch-x86-64 0.1.2
+    irox-enums <- irox-safe-linux 0.1.2
+    irox <- irox-safe-windows 0.1.4
+    irox-structs <- irox-safe-windows 0.1.4
+
+https://github.com/pimalaya/core <-> https://github.com/pimalaya/imap-client (468,649 downloads)
+  ->
+    email-lib 0.27.0 -> imap-client
+  <-
+    rip-starttls <- imap-client 0.3.1
+
+https://github.com/internet2-org/rust-internet2 <-> https://github.com/lnp-bp/lnp-core (443,111 downloads)
+  ->
+    inet2_addr 0.9.0 -> lightning_encoding
+    internet2 0.9.0 -> lightning_encoding
+  <-
+    internet2 <- lnp-core 0.9.2
+    internet2 <- lnp2p 0.9.2
+
+https://github.com/chik-network/chik_rs <-> https://github.com/chik-network/klvm_rs (437,764 downloads)
+  ->
+    chik 0.28.1 -> klvmr
+    chik-consensus 0.28.1 -> klvmr
+    chik-fuzzing 0.28.1 -> klvmr
+    chik-protocol 0.28.1 -> klvmr
+    chik-puzzle-types 0.28.1 -> klvmr
+    ... 5 more -> edges
+  <-
+    chik-sha2 <- klvm-fuzzing 0.16.1
+    chik-bls <- klvmr 0.16.1
+    chik-sha2 <- klvmr 0.16.1
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/presentar (434,900 downloads)
+  ->
+    aprender-compute 0.34.0 -> presentar-core
+    aprender-compute 0.34.0 -> presentar-terminal
+    aprender-orchestrate 0.34.0 -> presentar
+    aprender-orchestrate 0.34.0 -> presentar-terminal
+  <-
+    trueno <- presentar-core 0.3.4
+
+https://github.com/folo-rs/folo <-> https://github.com/microsoft/oxidizer (431,276 downloads)
+  ->
+    cpulist 1.1.2 -> ohno
+    nm_otel 0.4.0 -> tick
+  <-
+    infinity_pool <- bytesbuf 0.4.2
+    new_zealand <- bytesbuf 0.4.2
+    nm <- bytesbuf 0.4.2
+    many_cpus <- thread_aware 0.7.0
+
+https://github.com/clockwork-xyz/client <-> https://github.com/clockwork-xyz/clockwork (423,476 downloads)
+  ->
+    clockwork-client 2.0.15 -> clockwork-network-program
+    clockwork-client 2.0.15 -> clockwork-thread-program
+    clockwork-client 2.0.15 -> clockwork-utils
+    clockwork-client 2.0.15 -> clockwork-webhook-program
+  <-
+    clockwork-client <- clockwork-bench 1.1.4
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/bashrs (415,890 downloads)
+  ->
+    aprender-orchestrate 0.34.0 -> bashrs
+  <-
+    aprender <- bashrs 6.66.1
+    entrenar <- bashrs 6.66.1
+    aprender <- bashrs-oracle 6.65.0
+
+https://github.com/tweag/nickel <-> https://github.com/tweag/topiary (415,546 downloads)
+  ->
+    nickel-lang-core 0.17.0 -> topiary-core
+    nickel-lang-core 0.17.0 -> topiary-queries
+  <-
+    nickel-lang-core <- topiary-cli 0.7.3
+    nickel-lang-core <- topiary-config 0.7.3
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/probar (409,713 downloads)
+  ->
+    aprender-orchestrate 0.34.0 -> jugar-probar
+    aprender-test-lib 0.34.0 -> jugar-probar-derive
+  <-
+    trueno <- jugar-probar 1.0.4
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/trueno (401,305 downloads)
+  ->
+    apr-cli 0.34.0 -> trueno-explain
+    aprender-compute 0.34.0 -> aprender-gpu
+    aprender-compute 0.34.0 -> aprender-quant
+    aprender-zram-core 0.34.0 -> aprender-gpu
+    trueno-gpu 0.5.0 -> aprender-gpu
+    ... 1 more -> edges
+  <-
+    aprender-compute <- aprender-cbtop 0.34.0
+    simular <- aprender-gpu 0.34.0
+    trueno-viz <- aprender-gpu 0.34.0
+    trueno-gpu <- trueno-cuda-edge 0.1.0
+    trueno-gpu <- trueno-explain 0.2.2
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/entrenar (401,293 downloads)
+  ->
+    apr-cli 0.34.0 -> aprender-train
+    apr-cli 0.34.0 -> aprender-train-distill
+    apr-cli 0.34.0 -> aprender-train-lora
+    aprender-orchestrate 0.34.0 -> aprender-train
+    entrenar 0.8.1 -> aprender-train
+  <-
+    alimentar <- aprender-train 0.34.0
+    aprender-core <- aprender-train 0.34.0
+    realizar <- aprender-train 0.34.0
+    trueno <- aprender-train 0.34.0
+    trueno-db <- aprender-train 0.34.0
+    ... 9 more <- edges
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/trueno-zram (399,651 downloads)
+  ->
+    apr-cli 0.34.0 -> trueno-zram-core
+    aprender-core 0.34.0 -> trueno-zram-core
+    aprender-orchestrate 0.34.0 -> trueno-ublk
+    aprender-orchestrate 0.34.0 -> trueno-zram-core
+  <-
+    renacer <- trueno-ublk 0.3.1
+    trueno-gpu <- trueno-zram-core 0.3.1
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/renacer (399,236 downloads)
+  ->
+    apr-cli 0.34.0 -> aprender-profile
+    aprender-orchestrate 0.34.0 -> aprender-profile
+    renacer 0.11.0 -> aprender-profile
+  <-
+    aprender-core <- aprender-profile 0.34.0
+    trueno <- aprender-profile 0.34.0
+    trueno-db <- aprender-profile 0.34.0
+    trueno-viz <- aprender-profile 0.34.0
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/trueno-viz (399,197 downloads)
+  ->
+    trueno-viz 0.3.0 -> aprender-viz
+  <-
+    aprender-core <- aprender-viz 0.34.0
+    realizar <- aprender-viz 0.34.0
+    repartir <- aprender-viz 0.34.0
+    trueno <- aprender-viz 0.34.0
+    trueno-db <- aprender-viz 0.34.0
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/whisper.apr (394,573 downloads)
+  ->
+    apr-cli 0.34.0 -> whisper-apr
+    aprender-orchestrate 0.34.0 -> whisper-apr
+  <-
+    apr-cli <- whisper-apr 0.2.8
+    aprender <- whisper-apr 0.2.8
+    realizar <- whisper-apr 0.2.8
+    trueno <- whisper-apr 0.2.8
+    trueno-gpu <- whisper-apr 0.2.8
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/realizar (393,877 downloads)
+  ->
+    apr-cli 0.34.0 -> aprender-serve
+    realizar 0.9.1 -> aprender-serve
+  <-
+    alimentar <- aprender-serve 0.34.0
+    aprender-core <- aprender-serve 0.34.0
+    pacha <- aprender-serve 0.34.0
+    trueno <- aprender-serve 0.34.0
+    trueno-db <- aprender-serve 0.34.0
+    ... 2 more <- edges
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/trueno-rag (393,278 downloads)
+  ->
+    trueno-rag 0.3.0 -> aprender-rag
+  <-
+    realizar <- aprender-rag 0.34.0
+    trueno <- aprender-rag 0.34.0
+    trueno-db <- aprender-rag 0.34.0
+    trueno-rag <- trueno-rag-cli 0.1.5
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/trueno-graph (392,990 downloads)
+  ->
+    aprender-compute 0.34.0 -> aprender-graph
+    aprender-orchestrate 0.34.0 -> aprender-graph
+    trueno-graph 0.2.0 -> aprender-graph
+  <-
+    aprender-core <- aprender-graph 0.34.0
+    trueno <- aprender-graph 0.34.0
+    trueno-db <- aprender-graph 0.34.0
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/repartir (392,259 downloads)
+  ->
+    repartir 2.1.0 -> aprender-distribute
+  <-
+    trueno <- aprender-distribute 0.34.0
+    trueno-db <- aprender-distribute 0.34.0
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/pacha (392,227 downloads)
+  ->
+    pacha 0.3.0 -> aprender-registry
+  <-
+    alimentar <- aprender-registry 0.34.0
+    aprender-core <- aprender-registry 0.34.0
+
+https://github.com/paiml/aprender <-> https://github.com/paiml/verificar (392,225 downloads)
+  ->
+    verificar 0.6.0 -> aprender-verify-ml
+  <-
+    aprender-core <- aprender-verify-ml 0.34.0
+    trueno <- aprender-verify-ml 0.34.0
+
+https://github.com/geph-official/geph5 <-> https://github.com/mel-project/earendil (391,629 downloads)
+  ->
+    geph5-client 0.2.102 -> nursery_macro
+    sillad-meeklike 0.1.3 -> virta
+  <-
+    picomux <- earendil 0.5.12
+    sillad <- earendil 0.5.12
+    sillad-sosistab3 <- earendil 0.5.12
+
+https://github.com/injectivelabs/cw-injective <-> https://github.com/injectivelabs/test-tube (389,868 downloads)
+  ->
+    injective-testing 1.19.0 -> injective-test-tube
+  <-
+    injective-cosmwasm <- injective-test-tube 1.19.0
+
+https://github.com/rialo-s-program/system <-> https://github.com/subzerolabs/rialo (387,589 downloads)
+  ->
+    rialo-s-system-interface 0.4.2 -> rialo-s-decode-error
+    rialo-s-system-interface 0.4.2 -> rialo-s-instruction
+    rialo-s-system-interface 0.4.2 -> rialo-s-logger
+    rialo-s-system-interface 0.4.2 -> rialo-s-pubkey
+  <-
+    rialo-s-system-interface <- rialo-rex-wasm-v1-loader-interface 0.4.2
+    rialo-s-system-interface <- rialo-s-bpf-loader-program 0.4.2
+    rialo-s-system-interface <- rialo-s-client-traits 0.4.2
+    rialo-s-system-interface <- rialo-s-config-program 0.4.2
+    rialo-s-system-interface <- rialo-s-cost-model 0.4.2
+    ... 11 more <- edges
+
+https://github.com/rialo-s-program/stake <-> https://github.com/subzerolabs/rialo (386,370 downloads)
+  ->
+    rialo-s-stake-interface 0.4.2 -> rialo-s-clock
+    rialo-s-stake-interface 0.4.2 -> rialo-s-cpi
+    rialo-s-stake-interface 0.4.2 -> rialo-s-decode-error
+    rialo-s-stake-interface 0.4.2 -> rialo-s-instruction
+    rialo-s-stake-interface 0.4.2 -> rialo-s-program-error
+    ... 2 more -> edges
+  <-
+    rialo-s-stake-interface <- rialo-s-program 0.4.2
+
+https://github.com/yozuk/yozuk <-> https://github.com/yozuk/yozuk-modelgen (354,476 downloads)
+  ->
+    yozuk 0.22.11 -> yozuk-model
+  <-
+    yozuk-helper-english <- yozuk-model 0.22.11
+    yozuk-sdk <- yozuk-model 0.22.11
+
+https://github.com/nightmare-vortex/heap-array <-> https://github.com/simd-lite/simd-json-derive (332,700 downloads)
+  ->
+    heap-array 0.1.9 -> simd-json-derive
+  <-
+    heap-array <- simd-json-derive 0.18.0
+
+https://github.com/haydnv/tinychain <-> https://github.com/tinychain-inc/txfs (328,963 downloads)
+  ->
+    tc-error 0.13.1 -> txfs
+    tc-transact 0.21.1 -> txfs
+  <-
+    txn_lock <- txfs 0.5.2
+
+https://github.com/john-sharratt/ate <-> https://github.com/john-sharratt/tokera (316,901 downloads)
+  ->
+    atefs 1.10.0 -> tokera
+  <-
+    ate <- tokera 1.3.0
+    ate-auth <- tokera 1.3.0
+    ate-files <- tokera 1.3.0
+    wasm-bus <- tokera 1.3.0
+    wasm-bus-fuse <- tokera 1.3.0
+    ... 4 more <- edges
+
+https://github.com/dusk-network/plonk <-> https://github.com/kogarashinetwork/kogarashi (308,457 downloads)
+  ->
+    zkplonk 0.0.1 -> bls-12-381
+    zkplonk 0.0.1 -> ec-pairing
+    zkplonk 0.0.1 -> jub-jub
+    zkplonk 0.0.1 -> poly-commit
+    zkplonk 0.0.1 -> zksnarks
+    ... 1 more -> edges
+  <-
+    zkplonk <- zkrollup 0.0.1
+
+https://github.com/lemonrock/dpdk <-> https://github.com/lemonrock/network (283,669 downloads)
+  ->
+    dpdk-core 0.1.5 -> network-packet
+    dpdk-ethernet 0.1.10 -> network-collections
+    dpdk-ethernet 0.1.10 -> network-ethernet
+    dpdk-ethernet 0.1.10 -> network-time
+    dpdk-flow 0.1.0 -> network-address-resolution-protocol
+    ... 8 more -> edges
+  <-
+    dpdk-sys <- network-address-resolution-protocol 0.1.2
+    dpdk-unix <- network-collections 0.1.9
+    dpdk-sys <- network-ethernet 0.1.9
+    dpdk-sys <- network-internet-control-message-protocol 0.1.15
+    dpdk-sys <- network-internet-protocol 0.1.10
+
+https://github.com/carter12s/roslibrust <-> https://github.com/roslibrust/roslibrust (282,690 downloads)
+  ->
+    roslibrust_codegen 0.21.0 -> roslibrust_common
+  <-
+    roslibrust_codegen <- roslibrust 0.21.0
+    roslibrust_codegen_macro <- roslibrust 0.21.0
+
+https://github.com/bram209/leptosfmt <-> https://github.com/bram209/prettyplease (275,501 downloads)
+  ->
+    leptosfmt-formatter 0.1.33 -> leptosfmt-prettyplease
+  <-
+    leptosfmt-pretty-printer <- leptosfmt-prettyplease 0.1.33
+
+https://github.com/notedge/notedown-rs <-> https://github.com/nyar-lang/notedown-rs (260,997 downloads)
+  ->
+    notedown_parser 0.12.0 -> notedown-pest
+  <-
+    notedown_parser <- notedown_fmt 0.3.2
+    text-utils <- notedown_fmt 0.3.2
+    notedown_ast <- notedown_zola 1.0.0
+
+https://github.com/phantomical/perf-event <-> https://github.com/phantomical/perf-event-data (248,636 downloads)
+  ->
+    perf-event2 0.7.4 -> perf-event-data
+  <-
+    perf-event-open-sys2 <- perf-event-data 0.1.8
+
+https://github.com/classic-terra/classic-rust <-> https://github.com/osmosis-labs/test-tube (248,351 downloads)
+  ->
+    classic-test-tube 0.2.1 -> classic-core-test-tube
+  <-
+    classic-rust <- classic-core-test-tube 0.2.0
+
+https://github.com/cypherstack/epic <-> https://github.com/mimblewimble/epic (239,837 downloads)
+  ->
+    cs_epic_api 0.0.1 -> cs_epic_chain
+    cs_epic_api 0.0.1 -> cs_epic_p2p
+    cs_epic_api 0.0.1 -> cs_epic_pool
+    cs_epic_api 0.0.1 -> cs_epic_util
+    cs_epic_config 1.0.0 -> cs_epic_p2p
+    ... 6 more -> edges
+  <-
+    cs_epic_keychain <- cs_epic_chain 0.0.1
+    cs_epic_keychain <- cs_epic_pool 0.0.1
+
+https://github.com/anza-xyz/atlas-sdk <-> https://github.com/atlaschainorg/atlas-sdk (236,303 downloads)
+  ->
+    atlas-account 3.2.0 -> atlas-clock
+    atlas-bls-signatures 1.0.0 -> atlas-signature
+    atlas-bls-signatures 1.0.0 -> atlas-signer
+    atlas-rent-collector 3.0.0 -> atlas-clock
+    atlas-rent-collector 3.0.0 -> atlas-epoch-schedule
+    ... 13 more -> edges
+  <-
+    atlas-frozen-abi <- atlas-address-lookup-table-interface 3.0.0
+    atlas-frozen-abi-macro <- atlas-address-lookup-table-interface 3.0.0
+    atlas-instruction <- atlas-address-lookup-table-interface 3.0.0
+    atlas-instruction-error <- atlas-address-lookup-table-interface 3.0.0
+    atlas-pubkey <- atlas-address-lookup-table-interface 3.0.0
+    ... 198 more <- edges
+
+https://github.com/zephyrchien/kaminari <-> https://github.com/zhboner/realm (217,353 downloads)
+  ->
+    kaminari-cmd 0.6.1 -> realm_io
+    kaminari-cmd 0.6.1 -> realm_syscall
+  <-
+    kaminari <- realm_core 0.5.1
+
+https://codeberg.org/openpgp-card/openpgp-card <-> https://gitlab.com/openpgp-card/openpgp-card (215,251 downloads)
+  ->
+    card-backend-pcsc 0.5.1 -> card-backend
+    openpgp-card 0.6.1 -> card-backend
+  <-
+    openpgp-card <- openpgp-card-sequoia 0.2.2
+
+https://github.com/dusk-network/plonk <-> https://github.com/zero-network/zero (210,742 downloads)
+  ->
+    zero-plonk 0.1.10 -> zero-pairing
+  <-
+    zero-plonk <- zero-network 0.1.10
+
+https://github.com/mech-lang/mech <-> https://github.com/mech-lang/syntax (208,830 downloads)
+  ->
+    mech 0.3.5 -> mech-syntax
+    mech-wasm 0.3.5 -> mech-syntax
+  <-
+    mech-core <- mech-syntax 0.3.5
+
+https://github.com/memflow/memflow <-> https://github.com/memflow/memflow-win32 (205,810 downloads)
+  ->
+    memflow-win32-ffi 0.1.5 -> memflow-win32
+  <-
+    memflow <- memflow-win32 0.2.0
+    memflow <- memflow-win32-defs 0.2.0
+
+https://github.com/cypherstack/epic <-> https://github.com/epiccash/epic (184,607 downloads)
+  ->
+    cs_epic_api 0.0.1 -> cs_epic_core
+    cs_epic_api 0.0.1 -> cs_epic_store
+    cs_epic_config 1.0.0 -> cs_epic_core
+    cs_epic_servers 1.0.0 -> cs_epic_core
+    cs_epic_servers 1.0.0 -> cs_epic_store
+  <-
+    cs_epic_keychain <- cs_epic_core 0.0.1
+
+https://github.com/mech-lang/mech <-> https://github.com/mech-machines/math (181,916 downloads)
+  ->
+    mech-interpreter 0.3.5 -> mech-math
+  <-
+    mech-core <- mech-math 0.3.5
+
+https://github.com/mech-lang/mech <-> https://github.com/mech-machines/matrix (177,965 downloads)
+  ->
+    mech-interpreter 0.3.5 -> mech-matrix
+  <-
+    mech-core <- mech-matrix 0.3.5
+
+https://github.com/mech-lang/mech <-> https://github.com/mech-machines/range (176,539 downloads)
+  ->
+    mech-interpreter 0.3.5 -> mech-range
+  <-
+    mech-core <- mech-range 0.3.5
+
+https://github.com/mech-lang/mech <-> https://github.com/mech-machines/stats (176,428 downloads)
+  ->
+    mech-interpreter 0.3.5 -> mech-stats
+  <-
+    mech-core <- mech-stats 0.3.5
+
+https://github.com/mech-lang/mech <-> https://github.com/mech-machines/logic (176,338 downloads)
+  ->
+    mech-interpreter 0.3.5 -> mech-logic
+  <-
+    mech-core <- mech-logic 0.3.5
+
+https://github.com/js0-site/rust <-> https://github.com/js0/rust (171,785 downloads)
+  ->
+    cert_by_host 0.1.8 -> ssl_trait
+    site_log 0.1.11 -> site_log_derive
+    smtp_recv 0.1.65 -> ssl_trait
+    smtp_srv 0.2.29 -> ssl_trait
+    tosql 0.1.16 -> tosql_linkme
+    ... 1 more -> edges
+  <-
+    listen_signal <- systemd_reload 0.1.12
+    kind2sql <- to_mysql 0.1.6
+    vb <- to_mysql 0.1.6
+    kind2sql <- tosql_meta 0.2.2
+
+https://gitlab.com/sequoia-pgp/sequoia-key-store <-> https://gitlab.com/sequoia-pgp/sequoia-keystore (170,422 downloads)
+  ->
+    sequoia-keystore-softkeys 0.8.0-pqc.1 -> sequoia-keystore-backend
+  <-
+    sequoia-keystore-softkeys <- sequoia-keystore 0.7.2
+
+https://github.com/nash-io/nash-rust <-> https://github.com/nash-io/openlimits (170,251 downloads)
+  ->
+    nash-native-client 0.3.0 -> openlimits-exchange
+    nash-protocol 0.3.0 -> openlimits-exchange
+  <-
+    nash-native-client <- openlimits-nash 0.3.0
+    nash-protocol <- openlimits-nash 0.3.0
+
+https://github.com/js0-dns/rust <-> https://github.com/js0-site/rust (169,838 downloads)
+  ->
+    idoq 0.1.10 -> dns_parse
+    idoq 0.1.10 -> idns
+    idot 0.1.2 -> dns_parse
+    idot 0.1.2 -> idns
+  <-
+    idot <- smtp_recv 0.1.65
+    idot <- smtp_send 0.1.33
+
+https://github.com/mech-lang/mech <-> https://github.com/mech-machines/io (167,128 downloads)
+  ->
+    mech-interpreter 0.3.5 -> mech-io
+  <-
+    mech-core <- mech-io 0.3.5
+
+https://github.com/mech-lang/mech <-> https://github.com/mech-machines/combinatorics (166,093 downloads)
+  ->
+    mech-interpreter 0.3.5 -> mech-combinatorics
+  <-
+    mech-core <- mech-combinatorics 0.3.5
+
+https://github.com/epiccash/epic <-> https://github.com/mimblewimble/epic (164,706 downloads)
+  ->
+    cs_epic_core 0.0.1 -> cs_epic_util
+    cs_epic_store 0.0.1 -> cs_epic_util
+    stack_test_epic_core 3.0.3 -> stack_test_epic_util
+    stack_test_epic_keychain 3.0.3 -> stack_test_epic_util
+    stack_test_epic_store 3.0.3 -> stack_test_epic_util
+  <-
+    cs_epic_core <- cs_epic_chain 0.0.1
+    cs_epic_store <- cs_epic_chain 0.0.1
+    cs_epic_core <- cs_epic_p2p 0.0.1
+    cs_epic_store <- cs_epic_p2p 0.0.1
+    cs_epic_core <- cs_epic_pool 0.0.1
+    ... 19 more <- edges
+
+https://github.com/mech-lang/mech <-> https://github.com/mech-machines/compare (164,699 downloads)
+  ->
+    mech-interpreter 0.3.5 -> mech-compare
+    mech-interpreter 0.3.5 -> mech-string
+  <-
+    mech-core <- mech-compare 0.3.5
+    mech-core <- mech-string 0.3.5
+
+https://github.com/kellerkindt/asn1rs <-> https://github.com/kellerkindt/asn1rs-proc (162,732 downloads)
+  ->
+    asn1rs 0.3.1 -> asn1rs-macros
+  <-
+    asn1rs-model <- asn1rs-macros 0.3.1
+
+https://github.com/deepcausality-rs/deep_causality <-> https://github.com/deepcausality/deep_causality.rs (160,748 downloads)
+  ->
+    deep_causality_topology 0.5.1 -> deep_causality_haft
+    deep_causality_topology 0.5.1 -> deep_causality_metric
+    deep_causality_topology 0.5.1 -> deep_causality_multivector
+    deep_causality_topology 0.5.1 -> deep_causality_num
+    deep_causality_topology 0.5.1 -> deep_causality_rand
+    ... 2 more -> edges
+  <-
+    deep_causality_topology <- deep_causality_effects 0.0.7
+    deep_causality_topology <- deep_causality_physics 0.5.2
+
+https://github.com/mech-lang/mech <-> https://github.com/mech-machines/set (157,574 downloads)
+  ->
+    mech-interpreter 0.3.5 -> mech-set
+  <-
+    mech-core <- mech-set 0.3.5
+
+https://gitlab.com/Zer1t0/kerbeiros <-> https://gitlab.com/Zer1t0/kerbeiros/kerberos_ccache (149,449 downloads)
+  ->
+    kerbeiros 0.2.3 -> kerberos_ccache
+  <-
+    kerberos_asn1 <- kerberos_ccache 0.0.8
+    kerberos_constants <- kerberos_ccache 0.0.8
+
+https://gitee.com/unmp/unmp.example.rust <-> https://gitee.com/unmp/unmp.rust (149,338 downloads)
+  ->
+    unmp-center 0.1.2 -> unmp
+    unmp-link-redis 0.7.0 -> unmp
+    unmp-link-redis 0.7.0 -> unmp-link
+    unmp-link-serial 0.7.0 -> unmp
+    unmp-link-serial 0.7.0 -> unmp-link
+    ... 6 more -> edges
+  <-
+    unmp-id <- unmp 0.7.3
+
+https://github.com/nimble-rust/nimble <-> https://github.com/nimble-rust/protocol (146,358 downloads)
+  ->
+    nimble-client 0.0.17-dev -> nimble-protocol
+    nimble-client-connecting 0.0.12-dev -> nimble-protocol
+    nimble-client-logic 0.0.17-dev -> nimble-protocol
+    nimble-host 0.0.17-dev -> nimble-protocol
+    nimble-host-logic 0.0.17-dev -> nimble-protocol
+  <-
+    nimble-blob-stream <- nimble-protocol 0.0.17-dev
+    nimble-step-map <- nimble-protocol 0.0.17-dev
+
+https://github.com/hid-io/hid-io-core <-> https://github.com/kiibohd/kiibohd-core (143,240 downloads)
+  ->
+    hid-io-protocol 0.1.6 -> kll-core
+  <-
+    hid-io-protocol <- kiibohd-hid-io 0.1.6
+    hid-io-protocol <- kiibohd-hid-io-ffi 0.1.0
+
+https://github.com/maplibre/maplibre-tile-spec <-> https://github.com/maplibre/martin (141,943 downloads)
+  ->
+    mlt 0.1.14 -> martin-tile-utils
+    mlt 0.1.14 -> mbtiles
+  <-
+    mlt-core <- martin 1.10.1
+
+https://github.com/nimble-rust/nimble <-> https://github.com/piot/datagram-chunker (141,539 downloads)
+  ->
+    nimble-client 0.0.17-dev -> datagram-chunker
+    nimble-host 0.0.17-dev -> datagram-chunker
+  <-
+    hexify <- datagram-chunker 0.0.2
+
+https://github.com/cypherstack/epic-wallet <-> https://github.com/mimblewimble/epic-wallet (140,061 downloads)
+  ->
+    cs_epic_wallet_api 1.0.0 -> cs_epic_wallet_libwallet
+    cs_epic_wallet_controller 1.0.0 -> cs_epic_wallet_libwallet
+    cs_epic_wallet_impls 1.0.0 -> cs_epic_wallet_libwallet
+  <-
+    cs_epic_wallet_config <- cs_epic_wallet_libwallet 1.0.1
+    cs_epic_wallet_util <- cs_epic_wallet_libwallet 1.0.1
+
+https://github.com/googlefonts/fontc <-> https://github.com/googlefonts/fontmake-rs (139,901 downloads)
+  ->
+    fontc 0.6.0 -> fontbe
+  <-
+    fea-rs <- fontbe 0.5.0
+    fontdrasil <- fontbe 0.5.0
+    fontir <- fontbe 0.5.0
+
+https://github.com/schell/crabslab <-> https://github.com/schell/renderling (131,885 downloads)
+  ->
+    crabslab 0.6.6 -> crabslab-derive
+  <-
+    crabslab <- renderling 0.4.9
+    crabslab <- renderling_ui 0.3.4
+
+https://github.com/rise0chen/async_ach <-> https://github.com/rise0chen/clock_source (130,494 downloads)
+  ->
+    async_ach-watch 0.1.4 -> async-tick
+  <-
+    async_ach-waker <- async-tick 0.1.8
+
+https://github.com/bmbper/bmbp_marco <-> https://github.com/bmbper/bmbp_rdbc (125,456 downloads)
+  ->
+    bmbp_marco_rdbc 0.0.18 -> bmbp_rdbc_type
+  <-
+    bmbp_marco_util <- bmbp_rdbc_marco 0.2.8
+
+https://github.com/pevers/nosleep <-> https://github.com/pevers/nosleep-mac-sys (124,822 downloads)
+  ->
+    nosleep 0.2.1 -> nosleep-mac-sys
+  <-
+    nosleep-types <- nosleep-mac-sys 0.2.1
+
+https://github.com/nyar-lang/nyarnative <-> https://github.com/nyar-vm/valkyrie.rs (121,964 downloads)
+  ->
+    valkyrie-antlr 0.0.1 -> valkyrie-ast
+    valkyrie-antlr 0.0.1 -> valkyrie-error
+    valkyrie-parser 0.2.5 -> valkyrie-ast
+  <-
+    valkyrie-parser <- valkyrie-types 0.0.8
+
+https://gitee.com/unmp/unmp-center <-> https://gitee.com/unmp/unmp.example.rust (103,988 downloads)
+  ->
+    unmp-center-core 0.1.3 -> unmp-id
+  <-
+    unmp-center-core <- unmp-center 0.1.2
+
+https://github.com/antialize/qusql <-> https://github.com/antialize/sqlx-type (103,743 downloads)
+  ->
+    qusql-sqlx-type 0.2.1 -> qusql-sqlx-type-macro
+  <-
+    qusql-type <- qusql-sqlx-type-macro 0.2.1
+
+https://github.com/logicalshift/flo_draw <-> https://github.com/logicalshift/flowbetween (102,653 downloads)
+  ->
+    flo_draw 0.3.1 -> flo_render
+    flo_render_canvas 0.3.1 -> flo_render
+  <-
+    flo_canvas <- flo 0.1.0
+    flo_canvas <- flo_anim_sqlite 0.1.0
+    flo_canvas <- flo_animation 0.1.0
+    flo_canvas <- flo_http_ui 0.1.0
+    flo_canvas <- flo_render 0.3.1
+    ... 2 more <- edges
+
+https://github.com/cloudflare/moq-rs <-> https://github.com/englishm/moq-rs (101,506 downloads)
+  ->
+    moq-pub 0.8.14 -> moq-catalog
+    moq-pub 0.8.14 -> moq-native-ietf
+    moq-relay-ietf 0.7.18 -> moq-native-ietf
+    moq-sub 0.4.8 -> moq-catalog
+    moq-sub 0.4.8 -> moq-native-ietf
+    ... 1 more -> edges
+  <-
+    moq-transport <- moq-clock-ietf 0.6.14
+    moq-transport <- moq-dir 0.3.4
+    moq-transport <- moq-native-ietf 0.8.0
+
+https://github.com/haha421/rxqlite <-> https://github.com/haha421/sqlx-sqlite-cipher (92,128 downloads)
+  ->
+    rxqlite 0.1.24 -> sqlx-sqlite-cipher
+    rxqlite-sqlx-common 0.1.7 -> sqlx-sqlite-cipher
+  <-
+    rxqlite-notification <- sqlx-sqlite-cipher 0.7.8
+
+https://github.com/spearow/coaster <-> https://github.com/spearow/juice (91,973 downloads)
+  ->
+    coaster 0.2.0 -> rcublas
+    coaster 0.2.0 -> rcudnn
+  <-
+    coaster <- juice 0.3.0
+
+https://github.com/oovm/fs-tools <-> https://github.com/oovm/sub_projects (91,731 downloads)
+  ->
+    fs-tool 0.0.0 -> fs-flatten
+  <-
+    find-target <- swarm-overlord 0.0.0
+
+https://github.com/virtualritz/nsi <-> https://github.com/virtualritz/nsi-3delight (88,445 downloads)
+  ->
+    nsi 0.8.0 -> nsi-3delight
+  <-
+    nsi-core <- nsi-3delight 0.8.0
+    nsi-toolbelt <- nsi-3delight 0.8.0
+
+https://github.com/spearow/coaster-nn <-> https://github.com/spearow/juice (88,240 downloads)
+  ->
+    coaster-nn 0.5.0 -> rcudnn
+  <-
+    coaster-nn <- juice 0.3.0
+
+https://github.com/bennyhodl/dlcdevkit <-> https://github.com/bennyhodl/kormir (87,996 downloads)
+  ->
+    ddk 1.0.11 -> kormir
+  <-
+    ddk-dlc <- kormir 1.0.11
+    ddk-messages <- kormir 1.0.11
+
+https://github.com/spearow/coaster-blas <-> https://github.com/spearow/juice (87,990 downloads)
+  ->
+    coaster-blas 0.4.0 -> rcublas
+    coaster-blas 0.4.0 -> rust-blas
+  <-
+    coaster-blas <- juice 0.3.0
+
+https://github.com/biyard/democrasee <-> https://github.com/biyard/rust-sdk (87,572 downloads)
+  ->
+    dioxus-translate-macro 0.1.1 -> dioxus-translate-types
+  <-
+    dioxus-translate-macro <- dioxus-translate 0.1.3
+
+https://github.com/steelcake/cherry-core <-> https://github.com/steelcake/sqd-portal-client (87,395 downloads)
+  ->
+    cherry-ingest 0.5.0 -> sqd-portal-client
+  <-
+    cherry-evm-schema <- sqd-portal-client 0.2.0
+    cherry-svm-schema <- sqd-portal-client 0.2.0
+
+https://github.com/fire-lib/fire-crypto <-> https://github.com/fire-lib/fire-stream (82,078 downloads)
+  ->
+    fire-crypto 0.4.3 -> fire-protobuf
+  <-
+    fire-crypto <- fire-stream 0.4.3
+    fire-crypto <- fire-stream-api 0.3.4
+
+https://egit.irs.uni-stuttgart.de/rust/va416xx-rs <-> https://egit.irs.uni-stuttgart.de/rust/vorago-rs (80,495 downloads)
+  ->
+    va416xx-embassy 0.1.2 -> vorago-shared-hal
+    va416xx-hal 0.6.0 -> vorago-shared-hal
+  <-
+    va416xx <- vorago-shared-hal 0.4.0
+
+https://github.com/rialight/api <-> https://github.com/rialight/rialight_api (76,191 downloads)
+  ->
+    rialight_filesystem 1.4.0 -> rialight_temporal
+    rialight_filesystem 1.4.0 -> rialight_util
+    rialight_intl 1.2.4 -> rialight_util
+  <-
+    rialight_filesystem <- rialight 1.0.1
+    rialight_intl <- rialight 1.0.1
+
+https://github.com/paiml/pmcp <-> https://github.com/paiml/rust-mcp-sdk (74,434 downloads)
+  ->
+    pmcp 2.8.1 -> pmcp-widget-utils
+  <-
+    pmcp <- cargo-pmcp 0.14.0
+    pmcp <- mcp-tester 0.7.0
+    pmcp <- pmcp-code-mode 0.5.1
+    pmcp <- pmcp-server 0.2.3
+
+https://github.com/astroport-fi/astroport-governance <-> https://github.com/astroport-fi/astroport_ibc (74,206 downloads)
+  ->
+    astro-assembly 3.0.1 -> ibc-controller-package
+  <-
+    astroport-governance <- ibc-controller-package 1.1.2
+
+https://github.com/ukoehb/bevy_cobweb_ui <-> https://github.com/ukoehb/bevy_cobweb_ui_core (69,711 downloads)
+  ->
+    bevy_cobweb_ui 0.22.2 -> bevy_cobweb_ui_core
+  <-
+    cob_sickle_math <- bevy_cobweb_ui_core 0.2.0
+    cob_sickle_ui_scaffold <- bevy_cobweb_ui_core 0.2.0
+    cobweb_asset_format <- bevy_cobweb_ui_core 0.2.0
+
+https://github.com/miraland-labs/anchor <-> https://github.com/miraland-labs/miraplex-program-library (69,491 downloads)
+  ->
+    solarti-anchor-spl 0.26.1 -> miraplex-token-metadata
+  <-
+    solarti-anchor-lang <- miraplex-candy-machine 4.5.2
+    solarti-anchor-spl <- miraplex-candy-machine 4.5.2
+    solarti-anchor-lang <- miraplex-redrop 0.1.1
+    solarti-anchor-spl <- miraplex-redrop 0.1.1
+
+https://git.cmacinfo.com/chris/charmhelpers <-> https://github.com/cholcombe973/juju (65,289 downloads)
+  ->
+    charmhelpers 0.1.3 -> juju
+  <-
+    charmhelpers <- juju 1.0.0
+
+https://github.com/miraland-labs/miraplex-program-library <-> https://github.com/miraland-labs/miraplex-token-auth-rules (63,843 downloads)
+  ->
+    miraplex-token-metadata 1.7.5 -> miraplex-token-auth-rules
+  <-
+    miraplex-token-metadata-context-derive <- miraplex-token-auth-rules 1.4.0
+
+https://github.com/thibmeu/drand-rs <-> https://github.com/thibmeu/tlock-rs (63,308 downloads)
+  ->
+    dee 0.0.18 -> tlock_age
+  <-
+    drand_core <- age-plugin-tlock 0.1.4
+
+https://github.com/bennyhodl/dlcdevkit <-> https://github.com/bennyhodl/rust-dlc (62,784 downloads)
+  ->
+    ddk 1.0.11 -> ddk-manager
+    ddk-node 1.0.11 -> ddk-manager
+    ddk-payouts 1.0.11 -> ddk-manager
+  <-
+    ddk-dlc <- ddk-manager 1.0.11
+    ddk-messages <- ddk-manager 1.0.11
+    ddk-trie <- ddk-manager 1.0.11
+
+https://github.com/zypher-game/ark-algebra <-> https://github.com/zypher-game/r1cs-std-zypher (59,960 downloads)
+  ->
+    ark-bn254-zypher 0.4.0 -> ark-r1cs-std-zypher
+    ark-ed-on-bls12-381-zypher 0.4.0 -> ark-r1cs-std-zypher
+    ark-ed-on-bn254-zypher 0.4.0 -> ark-r1cs-std-zypher
+    ark-secp256k1-zypher 0.4.0 -> ark-r1cs-std-zypher
+    ark-secq256k1-zypher 0.4.0 -> ark-r1cs-std-zypher
+  <-
+    ark-ec-zypher <- ark-r1cs-std-zypher 0.4.0
+    ark-ff-zypher <- ark-r1cs-std-zypher 0.4.0
+
+https://github.com/gzp/shine <-> https://github.com/zpgaal/shine (58,800 downloads)
+  ->
+    shine 0.1.0 -> shine-ecs
+    shine 0.1.0 -> shine-store
+  <-
+    shine-ecs-macro <- shine-ecs 0.2.0
+    shine-ecs-macro <- shine-shard 0.2.0
+    shine-gltf <- shine-testutils 0.2.0
+
+https://github.com/cbourjau/alice-rs <-> https://github.com/cbourjau/alice-sys (57,840 downloads)
+  ->
+    malice 0.3.0 -> alice-sys
+  <-
+    alice-open-data <- alice-sys 0.1.1
+
+https://github.com/zypher-game/ark-algebra <-> https://github.com/zypher/ark-algebra (57,693 downloads)
+  ->
+    ark-ed-on-bls12-381-zypher 0.4.0 -> ark-bls12-381-zypher
+  <-
+    ark-ec-zypher <- ark-bls12-381-zypher 0.4.0
+    ark-ff-zypher <- ark-bls12-381-zypher 0.4.0
+    ark-serialize-zypher <- ark-bls12-381-zypher 0.4.0
+
+https://github.com/smallnest/rpcx-derive <-> https://github.com/smallnest/rpcx-rs (57,306 downloads)
+  ->
+    rpcx_derive 0.3.0 -> rpcx_protocol
+  <-
+    rpcx_derive <- rpcx 0.2.2
+    rpcx_derive <- rpcx_client 0.3.0
+    rpcx_derive <- rpcx_server 0.3.0
+
+https://github.com/com-junkawasaki/kotoba <-> https://github.com/jun784/kotoba (54,774 downloads)
+  ->
+    kotoba-ssg 0.1.16 -> kotoba-docs
+  <-
+    kotoba-core <- kotoba 0.1.3
+    kotoba-execution <- kotoba 0.1.3
+    kotoba-graph <- kotoba 0.1.3
+    kotoba-jsonnet <- kotoba 0.1.3
+    kotoba-rewrite <- kotoba 0.1.3
+    ... 18 more <- edges
+
+https://github.com/0b01/tectonicdb <-> https://github.com/alice-comfy/seismicdb (52,494 downloads)
+  ->
+    sdb_client 0.6.0 -> sdb_core
+  <-
+    sdb_client <- seismicdb 0.6.1
+
+https://github.com/yuewuo/fusion-blossom <-> https://github.com/yuewuo/qec-playground (51,888 downloads)
+  ->
+    fusion-blossom 0.2.12 -> qecp
+  <-
+    fusion-blossom <- qecp 0.2.7
+
+https://github.com/clearloop/inkpad <-> https://github.com/patractlabs/inkpad (48,716 downloads)
+  ->
+    inkpad-browser 0.1.0 -> inkpad-executor
+    inkpad-browser 0.1.0 -> inkpad-std
+    inkpad-browser 0.1.0 -> inkpad-support
+    inkpad-cli 0.1.0 -> inkpad-executor
+    inkpad-cli 0.1.0 -> inkpad-std
+    ... 12 more -> edges
+  <-
+    inkpad-ri <- inkpad 0.2.0
+    inkpad-runtime <- inkpad 0.2.0
+    inkpad-sandbox <- inkpad 0.2.0
+
+https://github.com/actori/actori <-> https://github.com/actori/actori-web (48,011 downloads)
+  ->
+    actori 0.9.0 -> actori-http
+  <-
+    actori <- actori-web-actors 2.0.0
+
+https://github.com/ahoyiski/duat <-> https://github.com/ahoyiski/duat-filetype (43,958 downloads)
+  ->
+    duat 0.10.2 -> duat-filetype
+    duat-base 0.10.0 -> duat-filetype
+    duat-match-pairs 0.10.0 -> duat-filetype
+    duat-treesitter 0.10.0 -> duat-filetype
+    duatmode 0.10.1 -> duat-filetype
+  <-
+    duat-core <- duat-filetype 0.10.0
+
+https://github.com/ahoyiski/duat <-> https://github.com/ahoyiski/duat-jump-list (42,521 downloads)
+  ->
+    duatmode 0.10.1 -> duat-jump-list
+  <-
+    duat-core <- duat-jump-list 0.10.0
+
+https://github.com/dekirisu/buns <-> https://github.com/dekirisu/deki-rs (41,881 downloads)
+  ->
+    buns 0.1.2 -> deki_proc
+  <-
+    buns <- deki_core 0.1.3
+
+https://github.com/shelbyjenkins/llm_client <-> https://github.com/shelbyjenkins/llm_utils (39,087 downloads)
+  ->
+    llm_client 0.0.7 -> llm_utils
+  <-
+    llm_models <- llm_utils 0.0.11
+
+https://github.com/openfare/openfare <-> https://github.com/openfare/openfare-js (37,742 downloads)
+  ->
+    openfare 0.6.2 -> openfare-js
+  <-
+    openfare-lib <- openfare-js 0.6.2
+
+https://github.com/vouch-dev/vouch <-> https://github.com/vouch-dev/vouch-py (37,365 downloads)
+  ->
+    vouch 0.3.2 -> vouch-py
+  <-
+    vouch-lib <- vouch-py 0.3.1
+
+https://github.com/vouch-dev/vouch <-> https://github.com/vouch-dev/vouch-js (37,286 downloads)
+  ->
+    vouch 0.3.2 -> vouch-js
+  <-
+    vouch-lib <- vouch-js 0.3.1
+
+https://github.com/dopitz/nobs-vkmem <-> https://github.com/dopitz/vulkanism (37,048 downloads)
+  ->
+    nobs-vkpipes-macro 0.1.0 -> nobs-vk
+  <-
+    nobs-vkpipes-macro <- nobs-vkpipes 0.1.0
+
+https://github.com/tianyishi2001/nom-pdb <-> https://github.com/tianyishi2001/protein (36,738 downloads)
+  ->
+    nom-pdb 0.0.9 -> protein-core
+  <-
+    nom-pdb <- protein 0.0.5
+    nom-pdb <- protein-io 0.0.1
+
+https://github.com/pczarn/panini <-> https://github.com/pczarn/panini-snapshot (36,718 downloads)
+  ->
+    panini_macros 0.0.0 -> panini_macros_snapshot
+  <-
+    enum_stream_codegen <- panini_macros_snapshot 0.0.0
+    panini <- panini_macros_snapshot 0.0.0
+    panini_codegen <- panini_macros_snapshot 0.0.0
+
+https://github.com/ruvnet/ruv-fann <-> https://github.com/your-org/ruv-fann (34,237 downloads)
+  ->
+    neuro-divergent-training 0.1.0 -> neuro-divergent-core
+  <-
+    neuro-divergent-models <- neuro-divergent 0.1.0
+    ruv-fann <- neuro-divergent 0.1.0
+    ruv-fann <- neuro-divergent-core 0.1.0
+
+https://github.com/kogarashinetwork/elgamal <-> https://github.com/zero-network/zero (30,158 downloads)
+  ->
+    zero-elgamal 0.1.11 -> zero-pairing
+  <-
+    zero-elgamal <- zero-network 0.1.10
+
+https://codeberg.org/fawn/faye <-> https://codeberg.org/faye/lsp (28,788 downloads)
+  ->
+    faye 0.6.3 -> faye-lsp
+  <-
+    faye <- faye-lsp 0.2.0
+
+https://github.com/openfare/openfare <-> https://github.com/openfare/openfare-rs (28,304 downloads)
+  ->
+    openfare 0.6.2 -> openfare-rs
+  <-
+    openfare-lib <- openfare-rs 0.1.1
+
+https://codeberg.com/DynamicGoose/magma-api <-> https://codeberg.org/DynamicGoose/magma-api (27,983 downloads)
+  ->
+    magma_input 0.1.0-alpha.2 -> magma_app
+    magma_windowing 0.1.0-alpha.3 -> magma_app
+  <-
+    magma_input <- magma_winit 0.1.0-alpha.9
+    magma_math <- magma_winit 0.1.0-alpha.9
+    magma_windowing <- magma_winit 0.1.0-alpha.9
+
+https://github.com/clucompany/cluconstdata <-> https://github.com/clucompany/clufulltransmute (27,760 downloads)
+  ->
+    cluConstData 2.1.2 -> cluFullTransmute
+  <-
+    cluConstData <- cluFullTransmute 1.4.2
+
+https://github.com/codeitlikemiley/raz <-> https://github.com/raz-rs/raz (27,657 downloads)
+  ->
+    raz-cli 0.2.4 -> raz-common
+    raz-cli 0.2.4 -> raz-override
+    raz-core 0.2.4 -> raz-common
+    raz-core 0.2.4 -> raz-override
+  <-
+    raz-config <- raz-override 0.2.4
+
+https://codeberg.org/steam-vent/proto <-> https://codeberg.org/steam-vent/proto-dota2 (25,339 downloads)
+  ->
+    steam-vent-proto 0.5.2 -> steam-vent-proto-dota2
+  <-
+    steam-vent-proto-common <- steam-vent-proto-dota2 0.5.2
+
+https://codeberg.org/steam-vent/proto <-> https://codeberg.org/steam-vent/proto-csgo (24,887 downloads)
+  ->
+    steam-vent-proto 0.5.2 -> steam-vent-proto-csgo
+  <-
+    steam-vent-proto-common <- steam-vent-proto-csgo 0.5.2
+
+https://github.com/cmpute/num-irrational <-> https://github.com/cmpute/suan (24,755 downloads)
+  ->
+    suan 0.0.4 -> suan-core
+  <-
+    num-irrational <- suan-core 0.0.4
+
+https://codeberg.org/steam-vent/proto <-> https://codeberg.org/steam-vent/proto-tf2 (24,569 downloads)
+  ->
+    steam-vent-proto 0.5.2 -> steam-vent-proto-tf2
+  <-
+    steam-vent-proto-common <- steam-vent-proto-tf2 0.5.2
+
+https://github.com/dnbln/dir-structure <-> https://github.com/dnbln/narxia (23,663 downloads)
+  ->
+    dir-structure 0.3.0 -> assert_eq
+    dir-structure-tools 0.3.0 -> assert_eq
+  <-
+    dir-structure <- git-voyage 0.1.0
+
+https://github.com/lordmacu/nexo-plugin-email <-> https://github.com/lordmacu/nexo-rs (23,431 downloads)
+  ->
+    nexo-plugin-email 0.6.2 -> nexo-auth
+    nexo-plugin-email 0.6.2 -> nexo-broker
+    nexo-plugin-email 0.6.2 -> nexo-config
+    nexo-plugin-email 0.6.2 -> nexo-core
+    nexo-plugin-email 0.6.2 -> nexo-llm
+    ... 3 more -> edges
+  <-
+    nexo-plugin-email <- nexo-rs 0.1.6
+
+https://github.com/lordmacu/nexo-plugin-whatsapp <-> https://github.com/lordmacu/nexo-rs (23,393 downloads)
+  ->
+    nexo-plugin-whatsapp 0.4.6 -> nexo-auth
+    nexo-plugin-whatsapp 0.4.6 -> nexo-broker
+    nexo-plugin-whatsapp 0.4.6 -> nexo-config
+    nexo-plugin-whatsapp 0.4.6 -> nexo-core
+    nexo-plugin-whatsapp 0.4.6 -> nexo-llm
+    ... 4 more -> edges
+  <-
+    nexo-plugin-whatsapp <- nexo-rs 0.1.6
+
+https://github.com/lordmacu/nexo-plugin-telegram <-> https://github.com/lordmacu/nexo-rs (23,339 downloads)
+  ->
+    nexo-plugin-telegram 0.4.3 -> nexo-auth
+    nexo-plugin-telegram 0.4.3 -> nexo-broker
+    nexo-plugin-telegram 0.4.3 -> nexo-config
+    nexo-plugin-telegram 0.4.3 -> nexo-core
+    nexo-plugin-telegram 0.4.3 -> nexo-llm
+    ... 4 more -> edges
+  <-
+    nexo-plugin-telegram <- nexo-rs 0.1.6
+
+https://github.com/cehteh/testcall <-> https://github.com/cehteh/testpath (23,123 downloads)
+  ->
+    testcall 1.3.0 -> testpath
+  <-
+    testcall <- testpath 0.2.0
+
+https://github.com/bk-rs/hyper-ext <-> https://github.com/bk-rs/warp-ext (23,069 downloads)
+  ->
+    hyper-request-body 0.2.0 -> warp-request-body
+  <-
+    hyper-body-to-bytes <- warp-request-body 0.2.1
+
+https://github.com/holgergottchristensen/carbide <-> https://github.com/pistondevelopers/carbide (23,049 downloads)
+  ->
+    carbide 0.70.1 -> carbide_wgpu
+  <-
+    carbide_core <- carbide_wgpu 0.70.1
+    carbide_derive <- carbide_wgpu 0.70.1
+
+https://github.com/graphix-lang/graphix <-> https://github.com/graphix-lang/graphix-rt (22,803 downloads)
+  ->
+    graphix-package 0.9.0 -> graphix-rt
+    graphix-package-args 0.9.0 -> graphix-rt
+    graphix-package-array 0.9.0 -> graphix-rt
+    graphix-package-core 0.9.0 -> graphix-rt
+    graphix-package-db 0.9.0 -> graphix-rt
+    ... 19 more -> edges
+  <-
+    graphix-compiler <- graphix-rt 0.9.0
+
+https://github.com/lordmacu/nexo-rs <-> https://github.com/lordmacu/nexo-rs-plugin-google (22,495 downloads)
+  ->
+    nexo-rs 0.1.6 -> nexo-plugin-google
+  <-
+    nexo-auth <- nexo-plugin-google 0.3.1
+    nexo-broker <- nexo-plugin-google 0.3.1
+    nexo-config <- nexo-plugin-google 0.3.1
+    nexo-core <- nexo-plugin-google 0.3.1
+    nexo-llm <- nexo-plugin-google 0.3.1
+    ... 3 more <- edges
+
+https://github.com/lordmacu/nexo-email-probe <-> https://github.com/lordmacu/nexo-rs (22,301 downloads)
+  ->
+    nexo-email-probe 0.1.1 -> nexo-auth
+  <-
+    nexo-email-probe <- nexo-setup 0.1.3
+
+https://github.com/harbik/cmx <-> https://github.com/harbik/colorimetry (21,989 downloads)
+  ->
+    cmx 0.2.0 -> colorimetry
+  <-
+    cmx <- colorimetry-plot 0.0.9
+
+https://github.com/tanakh/meru <-> https://github.com/tanakh/tgbr (21,846 downloads)
+  ->
+    meru 0.3.0 -> tgbr
+  <-
+    meru-interface <- tgbr 0.4.0
+
+https://codeberg.org/trentshailer/ts-lib <-> https://codeberg.org/trentshailer/ts-sql (21,436 downloads)
+  ->
+    ts-webapi 0.4.11 -> ts-sql
+  <-
+    ts-io <- ts-sql 0.12.0
+
+https://github.com/rwl/rlu <-> https://github.com/rwl/spsolve (20,685 downloads)
+  ->
+    rlu 0.7.0 -> spsolve
+  <-
+    rlu <- spsolve 0.1.0
+
+https://github.com/broomva/life <-> https://github.com/broomva/vigil (19,798 downloads)
+  ->
+    aios-runtime 0.3.0 -> life-vigil
+    arcan 0.3.0 -> life-vigil
+    arcan-aios-adapters 0.3.0 -> life-vigil
+    arcand 0.3.0 -> life-vigil
+    autonomicd 0.3.0 -> life-vigil
+    ... 3 more -> edges
+  <-
+    aios-protocol <- life-vigil 0.3.0
+
+https://github.com/cloudllm-ai/cloudllm <-> https://github.com/cloudllm-ai/mentisdb (19,568 downloads)
+  ->
+    cloudllm 0.15.4 -> mentisdb
+  <-
+    cloudllm_mcp <- mentisdb 0.9.8
+
+https://github.com/dafitius/glacierformats-rs <-> https://github.com/dafitius/rpkg-rs (19,173 downloads)
+  ->
+    glacier-texture 1.1.1 -> rpkg-rs
+  <-
+    glacier-ini <- rpkg-rs 1.3.1
+
+https://github.com/tanakh/meru <-> https://github.com/tanakh/super-sabicom (19,163 downloads)
+  ->
+    meru 0.3.0 -> super-sabicom
+  <-
+    meru-interface <- super-sabicom 0.2.0
+
+https://github.com/chuchi-dev/chuchi-crypto <-> https://github.com/chuchi-dev/lafere (17,061 downloads)
+  ->
+    chuchi-crypto 0.2.0-pre.2 -> protopuffer
+  <-
+    chuchi-crypto <- lafere 0.2.0-pre.5
+    chuchi-crypto <- lafere-api 0.2.0-pre.5
+
+https://github.com/tanakh/meru <-> https://github.com/tanakh/tgba (17,001 downloads)
+  ->
+    meru 0.3.0 -> tgba
+  <-
+    meru-interface <- tgba 0.3.0
+
+https://github.com/moghtech/cicada <-> https://github.com/moghtech/lib (16,952 downloads)
+  ->
+    cicada_client 0.5.1 -> mogh_auth_client
+    cicada_client 0.5.1 -> mogh_error
+    cicada_client 0.5.1 -> mogh_logger
+    cicada_client 0.5.1 -> mogh_pki
+    cicada_client 0.5.1 -> mogh_resolver
+    ... 2 more -> edges
+  <-
+    cicada_loader <- mogh_config 1.1.0
+
+https://github.com/near/unc-abi-client-rs <-> https://github.com/utnet-org/unc-abi-client-rs (16,681 downloads)
+  ->
+    unc-abi-client-macros 0.10.1 -> unc-abi-client-impl
+  <-
+    unc-abi-client-macros <- unc-abi-client 0.10.1
+
+https://github.com/tanakh/meru <-> https://github.com/tanakh/sabicom (16,567 downloads)
+  ->
+    meru 0.3.0 -> sabicom
+  <-
+    meru-interface <- sabicom 0.2.0
+
+https://github.com/imazen/ultrahdr <-> https://github.com/imazen/zenjpeg (16,124 downloads)
+  ->
+    ultrahdr-rs 0.3.5 -> zenjpeg
+  <-
+    ultrahdr-core <- zenjpeg 0.8.3
+
+https://github.com/bpm-research-group/ebi_bpmn <-> https://github.com/bpm-research-group/ebi_objects (14,861 downloads)
+  ->
+    ebi_bpmn 0.0.47 -> ebi_activity_key
+  <-
+    ebi_bpmn <- ebi_objects 0.3.185
+
+https://github.com/graysurf/nils-cli <-> https://github.com/sympoies/nils-cli (14,598 downloads)
+  ->
+    nils-screen-record 0.8.3 -> nils-common
+  <-
+    nils-screen-record <- nils-macos-agent 0.8.3
+
+https://github.com/modality-org/modality <-> https://github.com/modality-org/modality-rust (14,260 downloads)
+  ->
+    modality-lang 0.1.6 -> modality-utils
+    modality-network-consensus 0.1.0 -> modality-network-datastore
+    modality-network-consensus 0.1.0 -> modality-utils
+  <-
+    modality-lang <- modality 0.1.6
+    modality-network-consensus <- modality-network-node 0.1.6
+
+https://github.com/robertdurfee/lexergenerator <-> https://github.com/robertdurfee/regularexpression (13,745 downloads)
+  ->
+    simple-lexer 0.1.0 -> regular-expression
+    simple-lexer-bootstrap 0.1.0 -> regular-expression-bootstrap
+  <-
+    simple-lexer-bootstrap <- regular-expression 0.1.0
+
+https://github.com/mecha-industries/mecha10 <-> https://github.com/mecha10/mecha10 (13,340 downloads)
+  ->
+    mecha10-nodes-diagnostics 0.1.25 -> mecha10-core
+    mecha10-nodes-diagnostics 0.1.25 -> mecha10-diagnostics
+    mecha10-nodes-image-classifier 0.1.46 -> mecha10-core
+    mecha10-nodes-llm-command 0.1.39 -> mecha10-ai-llm
+    mecha10-nodes-llm-command 0.1.39 -> mecha10-core
+    ... 5 more -> edges
+  <-
+    mecha10-nodes-diagnostics <- mecha10-cli 0.1.47
+    mecha10-nodes-image-classifier <- mecha10-cli 0.1.47
+    mecha10-nodes-llm-command <- mecha10-cli 0.1.47
+    mecha10-nodes-object-detector <- mecha10-cli 0.1.47
+    mecha10-nodes-simulation-bridge <- mecha10-cli 0.1.47
+    ... 1 more <- edges
+
+https://github.com/robertdurfee/parsergenerator <-> https://github.com/robertdurfee/regularexpression (13,162 downloads)
+  ->
+    simple-parser 0.1.0 -> regular-expression-bootstrap
+  <-
+    simple-parser-bootstrap <- regular-expression 0.1.0
+
+https://github.com/gosh-rs/gosh <-> https://github.com/gosh-rs/gosh-adaptor (12,590 downloads)
+  ->
+    gosh 0.0.24 -> gosh-adaptor
+  <-
+    gosh-dataset <- gosh-adaptor 0.4.1
+
+https://github.com/robertdurfee/lexergenerator <-> https://github.com/robertdurfee/parsergenerator (11,765 downloads)
+  ->
+    simple-lexer 0.1.0 -> simple-parser-bootstrap
+  <-
+    simple-lexer-bootstrap <- simple-parser 0.1.0
+    simple-lexer-bootstrap <- simple-parser-bootstrap 0.1.0
+
+https://github.com/srlion/envd-rs <-> https://github.com/srlion/gmodx-rs (11,633 downloads)
+  ->
+    envd 0.3.0 -> envd-macros
+  <-
+    envd-parser <- envd-macros 0.3.0
+
+https://github.com/ignition-is-go/myko <-> https://github.com/ignition-is-go/rship (11,563 downloads)
+  ->
+    myko 4.14.0 -> autosocket
+  <-
+    myko <- rship-sync 4.0.0-canary.50
+
+https://github.com/trynova/ecmascript_atomics <-> https://github.com/trynova/nova (11,399 downloads)
+  ->
+    ecmascript_atomics 0.2.3 -> ecmascript_atomics_gen_copy
+  <-
+    ecmascript_atomics <- nova_vm 1.0.0
+
+https://github.com/cyrup-ai/kodegen-mcp-schema <-> https://github.com/cyrup-ai/kodegen-utils (10,957 downloads)
+  ->
+    kodegen_mcp_schema 0.10.14 -> kodegen_config
+  <-
+    kodegen_mcp_schema <- kodegen_utils 0.8.0
+
+https://github.com/triblespace/triblespace-net <-> https://github.com/triblespace/triblespace-rs (10,603 downloads)
+  ->
+    triblespace-net 0.43.1 -> triblespace-core
+  <-
+    triblespace-net <- triblespace 0.43.1
+
+https://github.com/dashbook/dashtool <-> https://github.com/dashbook/target-iceberg (10,242 downloads)
+  ->
+    dashtool 0.1.0 -> target-iceberg
+  <-
+    dashtool-common <- target-iceberg 0.1.0
+
+https://forge.ourworld.tf/lhumina_code/herolib <-> https://github.com/herolib/herolib_rust (8,916 downloads)
+  ->
+    herolib-clients 0.3.13 -> herolib-derive
+    herolib-clients 0.3.13 -> herolib-virt
+    herolib-core 0.3.13 -> herolib-derive
+    herolib-osis 0.3.13 -> herolib-derive
+    herolib-osis 0.3.13 -> herolib-sid
+    ... 1 more -> edges
+  <-
+    herolib-clients <- herolib-do 0.3.12
+    herolib-core <- herolib-do 0.3.12
+    herolib-os <- herolib-do 0.3.12
+    herolib-osis <- herolib-do 0.3.12
+    herolib-core <- herolib-mos 0.3.13
+    ... 5 more <- edges
+
+https://github.com/lnmp-protocol/lnmp <-> https://github.com/lnmplang/lnmp-protocol (8,071 downloads)
+  ->
+    lnmp-transport 0.5.16 -> lnmp-codec
+    lnmp-transport 0.5.16 -> lnmp-core
+    lnmp-transport 0.5.16 -> lnmp-envelope
+  <-
+    lnmp-transport <- lnmp 0.5.16
+
+https://github.com/craftsman-labs/simpleagents <-> https://github.com/yourusername/simpleagents (7,585 downloads)
+  ->
+    simple-agents-ffi 0.3.6 -> simple-agents-providers
+  <-
+    simple-agent-type <- simple-agents-providers 0.5.2
+    simple-agents-healing <- simple-agents-providers 0.5.2
+
+https://github.com/jk2997/inst_derive <-> https://github.com/matth2k/safety-net (7,401 downloads)
+  ->
+    inst_derive 0.1.2 -> safety-net
+  <-
+    inst_derive <- safety-net 0.7.0
+
+https://github.com/fraiseql/fraiseql <-> https://github.com/fraiseql/fraiseql-validators (7,356 downloads)
+  ->
+    fraiseql-core 2.2.1 -> fraiseql-validators
+  <-
+    fraiseql-error <- fraiseql-validators 0.2.0
+
+https://github.com/hwisu/opensession <-> https://github.com/hwisu/opensession-core (7,323 downloads)
+  ->
+    opensession-daemon 0.1.0 -> opensession-api-types
+  <-
+    opensession-core <- opensession-api-types 0.1.4
+
+https://github.com/josh-project/josh <-> https://ithub.com/josh-project/josh (6,921 downloads)
+  ->
+    josh-changes 26.5.8 -> josh-core
+    josh-cli 26.5.8 -> josh-core
+    josh-graphql 26.5.8 -> josh-core
+    josh-link 26.5.8 -> josh-core
+    josh-templates 26.5.8 -> josh-core
+  <-
+    josh-filter <- josh-core 26.5.8
+    josh-starlark <- josh-core 26.5.8
+
+https://forge.ourworld.tf/lhumina_code/herolib <-> https://github.com/threefoldtech/sal (6,742 downloads)
+  ->
+    herolib-osis 0.3.13 -> herolib-ai
+  <-
+    herolib-core <- herolib-code 0.3.13
+
+https://github.com/inti25/inti25_rust_lib1 <-> https://github.com/inti25/inti25_solana_lib (6,354 downloads)
+  ->
+    inti25_rust_lib1 0.0.2 -> inti25_solana_lib
+  <-
+    inti25_rust_lib1 <- inti25_solana_lib 0.0.1
+
+https://github.com/actor-rtc/actr <-> https://github.com/actor-rtc/actr-version (6,080 downloads)
+  ->
+    actr 0.1.1 -> actr-version
+    actr-config 0.1.8 -> actr-version
+    actr-runtime 0.1.8 -> actr-version
+  <-
+    actr-protocol <- actr-version 0.1.5
+
+https://github.com/dirmacs/ares <-> https://github.com/dirmacs/thulp (6,042 downloads)
+  ->
+    ares-server 0.7.5 -> thulp-skill-files
+  <-
+    ares-server <- thulp-mcp 0.3.3
+
+https://github.com/kryptic-sh/hjkl <-> https://github.com/kryptic-sh/hjkl-editor (5,927 downloads)
+  ->
+    hjkl 0.27.0 -> hjkl-editor
+  <-
+    hjkl-buffer-tui <- hjkl-editor 0.27.0
+
+https://github.com/aura-org/aura <-> https://github.com/hxrts/aura (4,236 downloads)
+  ->
+    hxrts-aura-app 0.2.0 -> hxrts-aura-chat
+    hxrts-aura-app 0.2.0 -> hxrts-aura-composition
+    hxrts-aura-app 0.2.0 -> hxrts-aura-core
+    hxrts-aura-app 0.2.0 -> hxrts-aura-effects
+    hxrts-aura-app 0.2.0 -> hxrts-aura-journal
+    ... 6 more -> edges
+  <-
+    hxrts-aura-app <- hxrts-aura-agent 0.2.0
+
+https://github.com/kryptic-sh/hjkl <-> https://github.com/kryptic-sh/hjkl-picker-tui (4,229 downloads)
+  ->
+    hjkl 0.27.0 -> hjkl-picker-tui
+  <-
+    hjkl-buffer-tui <- hjkl-picker-tui 0.27.0
+    hjkl-engine-tui <- hjkl-picker-tui 0.27.0
+
+https://github.com/nirvagold/rustywallet <-> https://github.com/rustywallet/rustywallet (4,216 downloads)
+  ->
+    rustywallet-musig 0.1.0 -> rustywallet-taproot
+    rustywallet-signer 0.2.0 -> rustywallet-taproot
+    rustywallet-tx 0.2.0 -> rustywallet-taproot
+  <-
+    rustywallet-keys <- rustywallet-coinjoin 0.1.0
+    rustywallet-tx <- rustywallet-coinjoin 0.1.0
+    rustywallet-address <- rustywallet-descriptor 0.1.0
+    rustywallet-hd <- rustywallet-descriptor 0.1.0
+    rustywallet-keys <- rustywallet-descriptor 0.1.0
+    ... 11 more <- edges
+
+https://github.com/rulebrittonica/3712_rust_research_project <-> https://github.com/rulebrittonica/rem-extract (4,191 downloads)
+  ->
+    rem-server 0.1.1 -> rem-extract
+  <-
+    rem-interface <- rem-extract 0.1.5
+
+https://github.com/btakita/agent-kit <-> https://github.com/btakita/instruction-files (4,124 downloads)
+  ->
+    agent-kit 0.4.0 -> instruction-files
+  <-
+    agent-kit <- instruction-files 0.2.2
+
+https://github.com/nirvagold/rustywallet <-> https://github.com/wfrfrfwrf/rustywallet (4,030 downloads)
+  ->
+    rustywallet 0.1.2 -> rustywallet-mnemonic
+    rustywallet-import 0.1.0 -> rustywallet-mnemonic
+  <-
+    rustywallet-keys <- rustywallet-mnemonic 0.2.0
+
+https://github.com/factordynamics/factors <-> https://github.com/factordynamics/toraniko-rs (3,645 downloads)
+  ->
+    factors 0.2.1 -> toraniko-math
+    factors 0.2.1 -> toraniko-traits
+  <-
+    factors <- toraniko 0.2.0
+    factors <- toraniko-traits 0.2.0
+
+https://github.com/bengerthelorf/rsomics-world <-> https://github.com/omics-rust/rsomics-world (3,306 downloads)
+  ->
+    rsomics-bam-coverage 0.1.0 -> rsomics-common
+    rsomics-bam-depth 0.1.0 -> rsomics-common
+    rsomics-bam-flagstat 0.1.0 -> rsomics-common
+    rsomics-bam-idxstats 0.1.0 -> rsomics-common
+    rsomics-bam-markdup 0.1.0 -> rsomics-common
+    ... 37 more -> edges
+  <-
+    rsomics-align-core <- rsomics-align-score 0.1.0
+    rsomics-help <- rsomics-align-score 0.1.0
+    rsomics-help <- rsomics-bam-region 0.1.0
+    rsomics-help <- rsomics-bam-subsample 0.1.0
+    rsomics-help <- rsomics-barcode-rank 0.1.0
+    ... 42 more <- edges
+
+https://github.com/evanl1/igw <-> https://github.com/evanl1/voltage_modbus (3,158 downloads)
+  ->
+    igw 0.2.20 -> voltage_modbus
+  <-
+    igw <- voltage_modbus 0.6.2
+
+https://github.com/trezoa-program/libraries <-> https://github.com/trezoa-team/tpl-discriminator-derive (3,133 downloads)
+  ->
+    tpl-discriminator 3.2.2 -> tpl-discriminator-derive
+  <-
+    tpl-discriminator-syn <- tpl-discriminator-derive 3.2.2
+
+https://github.com/clearloop/walrus <-> https://github.com/openwalrus/walrus (2,997 downloads)
+  ->
+    walrus-client 0.0.1 -> walrus-protocol
+  <-
+    walrus-client <- walrus-cli 0.0.1
+
+https://github.com/cyrup-ai/kodegen-tools-introspection <-> https://github.com/cyrup-ai/kodegend (2,946 downloads)
+  ->
+    kodegen_tools_introspection 0.10.10 -> kodegend_client_ipc
+  <-
+    kodegen_tools_introspection <- kodegend 0.10.10
+
+https://github.com/promptfleet/promptfleet-agents <-> https://github.com/umao-spec/umao-rs (2,652 downloads)
+  ->
+    umao_agents 0.1.1 -> umao_core
+    umao_agents 0.1.1 -> umao_executor
+  <-
+    a2a_protocol_core <- umao_a2a 0.1.0
+
+https://github.com/natlabrockies/bambam <-> https://github.com/nrel/bambam (2,620 downloads)
+  ->
+    bambam 0.3.1 -> bambam-gtfs-flex
+  <-
+    bambam-core <- bambam-gtfs-flex 0.3.1
+
+https://github.com/auria-core/aauria-backend-cpu <-> https://github.com/auria-core/auria-runtime (2,529 downloads)
+  ->
+    auria-backend-cpu 0.1.0 -> auria-execution
+  <-
+    auria-backend-cpu <- auria-node 0.1.0
+
+https://github.com/ravi-sivaraaman/prisma <-> https://github.com/saola-rs/saola (2,367 downloads)
+  ->
+    saola-quaint 0.2.0-alpha.14 -> saola-crosstarget-utils
+    saola-quaint 0.2.0-alpha.14 -> saola-metrics
+    saola-quaint 0.2.0-alpha.14 -> saola-query-template
+    saola-quaint 0.2.0-alpha.14 -> saola-telemetry
+  <-
+    saola-quaint <- saola-sql-query-builder 0.1.0
+    saola-quaint <- saola-sql-query-connector 0.1.1
+    saola-quaint <- saola-user-facing-errors 0.1.0
+
+https://github.com/azencorporation/wasma <-> https://github.com/wasma/wasma (2,249 downloads)
+  ->
+    wasma-legacy-platform 1.3.0-beta -> wasma-sys
+  <-
+    wasma-client <- wasma-sys 1.3.0-beta-stable2
+
+https://github.com/matheussilva/praxis <-> https://github.com/your-org/praxis (2,192 downloads)
+  ->
+    praxis 0.2.0 -> praxis-observability
+    praxis-graph 0.2.0 -> praxis-observability
+  <-
+    praxis-llm <- praxis-observability 0.2.0
+
+https://github.com/oblarg/whippyunits <-> https://github.com/whippyunits/whippyunits-rs (1,883 downloads)
+  ->
+    whippyunits-lsp-proxy 0.1.0 -> whippyunits
+  <-
+    whippyunits-core <- whippyunits 0.1.2
+    whippyunits-proc-macros <- whippyunits 0.1.2
+
+https://github.com/huskarl-rs/huskarl <-> https://github.com/huskarl-rs/huskarl-crypto-native (1,806 downloads)
+  ->
+    huskarl 0.6.0 -> huskarl-crypto-native
+    huskarl-resource-server 0.6.1 -> huskarl-crypto-native
+  <-
+    huskarl-core <- huskarl-crypto-native 0.6.0
+
+https://github.com/huskarl-rs/huskarl <-> https://github.com/huskarl-rs/huskarl-crypto-webcrypto (1,739 downloads)
+  ->
+    huskarl 0.6.0 -> huskarl-crypto-webcrypto
+    huskarl-resource-server 0.6.1 -> huskarl-crypto-webcrypto
+  <-
+    huskarl-core <- huskarl-crypto-webcrypto 0.6.0
+
+https://github.com/jitpomi/dogrs <-> https://github.com/samsonssali/dogrs (1,709 downloads)
+  ->
+    dog-axum 0.1.7 -> dog-auth
+  <-
+    dog-core <- dog-auth 0.1.7
+
+https://github.com/robby031/axhash <-> https://github.com/robby031/axhash-map (1,683 downloads)
+  ->
+    ax-sym 0.1.2 -> axhash-map
+  <-
+    axhash-core <- axhash-map 0.1.5
+
+https://github.com/trezoa-team/trezoa-stake-interface <-> https://github.com/trezoa-team/trezoa-sysvar (1,650 downloads)
+  ->
+    trezoa-stake-interface 3.2.2 -> trezoa-sysvar
+  <-
+    trezoa-stake-interface <- trezoa-sysvar 3.2.3
+
+https://github.com/yulesa/tiders-core <-> https://github.com/yulesa/tiders-rpc-clienthttps: (1,542 downloads)
+  ->
+    tiders-ingest 0.1.3 -> tiders-rpc-client
+  <-
+    tiders-evm-schema <- tiders-rpc-client 0.1.1
+
+https://github.com/maccracken/bhava <-> https://github.com/maccracken/jantu (1,357 downloads)
+  ->
+    bhava 2.0.0 -> jantu
+  <-
+    bhava <- jantu 1.1.0
+
+https://github.com/abdiellopezpy/crdt-kit <-> https://github.com/crdt-kit/crdt-kit (1,093 downloads)
+  ->
+    crdt-migrate 0.2.0 -> crdt-kit
+    crdt-store 0.2.0 -> crdt-kit
+  <-
+    crdt-codegen <- crdt-cli 0.4.0
+    crdt-dev-ui <- crdt-cli 0.4.0
+    crdt-migrate <- crdt-cli 0.4.0
+    crdt-store <- crdt-cli 0.4.0
+
+https://github.com/markatwood/crate-secretsx <-> https://github.com/markatwood/crate-secretx (1,084 downloads)
+  ->
+    secretx-desktop 0.3.0 -> secretx-core
+    secretx-systemd 0.3.0 -> secretx-core
+  <-
+    secretx-desktop <- secretx 0.3.1
+    secretx-systemd <- secretx 0.3.1
+
+https://github.com/loctree/aicx <-> https://github.com/loctree/rust-memex (572 downloads)
+  ->
+    aicx 0.6.6 -> rust-memex
+  <-
+    aicx-parser <- rust-memex 0.6.5
+
+https://github.com/blackfall-labs/databank-rs <-> https://github.com/blackfall-labs/ternsig (395 downloads)
+  ->
+    databank-rs 0.5.0 -> ternsig
+  <-
+    databank-rs <- ternsig 2.0.0
+
+https://github.com/thirdpass-org/thirdpass <-> https://github.com/thirdpass-org/thirdpass-js (181 downloads)
+  ->
+    thirdpass 0.4.2 -> thirdpass-js
+  <-
+    thirdpass-core <- thirdpass-js 0.4.0
+
+https://github.com/thirdpass-org/thirdpass <-> https://github.com/thirdpass-org/thirdpass-rs (180 downloads)
+  ->
+    thirdpass 0.4.2 -> thirdpass-rs
+  <-
+    thirdpass-core <- thirdpass-rs 0.2.0
+
+https://github.com/thirdpass-org/thirdpass <-> https://github.com/thirdpass-org/thirdpass-py (179 downloads)
+  ->
+    thirdpass 0.4.2 -> thirdpass-py
+  <-
+    thirdpass-core <- thirdpass-py 0.4.0
+
