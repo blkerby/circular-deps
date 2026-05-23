@@ -2,14 +2,11 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::fs::{self, File};
 use std::io::{Cursor, Read};
 use std::path::{Path, PathBuf};
+use std::process::Command;
 
 use anyhow::{Context, Result, anyhow, bail};
-use base64::Engine;
 use csv::{ReaderBuilder, StringRecord};
 use flate2::read::GzDecoder;
-use reqwest::blocking::Client;
-use reqwest::header::{ACCEPT, AUTHORIZATION, HeaderMap, HeaderValue, USER_AGENT};
-use serde::Deserialize;
 use tar::Archive;
 use url::Url;
 
@@ -17,6 +14,7 @@ use url::Url;
 pub struct ScanOptions {
     pub dump_path: PathBuf,
     pub witness_limit: usize,
+    pub limit_pairs: Option<usize>,
     pub verify_current_github: bool,
     pub repo_cache: PathBuf,
 }
@@ -88,6 +86,7 @@ pub fn scan_dump(options: &ScanOptions) -> Result<Vec<ReciprocalPair>> {
     let repo_edges = load_repo_edges(&tables.dependencies, &data)?;
     let repo_downloads = repo_downloads(&data);
     let mut pairs = find_reciprocal_pairs(repo_edges, &repo_downloads);
+    apply_pair_limit(&mut pairs, options.limit_pairs);
 
     if options.verify_current_github {
         verify_pairs_against_current_github(&mut pairs, &options.repo_cache)?;
@@ -450,6 +449,12 @@ fn find_reciprocal_pairs(
     pairs
 }
 
+fn apply_pair_limit(pairs: &mut Vec<ReciprocalPair>, limit: Option<usize>) {
+    if let Some(limit) = limit {
+        pairs.truncate(limit);
+    }
+}
+
 fn verify_pairs_against_current_github(
     pairs: &mut Vec<ReciprocalPair>,
     repo_cache: &Path,
@@ -457,13 +462,12 @@ fn verify_pairs_against_current_github(
     fs::create_dir_all(repo_cache)
         .with_context(|| format!("creating repo cache {}", repo_cache.display()))?;
 
-    let github = GithubClient::new()?;
     let mut packages_by_repo: HashMap<RepoId, Option<BTreeSet<String>>> = HashMap::new();
 
     for pair in pairs.iter() {
         for repo in [&pair.repo_a, &pair.repo_b] {
             if !packages_by_repo.contains_key(repo) {
-                let packages = current_github_packages(repo, repo_cache, &github)
+                let packages = current_github_packages(repo, repo_cache)
                     .with_context(|| format!("verifying current packages in {}", repo.as_str()))?;
                 packages_by_repo.insert(repo.clone(), packages);
             }
@@ -496,35 +500,21 @@ fn crate_exists_in_current_repo(
     }
 }
 
-fn current_github_packages(
-    repo: &RepoId,
-    repo_cache: &Path,
-    github: &GithubClient,
-) -> Result<Option<BTreeSet<String>>> {
+fn current_github_packages(repo: &RepoId, repo_cache: &Path) -> Result<Option<BTreeSet<String>>> {
     let Some(github_repo) = GithubRepo::parse(repo) else {
         return Ok(None);
     };
 
-    let cache_file = repo_cache.join(format!("{}.packages", github_repo.cache_key()));
-    if cache_file.exists() {
-        let contents = fs::read_to_string(&cache_file)
-            .with_context(|| format!("reading {}", cache_file.display()))?;
-        return Ok(Some(contents.lines().map(ToOwned::to_owned).collect()));
-    }
+    eprintln!("verifying current repo contents: {}", repo.as_str());
+    let checkout = repo_cache.join(github_repo.cache_key());
+    sync_blobless_checkout(&github_repo, &checkout)?;
 
     let mut packages = BTreeSet::new();
-    for manifest in github.fetch_cargo_manifests(&github_repo)? {
+    for manifest in git_cargo_manifests(&checkout)? {
         if let Some(name) = parse_package_name(&manifest) {
             packages.insert(name);
         }
     }
-
-    fs::write(
-        &cache_file,
-        packages.iter().cloned().collect::<Vec<_>>().join("\n"),
-    )
-    .with_context(|| format!("writing {}", cache_file.display()))?;
-
     Ok(Some(packages))
 }
 
@@ -583,137 +573,110 @@ impl GithubRepo {
     }
 }
 
-struct GithubClient {
-    client: Client,
-}
-
-impl GithubClient {
-    fn new() -> Result<Self> {
-        let mut headers = HeaderMap::new();
-        headers.insert(
-            USER_AGENT,
-            HeaderValue::from_static("circular-deps-repo-verifier"),
-        );
-        headers.insert(
-            ACCEPT,
-            HeaderValue::from_static("application/vnd.github+json"),
-        );
-
-        if let Ok(token) = std::env::var("GITHUB_TOKEN")
-            && !token.trim().is_empty()
-        {
-            let value = format!("Bearer {}", token.trim());
-            headers.insert(
-                AUTHORIZATION,
-                HeaderValue::from_str(&value).context("building GitHub authorization header")?,
-            );
-        }
-
-        let client = Client::builder()
-            .default_headers(headers)
-            .build()
-            .context("building GitHub HTTP client")?;
-
-        Ok(Self { client })
-    }
-
-    fn fetch_cargo_manifests(&self, repo: &GithubRepo) -> Result<Vec<String>> {
-        let repo_info: GithubRepoResponse = self.get_json(&format!(
-            "https://api.github.com/repos/{}/{}",
+fn sync_blobless_checkout(repo: &GithubRepo, checkout: &Path) -> Result<()> {
+    if checkout.exists() {
+        eprintln!(
+            "fetching blobless repo metadata: {}/{}",
             repo.owner, repo.name
-        ))?;
-
-        let tree: GithubTreeResponse = self.get_json(&format!(
-            "https://api.github.com/repos/{}/{}/git/trees/{}?recursive=1",
-            repo.owner, repo.name, repo_info.default_branch
-        ))?;
-
-        if tree.truncated {
-            bail!(
-                "GitHub tree for {}/{} was truncated; cannot safely verify Cargo.toml files",
-                repo.owner,
-                repo.name
-            );
-        }
-
-        let manifests = tree
-            .tree
-            .into_iter()
-            .filter(|entry| {
-                entry.entry_type == "blob"
-                    && entry.path.ends_with("Cargo.toml")
-                    && !entry.path.split('/').any(|part| part == "target")
-            })
-            .map(|entry| {
-                self.fetch_blob_text(&repo.owner, &repo.name, &entry.sha)
-                    .with_context(|| format!("fetching {}", entry.path))
-            })
-            .collect::<Result<Vec<_>>>()?;
-
-        Ok(manifests)
+        );
+        run_git([
+            "-C",
+            path_arg(checkout).as_str(),
+            "fetch",
+            "--depth",
+            "1",
+            "--filter=blob:none",
+            "origin",
+            "HEAD",
+        ])?;
+        run_git([
+            "-C",
+            path_arg(checkout).as_str(),
+            "reset",
+            "--hard",
+            "FETCH_HEAD",
+        ])?;
+    } else {
+        let url = format!("https://github.com/{}/{}.git", repo.owner, repo.name);
+        eprintln!("cloning blobless repo metadata: {url}");
+        run_git([
+            "clone",
+            "--filter=blob:none",
+            "--depth",
+            "1",
+            "--no-checkout",
+            &url,
+            path_arg(checkout).as_str(),
+        ])?;
     }
 
-    fn fetch_blob_text(&self, owner: &str, repo: &str, sha: &str) -> Result<String> {
-        let blob: GithubBlobResponse = self.get_json(&format!(
-            "https://api.github.com/repos/{owner}/{repo}/git/blobs/{sha}"
-        ))?;
+    Ok(())
+}
 
-        if blob.encoding != "base64" {
-            bail!("unsupported GitHub blob encoding {:?}", blob.encoding);
-        }
+fn git_cargo_manifests(checkout: &Path) -> Result<Vec<String>> {
+    let listing = git_output([
+        "-C",
+        path_arg(checkout).as_str(),
+        "ls-tree",
+        "-r",
+        "--name-only",
+        "HEAD",
+    ])?;
 
-        let compact = blob.content.replace(['\n', '\r'], "");
-        let bytes = base64::engine::general_purpose::STANDARD
-            .decode(compact.as_bytes())
-            .context("decoding GitHub blob base64")?;
+    listing
+        .lines()
+        .filter(|path| {
+            path.ends_with("Cargo.toml") && !path.split('/').any(|part| part == "target")
+        })
+        .map(|path| {
+            git_output([
+                "-C",
+                path_arg(checkout).as_str(),
+                "show",
+                &format!("HEAD:{path}"),
+            ])
+            .with_context(|| format!("reading {path} from {}", checkout.display()))
+        })
+        .collect()
+}
 
-        String::from_utf8(bytes).context("decoding GitHub blob as UTF-8")
+fn run_git<const N: usize>(args: [&str; N]) -> Result<()> {
+    let output = Command::new("git")
+        .args(args)
+        .output()
+        .context("running git")?;
+
+    if !output.status.success() {
+        return Err(git_error(output));
     }
 
-    fn get_json<T>(&self, url: &str) -> Result<T>
-    where
-        T: for<'de> Deserialize<'de>,
-    {
-        let response = self
-            .client
-            .get(url)
-            .send()
-            .with_context(|| format!("requesting {url}"))?;
-        let status = response.status();
-        if !status.is_success() {
-            let body = response.text().unwrap_or_else(|_| String::new());
-            bail!("GitHub request failed for {url}: {status}\n{body}");
-        }
+    Ok(())
+}
 
-        response
-            .json()
-            .with_context(|| format!("decoding JSON from {url}"))
+fn git_output<const N: usize>(args: [&str; N]) -> Result<String> {
+    let output = Command::new("git")
+        .args(args)
+        .output()
+        .context("running git")?;
+
+    if !output.status.success() {
+        return Err(git_error(output));
     }
+
+    String::from_utf8(output.stdout).context("decoding git stdout as UTF-8")
 }
 
-#[derive(Debug, Deserialize)]
-struct GithubRepoResponse {
-    default_branch: String,
+fn git_error(output: std::process::Output) -> anyhow::Error {
+    anyhow!(
+        "git failed with status {}\nstdout:\n{}\nstderr:\n{}",
+        output.status,
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    )
 }
 
-#[derive(Debug, Deserialize)]
-struct GithubTreeResponse {
-    truncated: bool,
-    tree: Vec<GithubTreeEntry>,
-}
-
-#[derive(Debug, Deserialize)]
-struct GithubTreeEntry {
-    path: String,
-    #[serde(rename = "type")]
-    entry_type: String,
-    sha: String,
-}
-
-#[derive(Debug, Deserialize)]
-struct GithubBlobResponse {
-    content: String,
-    encoding: String,
+fn path_arg(path: &Path) -> String {
+    path.to_string_lossy().into_owned()
 }
 
 fn format_downloads(downloads: u64) -> String {
@@ -990,6 +953,33 @@ name = "not-a-package-name"
     }
 
     #[test]
+    fn pair_limit_truncates_existing_order() {
+        let mut pairs = vec![
+            ReciprocalPair {
+                repo_a: RepoId("https://example.com/a".to_string()),
+                repo_b: RepoId("https://example.com/b".to_string()),
+                repo_a_downloads: 10,
+                repo_b_downloads: 20,
+                a_to_b: vec![test_witness("a", "b")],
+                b_to_a: vec![test_witness("b", "a")],
+            },
+            ReciprocalPair {
+                repo_a: RepoId("https://example.com/c".to_string()),
+                repo_b: RepoId("https://example.com/d".to_string()),
+                repo_a_downloads: 100,
+                repo_b_downloads: 200,
+                a_to_b: vec![test_witness("c", "d")],
+                b_to_a: vec![test_witness("d", "c")],
+            },
+        ];
+
+        apply_pair_limit(&mut pairs, Some(1));
+
+        assert_eq!(pairs.len(), 1);
+        assert_eq!(pairs[0].repo_a.as_str(), "https://example.com/a");
+    }
+
+    #[test]
     fn fixture_finds_one_reciprocal_pair() {
         let dir = tempdir().unwrap();
         let dump = dir.path().join("db-dump.tar.gz");
@@ -998,6 +988,7 @@ name = "not-a-package-name"
         let pairs = scan_dump(&ScanOptions {
             dump_path: dump,
             witness_limit: 5,
+            limit_pairs: None,
             verify_current_github: false,
             repo_cache: dir.path().join("repo-cache"),
         })

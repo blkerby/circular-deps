@@ -26,11 +26,15 @@ enum Command {
         #[arg(long, default_value_t = 5)]
         witness_limit: usize,
 
-        /// Use GitHub's API to keep only witnesses whose crates still exist in the current repo.
+        /// Limit the number of download-sorted repo pairs considered before verification.
+        #[arg(long)]
+        limit_pairs: Option<usize>,
+
+        /// Use blobless Git clones to keep only witnesses whose crates still exist in the current repo.
         #[arg(long)]
         verify_current_github: bool,
 
-        /// Directory used for cached GitHub package-name results when --verify-current-github is set.
+        /// Directory used for blobless Git checkouts when --verify-current-github is set.
         #[arg(long, default_value = ".repo-cache")]
         repo_cache: PathBuf,
     },
@@ -43,12 +47,14 @@ fn main() -> Result<()> {
         Command::Scan {
             dump,
             witness_limit,
+            limit_pairs,
             verify_current_github,
             repo_cache,
         } => {
             let pairs = scan_dump(&ScanOptions {
                 dump_path: dump,
                 witness_limit,
+                limit_pairs,
                 verify_current_github,
                 repo_cache,
             })?;

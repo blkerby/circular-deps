@@ -1,0 +1,160 @@
+https://github.com/burntsushi/jiff <-> https://github.com/unicode-org/icu4x (6,549,453,009 downloads)
+  ->
+    jiff-icu 0.2.2 -> icu_calendar
+    jiff-icu 0.2.2 -> icu_time
+  <-
+    jiff <- icu_calendar 2.2.1
+    jiff <- icu_datetime 2.2.0
+    jiff <- icu_time 2.2.0
+
+https://github.com/tokio-rs/tokio <-> https://github.com/tokio-rs/tracing (5,478,932,588 downloads)
+  ->
+    tokio 1.52.3 -> tracing
+    tokio-util 0.7.18 -> tracing
+  <-
+    tokio <- tracing-futures 0.2.5
+    tokio-stream <- tracing-mock 0.1.0-beta.3
+
+https://github.com/rustcrypto/traits <-> https://github.com/rustcrypto/utils (5,201,150,211 downloads)
+  ->
+    aead 0.5.2 -> blobby
+    cipher 0.5.2 -> blobby
+    cipher 0.5.2 -> block-buffer
+    cipher 0.5.2 -> inout
+    cipher 0.5.2 -> zeroize
+    ... 7 more -> edges
+  <-
+    digest <- digest-io 0.1.0
+
+https://github.com/clap-rs/clap <-> https://github.com/rust-cli/anstyle (5,088,601,818 downloads)
+  ->
+    clap_builder 4.6.0 -> anstream
+    clap_builder 4.6.0 -> anstyle
+    clap_derive 4.6.1 -> anstyle
+  <-
+    clap <- colorchoice-clap 1.0.8
+
+https://github.com/rustcrypto/formats <-> https://github.com/rustcrypto/traits (4,743,702,988 downloads)
+  ->
+    cms 0.2.3 -> cipher
+    cms 0.2.3 -> signature
+    pkcs12 0.1.0 -> digest
+    spki 0.8.0 -> digest
+    x509-cert 0.2.5 -> signature
+    ... 2 more -> edges
+  <-
+    const-oid <- digest 0.11.3
+    base16ct <- elliptic-curve 0.13.8
+    base64ct <- elliptic-curve 0.13.8
+    pem-rfc7468 <- elliptic-curve 0.13.8
+    pkcs8 <- elliptic-curve 0.13.8
+    ... 3 more <- edges
+
+https://github.com/dtolnay/syn <-> https://github.com/serde-rs/serde (4,078,687,122 downloads)
+  ->
+    syn-codegen 0.4.2 -> serde
+    syn-codegen 0.4.2 -> serde_derive
+  <-
+    syn <- serde_derive 1.0.228
+    syn <- serde_derive_internals 0.29.1
+
+https://github.com/burntsushi/bstr <-> https://github.com/rust-lang/regex (3,273,497,456 downloads)
+  ->
+    bstr 1.12.1 -> regex-automata
+  <-
+    bstr <- regex-cli 0.2.3
+    bstr <- regex-test 0.1.1
+
+https://github.com/tokio-rs/tokio <-> https://github.com/vorner/signal-hook (3,236,263,443 downloads)
+  ->
+    tokio 1.52.3 -> signal-hook-registry
+  <-
+    tokio <- signal-hook-tokio 0.4.0
+
+https://github.com/rustcrypto/hybrid-array <-> https://github.com/rustcrypto/utils (2,763,323,731 downloads)
+  ->
+    hybrid-array 0.4.12 -> ctutils
+    hybrid-array 0.4.12 -> zeroize
+  <-
+    hybrid-array <- block-buffer 0.12.0
+    hybrid-array <- block-padding 0.4.2
+    hybrid-array <- dbl 0.5.0
+    hybrid-array <- inout 0.2.2
+
+https://github.com/rustcrypto/kdfs <-> https://github.com/rustcrypto/traits (2,633,543,641 downloads)
+  ->
+    ansi-x963-kdf 0.0.1 -> digest
+    hkdf 0.13.0 -> kdf
+    kbkdf 0.0.1 -> digest
+    one-step-kdf 0.1.0-rc.1 -> digest
+  <-
+    hkdf <- elliptic-curve 0.13.8
+
+https://github.com/rustcrypto/formats <-> https://github.com/rustcrypto/password-hashes (2,549,740,112 downloads)
+  ->
+    pkcs5 0.8.0 -> pbkdf2
+    pkcs5 0.8.0 -> scrypt
+  <-
+    base64ct <- argon2 0.5.3
+    mcf <- pbkdf2 0.13.0
+    mcf <- scrypt 0.12.0
+    base64ct <- sha-crypt 0.6.0
+    mcf <- sha-crypt 0.6.0
+    ... 1 more <- edges
+
+https://github.com/rustcrypto/formats <-> https://github.com/rustcrypto/rsa (2,442,741,707 downloads)
+  ->
+    cms 0.2.3 -> rsa
+  <-
+    const-oid <- rsa 0.9.10
+    pkcs1 <- rsa 0.9.10
+    pkcs8 <- rsa 0.9.10
+    spki <- rsa 0.9.10
+
+https://github.com/rust-lang/cc-rs <-> https://github.com/rust-lang/libc (2,275,628,426 downloads)
+  ->
+    cc 1.2.62 -> libc
+  <-
+    cc <- ctest 0.5.1
+
+https://github.com/awslabs/aws-sdk-rust <-> https://github.com/smithy-lang/smithy-rs (1,848,910,386 downloads)
+  ->
+    aws-sdk-accessanalyzer 1.108.0 -> aws-credential-types
+    aws-sdk-accessanalyzer 1.108.0 -> aws-runtime
+    aws-sdk-accessanalyzer 1.108.0 -> aws-smithy-async
+    aws-sdk-accessanalyzer 1.108.0 -> aws-smithy-http
+    aws-sdk-accessanalyzer 1.108.0 -> aws-smithy-json
+    ... 3890 more -> edges
+  <-
+    aws-sdk-signin <- aws-config 1.8.17
+    aws-sdk-sso <- aws-config 1.8.17
+    aws-sdk-ssooidc <- aws-config 1.8.17
+    aws-sdk-sts <- aws-config 1.8.17
+
+https://github.com/awslabs/smithy-rs <-> https://github.com/smithy-lang/smithy-rs (1,424,104,342 downloads)
+  ->
+    aws-smithy-cbor 0.61.8 -> aws-smithy-types
+    aws-smithy-dns 0.1.12 -> aws-smithy-runtime-api
+    aws-smithy-observability 0.2.6 -> aws-smithy-runtime-api
+    aws-smithy-wasm 0.1.11 -> aws-smithy-async
+    aws-smithy-wasm 0.1.11 -> aws-smithy-runtime-api
+    ... 1 more -> edges
+  <-
+    aws-smithy-cbor <- aws-smithy-http-server 0.66.4
+    aws-smithy-cbor <- aws-smithy-legacy-http-server 0.65.14
+    aws-smithy-observability <- aws-smithy-runtime 1.11.3
+
+https://github.com/aws/s2n-tls <-> https://github.com/smithy-lang/smithy-rs (1,404,282,755 downloads)
+  ->
+    aws-kms-tls-auth 0.0.3 -> aws-config
+  <-
+    s2n-tls <- aws-smithy-http-client 1.1.12
+    s2n-tls-hyper <- aws-smithy-http-client 1.1.12
+    s2n-tls-tokio <- aws-smithy-http-client 1.1.12
+
+https://github.com/indexmap-rs/indexmap <-> https://github.com/near/borsh-rs (1,329,579,276 downloads)
+  ->
+    indexmap 2.14.0 -> borsh
+  <-
+    indexmap <- borsh 1.6.1
+
