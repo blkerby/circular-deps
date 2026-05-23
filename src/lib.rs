@@ -1,14 +1,15 @@
-use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-use std::fs::File;
+use std::fs::{self, File};
 use std::io::{Cursor, Read};
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result, anyhow, bail};
-use chrono::{DateTime, Utc};
+use base64::Engine;
 use csv::{ReaderBuilder, StringRecord};
 use flate2::read::GzDecoder;
-use semver::Version;
+use reqwest::blocking::Client;
+use reqwest::header::{ACCEPT, AUTHORIZATION, HeaderMap, HeaderValue, USER_AGENT};
+use serde::Deserialize;
 use tar::Archive;
 use url::Url;
 
@@ -16,6 +17,8 @@ use url::Url;
 pub struct ScanOptions {
     pub dump_path: PathBuf,
     pub witness_limit: usize,
+    pub verify_current_github: bool,
+    pub repo_cache: PathBuf,
 }
 
 #[derive(Debug, Clone, Eq, PartialEq, Hash, Ord, PartialOrd)]
@@ -38,8 +41,6 @@ struct CrateInfo {
 struct VersionInfo {
     crate_id: u64,
     num: String,
-    published_at: Option<DateTime<Utc>>,
-    semver: Option<Version>,
 }
 
 #[derive(Debug, Clone)]
@@ -63,6 +64,7 @@ pub struct ReciprocalPair {
 struct DumpTables {
     crates: Vec<u8>,
     crate_downloads: Vec<u8>,
+    default_versions: Vec<u8>,
     versions: Vec<u8>,
     dependencies: Vec<u8>,
 }
@@ -81,11 +83,17 @@ pub fn scan_dump(options: &ScanOptions) -> Result<Vec<ReciprocalPair>> {
 
     load_crates(&tables.crates, &mut data)?;
     load_crate_downloads(&tables.crate_downloads, &mut data)?;
-    load_versions(&tables.versions, &mut data)?;
+    load_version_metadata(&tables.versions, &mut data)?;
+    load_default_versions(&tables.default_versions, &mut data)?;
     let repo_edges = load_repo_edges(&tables.dependencies, &data)?;
     let repo_downloads = repo_downloads(&data);
+    let mut pairs = find_reciprocal_pairs(repo_edges, &repo_downloads);
 
-    Ok(find_reciprocal_pairs(repo_edges, &repo_downloads))
+    if options.verify_current_github {
+        verify_pairs_against_current_github(&mut pairs, &options.repo_cache)?;
+    }
+
+    Ok(pairs)
 }
 
 pub fn format_text(pairs: &[ReciprocalPair], witness_limit: usize) -> String {
@@ -177,6 +185,11 @@ fn read_dump_tables(path: &Path) -> Result<DumpTables> {
                     .read_to_end(&mut tables.crate_downloads)
                     .context("reading crate_downloads.csv")?;
             }
+            "default_versions.csv" => {
+                entry
+                    .read_to_end(&mut tables.default_versions)
+                    .context("reading default_versions.csv")?;
+            }
             "versions.csv" => {
                 entry
                     .read_to_end(&mut tables.versions)
@@ -196,6 +209,9 @@ fn read_dump_tables(path: &Path) -> Result<DumpTables> {
     }
     if tables.crate_downloads.is_empty() {
         bail!("db dump did not contain crate_downloads.csv");
+    }
+    if tables.default_versions.is_empty() {
+        bail!("db dump did not contain default_versions.csv");
     }
     if tables.versions.is_empty() {
         bail!("db dump did not contain versions.csv");
@@ -256,59 +272,49 @@ fn load_crate_downloads(bytes: &[u8], data: &mut ScanData) -> Result<()> {
     Ok(())
 }
 
-fn load_versions(bytes: &[u8], data: &mut ScanData) -> Result<()> {
+fn load_version_metadata(bytes: &[u8], data: &mut ScanData) -> Result<()> {
     let mut reader = ReaderBuilder::new().from_reader(Cursor::new(bytes));
     let headers = Headers::new(reader.headers().context("reading versions.csv headers")?);
     let id_col = headers.required(&["id"], "versions.csv")?;
     let crate_id_col = headers.required(&["crate_id"], "versions.csv")?;
     let num_col = headers.required(&["num", "version"], "versions.csv")?;
-    let yanked_col = headers.optional(&["yanked"]);
-    let time_col = headers.optional(&["published_at", "created_at", "updated_at"]);
-
-    let mut selected: HashMap<u64, u64> = HashMap::new();
 
     for record in reader.records() {
         let record = record.context("reading versions.csv record")?;
         let id = parse_u64(field(&record, id_col), "versions.id")?;
         let crate_id = parse_u64(field(&record, crate_id_col), "versions.crate_id")?;
         let num = field(&record, num_col).to_string();
-        let yanked = yanked_col
-            .map(|col| parse_boolish(field(&record, col)))
-            .unwrap_or(false);
-        let published_at = time_col.and_then(|col| parse_datetime(field(&record, col)));
-        let semver = Version::parse(num.trim_start_matches('v')).ok();
 
-        let info = VersionInfo {
-            crate_id,
-            num,
-            published_at,
-            semver,
-        };
+        data.versions_by_id
+            .insert(id, VersionInfo { crate_id, num });
+    }
 
-        data.versions_by_id.insert(id, info);
+    Ok(())
+}
 
-        if yanked {
-            continue;
-        }
+fn load_default_versions(bytes: &[u8], data: &mut ScanData) -> Result<()> {
+    let mut reader = ReaderBuilder::new().from_reader(Cursor::new(bytes));
+    let headers = Headers::new(
+        reader
+            .headers()
+            .context("reading default_versions.csv headers")?,
+    );
+    let crate_id_col = headers.required(&["crate_id"], "default_versions.csv")?;
+    let version_id_col = headers.required(&["version_id"], "default_versions.csv")?;
 
-        match selected.get(&crate_id).copied() {
-            Some(current_id) => {
-                let current = data
-                    .versions_by_id
-                    .get(&current_id)
-                    .expect("selected version exists");
-                let candidate = data.versions_by_id.get(&id).expect("candidate exists");
-                if compare_versions(candidate, id, current, current_id) == Ordering::Greater {
-                    selected.insert(crate_id, id);
-                }
-            }
-            None => {
-                selected.insert(crate_id, id);
-            }
+    for record in reader.records() {
+        let record = record.context("reading default_versions.csv record")?;
+        let crate_id = parse_u64(field(&record, crate_id_col), "default_versions.crate_id")?;
+        let version_id = parse_u64(
+            field(&record, version_id_col),
+            "default_versions.version_id",
+        )?;
+
+        if data.versions_by_id.contains_key(&version_id) {
+            data.selected_versions.insert(crate_id, version_id);
         }
     }
 
-    data.selected_versions = selected;
     Ok(())
 }
 
@@ -444,6 +450,272 @@ fn find_reciprocal_pairs(
     pairs
 }
 
+fn verify_pairs_against_current_github(
+    pairs: &mut Vec<ReciprocalPair>,
+    repo_cache: &Path,
+) -> Result<()> {
+    fs::create_dir_all(repo_cache)
+        .with_context(|| format!("creating repo cache {}", repo_cache.display()))?;
+
+    let github = GithubClient::new()?;
+    let mut packages_by_repo: HashMap<RepoId, Option<BTreeSet<String>>> = HashMap::new();
+
+    for pair in pairs.iter() {
+        for repo in [&pair.repo_a, &pair.repo_b] {
+            if !packages_by_repo.contains_key(repo) {
+                let packages = current_github_packages(repo, repo_cache, &github)
+                    .with_context(|| format!("verifying current packages in {}", repo.as_str()))?;
+                packages_by_repo.insert(repo.clone(), packages);
+            }
+        }
+    }
+
+    for pair in pairs.iter_mut() {
+        pair.a_to_b.retain(|witness| {
+            crate_exists_in_current_repo(&packages_by_repo, &pair.repo_a, &witness.from_crate)
+                && crate_exists_in_current_repo(&packages_by_repo, &pair.repo_b, &witness.to_crate)
+        });
+        pair.b_to_a.retain(|witness| {
+            crate_exists_in_current_repo(&packages_by_repo, &pair.repo_b, &witness.from_crate)
+                && crate_exists_in_current_repo(&packages_by_repo, &pair.repo_a, &witness.to_crate)
+        });
+    }
+
+    pairs.retain(|pair| !pair.a_to_b.is_empty() && !pair.b_to_a.is_empty());
+    Ok(())
+}
+
+fn crate_exists_in_current_repo(
+    packages_by_repo: &HashMap<RepoId, Option<BTreeSet<String>>>,
+    repo: &RepoId,
+    crate_name: &str,
+) -> bool {
+    match packages_by_repo.get(repo) {
+        Some(Some(packages)) => packages.contains(crate_name),
+        Some(None) | None => true,
+    }
+}
+
+fn current_github_packages(
+    repo: &RepoId,
+    repo_cache: &Path,
+    github: &GithubClient,
+) -> Result<Option<BTreeSet<String>>> {
+    let Some(github_repo) = GithubRepo::parse(repo) else {
+        return Ok(None);
+    };
+
+    let cache_file = repo_cache.join(format!("{}.packages", github_repo.cache_key()));
+    if cache_file.exists() {
+        let contents = fs::read_to_string(&cache_file)
+            .with_context(|| format!("reading {}", cache_file.display()))?;
+        return Ok(Some(contents.lines().map(ToOwned::to_owned).collect()));
+    }
+
+    let mut packages = BTreeSet::new();
+    for manifest in github.fetch_cargo_manifests(&github_repo)? {
+        if let Some(name) = parse_package_name(&manifest) {
+            packages.insert(name);
+        }
+    }
+
+    fs::write(
+        &cache_file,
+        packages.iter().cloned().collect::<Vec<_>>().join("\n"),
+    )
+    .with_context(|| format!("writing {}", cache_file.display()))?;
+
+    Ok(Some(packages))
+}
+
+fn parse_package_name(manifest: &str) -> Option<String> {
+    let mut in_package = false;
+
+    for line in manifest.lines() {
+        let line = line.trim();
+        if line.starts_with('[') {
+            in_package = line == "[package]";
+            continue;
+        }
+
+        if in_package && let Some(rest) = line.strip_prefix("name") {
+            let rest = rest.trim_start();
+            let value = rest.strip_prefix('=')?.trim();
+            return parse_toml_string(value);
+        }
+    }
+
+    None
+}
+
+fn parse_toml_string(value: &str) -> Option<String> {
+    let value = value.split_once('#').map(|(left, _)| left).unwrap_or(value);
+    let value = value.trim();
+    let quote = value.chars().next()?;
+    if quote != '"' && quote != '\'' {
+        return None;
+    }
+    let rest = &value[quote.len_utf8()..];
+    let end = rest.find(quote)?;
+    Some(rest[..end].to_string())
+}
+
+struct GithubRepo {
+    owner: String,
+    name: String,
+}
+
+impl GithubRepo {
+    fn parse(repo: &RepoId) -> Option<Self> {
+        let path = repo.as_str().strip_prefix("https://github.com/")?;
+        let (owner, name) = path.split_once('/')?;
+        if owner.is_empty() || name.is_empty() || name.contains('/') {
+            return None;
+        }
+        Some(Self {
+            owner: owner.to_string(),
+            name: name.to_string(),
+        })
+    }
+
+    fn cache_key(&self) -> String {
+        format!("{}__{}", self.owner, self.name)
+    }
+}
+
+struct GithubClient {
+    client: Client,
+}
+
+impl GithubClient {
+    fn new() -> Result<Self> {
+        let mut headers = HeaderMap::new();
+        headers.insert(
+            USER_AGENT,
+            HeaderValue::from_static("circular-deps-repo-verifier"),
+        );
+        headers.insert(
+            ACCEPT,
+            HeaderValue::from_static("application/vnd.github+json"),
+        );
+
+        if let Ok(token) = std::env::var("GITHUB_TOKEN")
+            && !token.trim().is_empty()
+        {
+            let value = format!("Bearer {}", token.trim());
+            headers.insert(
+                AUTHORIZATION,
+                HeaderValue::from_str(&value).context("building GitHub authorization header")?,
+            );
+        }
+
+        let client = Client::builder()
+            .default_headers(headers)
+            .build()
+            .context("building GitHub HTTP client")?;
+
+        Ok(Self { client })
+    }
+
+    fn fetch_cargo_manifests(&self, repo: &GithubRepo) -> Result<Vec<String>> {
+        let repo_info: GithubRepoResponse = self.get_json(&format!(
+            "https://api.github.com/repos/{}/{}",
+            repo.owner, repo.name
+        ))?;
+
+        let tree: GithubTreeResponse = self.get_json(&format!(
+            "https://api.github.com/repos/{}/{}/git/trees/{}?recursive=1",
+            repo.owner, repo.name, repo_info.default_branch
+        ))?;
+
+        if tree.truncated {
+            bail!(
+                "GitHub tree for {}/{} was truncated; cannot safely verify Cargo.toml files",
+                repo.owner,
+                repo.name
+            );
+        }
+
+        let manifests = tree
+            .tree
+            .into_iter()
+            .filter(|entry| {
+                entry.entry_type == "blob"
+                    && entry.path.ends_with("Cargo.toml")
+                    && !entry.path.split('/').any(|part| part == "target")
+            })
+            .map(|entry| {
+                self.fetch_blob_text(&repo.owner, &repo.name, &entry.sha)
+                    .with_context(|| format!("fetching {}", entry.path))
+            })
+            .collect::<Result<Vec<_>>>()?;
+
+        Ok(manifests)
+    }
+
+    fn fetch_blob_text(&self, owner: &str, repo: &str, sha: &str) -> Result<String> {
+        let blob: GithubBlobResponse = self.get_json(&format!(
+            "https://api.github.com/repos/{owner}/{repo}/git/blobs/{sha}"
+        ))?;
+
+        if blob.encoding != "base64" {
+            bail!("unsupported GitHub blob encoding {:?}", blob.encoding);
+        }
+
+        let compact = blob.content.replace(['\n', '\r'], "");
+        let bytes = base64::engine::general_purpose::STANDARD
+            .decode(compact.as_bytes())
+            .context("decoding GitHub blob base64")?;
+
+        String::from_utf8(bytes).context("decoding GitHub blob as UTF-8")
+    }
+
+    fn get_json<T>(&self, url: &str) -> Result<T>
+    where
+        T: for<'de> Deserialize<'de>,
+    {
+        let response = self
+            .client
+            .get(url)
+            .send()
+            .with_context(|| format!("requesting {url}"))?;
+        let status = response.status();
+        if !status.is_success() {
+            let body = response.text().unwrap_or_else(|_| String::new());
+            bail!("GitHub request failed for {url}: {status}\n{body}");
+        }
+
+        response
+            .json()
+            .with_context(|| format!("decoding JSON from {url}"))
+    }
+}
+
+#[derive(Debug, Deserialize)]
+struct GithubRepoResponse {
+    default_branch: String,
+}
+
+#[derive(Debug, Deserialize)]
+struct GithubTreeResponse {
+    truncated: bool,
+    tree: Vec<GithubTreeEntry>,
+}
+
+#[derive(Debug, Deserialize)]
+struct GithubTreeEntry {
+    path: String,
+    #[serde(rename = "type")]
+    entry_type: String,
+    sha: String,
+}
+
+#[derive(Debug, Deserialize)]
+struct GithubBlobResponse {
+    content: String,
+    encoding: String,
+}
+
 fn format_downloads(downloads: u64) -> String {
     let raw = downloads.to_string();
     let mut output = String::with_capacity(raw.len() + raw.len() / 3);
@@ -475,21 +747,6 @@ fn resolve_dependency_target(
     }
 
     Ok(None)
-}
-
-fn compare_versions(
-    candidate: &VersionInfo,
-    candidate_id: u64,
-    current: &VersionInfo,
-    current_id: u64,
-) -> Ordering {
-    match (candidate.published_at, current.published_at) {
-        (Some(left), Some(right)) => left.cmp(&right),
-        _ => match (&candidate.semver, &current.semver) {
-            (Some(left), Some(right)) => left.cmp(right),
-            _ => candidate_id.cmp(&current_id),
-        },
-    }
 }
 
 fn normalize_repo(raw: &str) -> Option<RepoId> {
@@ -593,32 +850,6 @@ fn is_normal_dependency(kind: &str) -> bool {
     )
 }
 
-fn parse_boolish(value: &str) -> bool {
-    matches!(
-        value.trim().to_ascii_lowercase().as_str(),
-        "t" | "true" | "1" | "yes" | "y"
-    )
-}
-
-fn parse_datetime(value: &str) -> Option<DateTime<Utc>> {
-    let value = value.trim();
-    if value.is_empty() {
-        return None;
-    }
-
-    DateTime::parse_from_rfc3339(value)
-        .map(|dt| dt.with_timezone(&Utc))
-        .or_else(|_| {
-            DateTime::parse_from_str(value, "%Y-%m-%d %H:%M:%S%.f%#z")
-                .map(|dt| dt.with_timezone(&Utc))
-        })
-        .or_else(|_| {
-            DateTime::parse_from_str(&format!("{value}+0000"), "%Y-%m-%d %H:%M:%S%.f%#z")
-                .map(|dt| dt.with_timezone(&Utc))
-        })
-        .ok()
-}
-
 fn parse_u64(value: &str, name: &str) -> Result<u64> {
     value
         .trim()
@@ -701,6 +932,27 @@ mod tests {
     }
 
     #[test]
+    fn parses_package_name_from_manifest() {
+        let manifest = r#"
+[workspace]
+members = ["crates/*"]
+
+[package]
+version = "0.1.0"
+name = "futures-util"
+
+[dependencies]
+name = "not-a-package-name"
+"#;
+
+        assert_eq!(
+            parse_package_name(manifest).as_deref(),
+            Some("futures-util")
+        );
+        assert_eq!(parse_package_name("[workspace]\nresolver = \"2\""), None);
+    }
+
+    #[test]
     fn sorts_pairs_by_combined_repo_downloads_descending() {
         let repo_a = RepoId("https://example.com/a".to_string());
         let repo_b = RepoId("https://example.com/b".to_string());
@@ -746,6 +998,8 @@ mod tests {
         let pairs = scan_dump(&ScanOptions {
             dump_path: dump,
             witness_limit: 5,
+            verify_current_github: false,
+            repo_cache: dir.path().join("repo-cache"),
         })
         .unwrap();
 
@@ -758,6 +1012,7 @@ mod tests {
         assert_eq!(pair.a_to_b.len(), 1);
         assert_eq!(pair.b_to_a.len(), 1);
         assert_eq!(pair.a_to_b[0].from_crate, "a-core");
+        assert_eq!(pair.a_to_b[0].from_version, "0.1.0");
         assert_eq!(pair.a_to_b[0].to_crate, "b-core");
         assert_eq!(pair.b_to_a[0].from_crate, "b-util");
         assert_eq!(pair.b_to_a[0].to_crate, "a-macros");
@@ -766,6 +1021,7 @@ mod tests {
         assert!(output.contains("https://github.com/example/repo-a <-> https://github.com/example/repo-b (9,000 downloads)\n"));
         assert!(output.contains("  ->\n    a-core 0.1.0 -> b-core\n"));
         assert!(output.contains("  <-\n    a-macros <- b-util 1.1.0\n"));
+        assert!(!output.contains("c-dev-only"));
     }
 
     fn write_fixture_dump(path: &Path) {
@@ -790,12 +1046,25 @@ id,name,repository
             "versions.csv",
             "\
 id,crate_id,num,created_at,yanked
+9,1,0.0.9,2023-01-01 00:00:00,false
 10,1,0.1.0,2024-01-01 00:00:00,false
-11,1,0.2.0,2024-02-01 00:00:00,true
+11,1,0.2.0,2024-02-01 00:00:00,false
 20,2,0.1.0,2024-01-01 00:00:00,false
 30,3,1.0.0,2024-01-01 00:00:00,false
 40,4,1.1.0,2024-01-01 00:00:00,false
 50,5,1.0.0,2024-01-01 00:00:00,false
+",
+        );
+        append_file(
+            &mut tar,
+            "default_versions.csv",
+            "\
+crate_id,version_id,num_versions
+1,10,3
+2,20,1
+3,30,1
+4,40,1
+5,50,1
 ",
         );
         append_file(
@@ -815,7 +1084,9 @@ crate_id,downloads
             "dependencies.csv",
             "\
 id,version_id,crate_id,kind
+99,9,5,normal
 100,10,3,normal
+105,11,3,normal
 101,40,2,normal
 102,30,1,dev
 103,10,2,normal
